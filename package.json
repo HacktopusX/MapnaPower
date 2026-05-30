@@ -1,0 +1,23 @@
+{
+  "name": "mapna",
+  "private": true,
+  "scripts": {
+    "dev": "turbo dev",
+    "dev:web": "turbo dev --filter=@mapna/web",
+    "dev:admin": "turbo dev --filter=@mapna/admin",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
+    "docker:umami:up": "docker compose up -d",
+    "docker:umami:down": "docker compose down",
+    "docker:umami:logs": "docker compose logs -f umami"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.4",
+    "typescript": "^5.8.3"
+  },
+  "packageManager": "pnpm@10.12.1",
+  "engines": {
+    "node": ">=20"
+  }
+}

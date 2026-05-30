@@ -1,0 +1,418 @@
+---
+description: >
+  Full UI spec for replicating the MAPNA Group corporate homepage.
+  Enforces design system, section layout, component behavior, interaction
+  patterns, and responsive rules across all generated files for this project.
+globs:
+  - "**/*.html"
+  - "**/*.css"
+  - "**/*.jsx"
+  - "**/*.tsx"
+  - "**/*.js"
+  - "**/*.ts"
+alwaysApply: true
+---
+
+# MAPNA Group Homepage — Replica Spec
+
+You are building a pixel-faithful replica of a premium Iranian industrial
+conglomerate's corporate homepage. Every decision — layout, color, motion,
+copy, responsiveness — must be derived from the spec below. Do not hallucinate
+design choices. If something is unspecified, ask before inventing.
+
+---
+
+## 1. DESIGN SYSTEM
+
+### Color Tokens (use as CSS variables)
+```css
+:root {
+  --color-bg-dark:      #0A1628; /* primary dark navy — header, hero, footer, stat band */
+  --color-bg-light:     #F5F5F5; /* light sections — CEO quote, alternating panels */
+  --color-accent:       #C8102E; /* crimson red — CTAs, hover borders, pill labels, eyebrows */
+  --color-text-primary: #FFFFFF; /* on dark backgrounds */
+  --color-text-on-light:#1A1A1A; /* on light backgrounds */
+  --color-text-muted:   #888888; /* secondary labels, dates, meta */
+  --color-nav-bg:       rgba(10, 22, 40, 0.85); /* glassmorphism nav */
+  --color-divider:      rgba(255,255,255,0.12);
+}
+```
+
+### Typography
+- **Display / H1–H2**: Montserrat ExtraBold (800) or Bebas Neue — large, commanding
+- **UI / Body**: Inter or IBM Plex Sans — clean, readable
+- **Eyebrow labels**: uppercase, 0.12em letter-spacing, `--color-accent`
+- **Base size**: 16px; scale up aggressively for hero (clamp 48px–96px)
+- **Persian / RTL**: declare `font-family: 'Vazirmatn', sans-serif` as FA fallback;
+  `dir="rtl"` on `<html>` for FA locale, `dir="ltr"` for EN
+
+### Spacing & Layout
+- Section vertical padding: `clamp(80px, 10vw, 120px)` top and bottom
+- Max content width: `1280px`, centered with `margin: 0 auto`
+- Grid gutter: `32px`
+- Card border-radius: `8px`
+- Full-bleed sections must span `100vw`
+
+### Imagery
+- Use `https://picsum.photos/seed/{keyword}/{w}/{h}` as placeholder for all photos
+- All images need descriptive `alt` attributes
+- Industrial keywords for seeds: `turbine`, `powerplant`, `pipeline`,
+  `railway`, `infrastructure`, `engineering`
+
+---
+
+## 2. PAGE ARCHITECTURE
+
+Build the page top-to-bottom in this exact section order. Complete each
+section fully before moving to the next.
+
+### Section 1 — Sticky Navigation
+```
+Position: sticky, top: 0, z-index: 1000
+Background: var(--color-nav-bg) + backdrop-filter: blur(12px)
+Height: 72px (desktop) → 56px (mobile)
+Transition: box-shadow 0.3s ease on scroll (add shadow after 10px scroll)
+
+Layout (flex, space-between, align-center):
+  LEFT:   MAPNA logo SVG — white wordmark
+  CENTER: nav links (hidden on mobile, shown in hamburger drawer)
+          [About] [Fields of Activity] [Projects] [News] [Subsidiaries] [Careers]
+          Link style: uppercase, 13px, letter-spacing 0.08em
+          Active/hover: color → var(--color-accent), underline slide-in animation
+  RIGHT:  Language toggle [EN | FA] (pill toggle button)
+          Search icon (magnifier SVG)
+
+Mobile (<768px):
+  Show only logo + hamburger icon (3-line SVG)
+  Hamburger opens full-screen overlay menu (dark navy, links stacked centered)
+```
+
+### Section 2 — Hero (Full Viewport)
+```
+Height: 100vh, min-height: 600px
+Background: looping video (muted, autoplay, loop, playsinline)
+            OR high-res industrial image (picsum seed: powerplant, 1920x1080)
+Overlay: linear-gradient(135deg, rgba(10,22,40,0.85) 40%, transparent 100%)
+
+Content (absolute positioned, bottom-left, padding 80px):
+  Eyebrow:  "ENGINEERING PROGRESS"
+            → font-size: 13px, uppercase, letter-spacing: 0.2em
+            → color: var(--color-accent)
+            → margin-bottom: 16px
+
+  H1:       "Empowering Tomorrow"
+            → font-size: clamp(48px, 8vw, 96px)
+            → font-weight: 800
+            → color: #FFFFFF
+            → line-height: 1.05
+            → margin-bottom: 24px
+
+  Body:     One paragraph mission statement (≤40 words)
+            → font-size: 18px, color: rgba(255,255,255,0.75), max-width: 560px
+
+  CTA:      "Explore Our Work →"
+            → background: var(--color-accent)
+            → color: #fff, padding: 14px 32px, border-radius: 4px
+            → font-weight: 600, font-size: 15px
+            → hover: brightness(1.1), translateY(-2px)
+            → margin-top: 32px
+
+Scroll indicator:
+  Animated bouncing chevron (↓), centered, bottom: 24px, position: absolute
+```
+
+### Section 3 — Fields of Activity
+```
+Background: var(--color-bg-light)
+Section heading:
+  Eyebrow: "WHAT WE DO"
+  H2: "Fields of Activity"
+  Subtext: 1 sentence — "MAPNA plays a leading role in various industrial
+            fields by utilizing its unparalleled engineering potential."
+
+Card grid: CSS Grid, repeat(auto-fit, minmax(280px, 1fr)), gap: 32px
+Cards for each business unit (7 total):
+
+  [Power]          icon: lightning bolt SVG
+  [Oil & Gas]      icon: flame / pipeline SVG
+  [Railway]        icon: train SVG
+  [Water]          icon: water drop SVG
+  [Health]         icon: cross / heartbeat SVG
+  [Investment]     icon: chart-upward SVG
+  [Electrification] icon: plug / EV SVG
+
+Each card structure:
+  - Background: dark navy (#0A1628)
+  - Top: sector icon (48px, accent color)
+  - H3: sector name (white, 20px bold)
+  - p: 1-sentence descriptor (muted grey, 14px)
+  - Footer: "Learn More →" link (accent color)
+  - Border: 1px solid var(--color-divider)
+  - border-radius: 8px
+  - padding: 32px
+
+Hover state (CSS transition 200ms ease):
+  - border-color → var(--color-accent)
+  - transform: translateY(-4px)
+  - box-shadow: 0 12px 32px rgba(200,16,46,0.15)
+```
+
+### Section 4 — Key Statistics
+```
+Background: var(--color-bg-dark) (full-bleed dark band)
+Layout: flex, justify-content: space-evenly, align-items: center
+        Thin vertical dividers between stats (var(--color-divider))
+
+4 stats (animate count-up on IntersectionObserver entry):
+  [60,000 MW]  "Electricity Generated"
+  [30+]        "Years of Operation"
+  [15,000+]    "Team Members"
+  [50+]        "Projects in 20+ Countries"
+
+Each stat:
+  - Number: font-size: clamp(40px, 5vw, 72px), font-weight: 800, color: #fff
+  - Suffix (MW, +): color: var(--color-accent)
+  - Label: font-size: 14px, uppercase, letter-spacing: 0.1em, color: var(--color-text-muted)
+
+Count-up implementation:
+  Use requestAnimationFrame, duration: 1800ms, easing: easeOutExpo
+  Trigger once when section enters viewport (IntersectionObserver threshold: 0.3)
+
+Mobile: 2×2 grid, remove dividers
+```
+
+### Section 5 — CEO / Leadership Statement
+```
+Background: #FFFFFF
+Layout: 2-column grid (50/50), gap: 80px, align-items: center
+Max-width: 1100px, centered
+
+LEFT column:
+  CEO photo (picsum seed: "portrait", 480x600)
+  border-radius: 4px
+  Slight drop-shadow
+
+RIGHT column:
+  Decorative opening quote mark (large, accent color, opacity 0.2)
+  Pull quote text (font-size: 24px, font-weight: 500, line-height: 1.6)
+  "As an innovative and solution-oriented company, we are dedicated to
+   enhancing the quality of life and fostering a better world through
+   cutting-edge technologies and advanced engineering solutions."
+  Attribution:
+    Name: "Mohammad Owliya" (bold, dark)
+    Title: "President, MAPNA Group" (muted, 14px)
+  Thin red left-border accent on the quote block (4px, var(--color-accent))
+
+Mobile: stack vertically, image first
+```
+
+### Section 6 — Latest News
+```
+Background: var(--color-bg-light)
+Section heading:
+  Eyebrow: "STAY INFORMED"
+  H2: "Latest News"
+
+Card grid: 3 columns (desktop), 2 (tablet), 1 (mobile)
+           CSS Grid, gap: 28px
+
+Each news card:
+  - Thumbnail: 16:9 ratio image (picsum seed by topic, 480x270)
+  - Category pill: e.g. "OIL & GAS" — background: var(--color-accent),
+                   color: white, font-size: 11px, uppercase, padding: 4px 10px
+                   border-radius: 3px, positioned top-left over image
+  - Card body (white background, padding: 20px):
+      H3: article title (2 lines max, overflow: hidden, font-size: 17px)
+      Date: muted grey, 13px, margin-bottom: 12px
+      "Read More →": accent color, 14px, font-weight: 600
+  - Hover: image scale(1.04) with overflow:hidden clip, card shadow deepens
+
+3 placeholder articles:
+  1. "Challenges of EV Adoption in Iran" — tag: EV
+  2. "NIOC and MAPNA Sign New Oil Field Contracts" — tag: Oil & Gas
+  3. "MAPNA WIT Joins the Oil and Gas Sector" — tag: Innovation
+
+Below grid:
+  "View All News →" button — outlined style (border: 2px solid accent,
+  color: accent, bg: transparent), centered, hover fills red
+```
+
+### Section 7 — Footer
+```
+Background: var(--color-bg-dark)
+Padding: 80px 0 40px
+
+Top area — 4-column grid:
+  COL 1: MAPNA logo (white) + 2-line tagline + social icons row
+         Social icons: LinkedIn, Twitter/X, YouTube — 24px SVGs, white,
+         hover: accent color, gap: 16px
+
+  COL 2: "Company"
+         About, Leadership, History, Sustainability, Press
+
+  COL 3: "Business Units"
+         Power, Oil & Gas, Railway, Water, Health, Electrification
+
+  COL 4: "Contact"
+         Address: Tehran, Iran
+         Phone: +98 21 XXXXXXXX
+         Email: info@mapnagroup.com
+         Links: Careers, Subsidiaries
+
+Divider: 1px solid var(--color-divider), margin: 40px 0
+
+Bottom bar (flex, space-between):
+  LEFT: "© 2024 MAPNA Group. All rights reserved."
+  RIGHT: Privacy Policy | Terms of Use
+  Font-size: 13px, color: var(--color-text-muted)
+
+Mobile: stack all columns, centered alignment
+```
+
+---
+
+## 3. INTERACTION & ANIMATION
+
+```
+Global:
+  scroll-behavior: smooth (CSS)
+  All transitions default to: 200ms ease unless specified otherwise
+
+Section entry animations (IntersectionObserver, threshold: 0.15):
+  Initial state:  opacity: 0; transform: translateY(24px)
+  Triggered state: opacity: 1; transform: translateY(0)
+  Transition: 600ms cubic-bezier(0.16, 1, 0.3, 1)
+  Stagger child elements: animation-delay += 80ms per child
+
+Nav on scroll:
+  After 10px: add box-shadow: 0 2px 20px rgba(0,0,0,0.4)
+
+Hero CTA hover:
+  filter: brightness(1.1)
+  transform: translateY(-2px)
+  transition: 150ms ease
+
+Card hover: see Section 3 spec above
+
+Stat counters: see Section 4 spec above
+
+News image zoom on card hover:
+  img { transition: transform 400ms ease; }
+  card:hover img { transform: scale(1.04); }
+  Apply overflow: hidden on the image wrapper
+
+```
+
+---
+
+## 4. RESPONSIVE BREAKPOINTS
+
+```
+Mobile first. Define these breakpoints:
+  --bp-sm: 480px
+  --bp-md: 768px
+  --bp-lg: 1024px
+  --bp-xl: 1280px
+
+Key responsive rules:
+  < 768px:
+    Nav: hamburger drawer
+    Hero: content bottom-padding 40px, font-size clamps down
+    Fields of Activity: 1-column stack
+    Stats: 2×2 grid
+    CEO section: image stacked above quote, full-width
+    News: 1 column
+    Footer: all columns stacked, centered
+
+  768–1023px:
+    Fields of Activity: 2 columns
+    News: 2 columns
+    CEO: 2-col maintained but narrower gap
+
+  ≥ 1024px:
+    Full desktop layout as specced above
+```
+
+---
+
+## 5. BILINGUAL / RTL SUPPORT
+
+```
+The site has EN and FA (Persian) versions. When generating:
+  - All layout must mirror correctly in RTL mode
+  - Use logical CSS properties: margin-inline-start, padding-inline-end, etc.
+  - Text-align: start (not left) by default
+  - FA fonts: Vazirmatn (load from Google Fonts or CDN)
+  - Language toggle button switches <html dir="rtl" lang="fa"> ↔ <html dir="ltr" lang="en">
+  - Arrow glyphs ("→") must flip to ("←") in RTL using CSS: [dir="rtl"] .arrow { transform: scaleX(-1); }
+```
+
+---
+
+## 6. ACCESSIBILITY
+
+```
+- All images: descriptive alt attributes (never empty for content images)
+- Nav links: aria-label on the <nav> element: aria-label="Main navigation"
+- Hamburger button: aria-expanded, aria-controls targeting the drawer ID
+- Stat section: aria-live="polite" on counter elements for screen readers
+- Color contrast: all text must pass WCAG AA (4.5:1 for body, 3:1 for large text)
+- Focus styles: visible outline on all interactive elements
+  (outline: 2px solid var(--color-accent); outline-offset: 3px)
+- Skip-to-content link as first element in <body>
+```
+
+---
+
+## 7. TECH STACK & DELIVERY RULES
+
+```
+Default output: single self-contained HTML file
+  - Embedded <style> for CSS (use CSS custom properties, no preprocessor needed)
+  - Embedded <script> for vanilla JS (IntersectionObserver, counter, nav scroll)
+  - No external JS frameworks unless explicitly requested
+
+If React/Next.js is requested:
+  - Use Tailwind CSS (extend theme with the color tokens above)
+  - Components map 1:1 to sections: <HeroSection />, <FieldsOfActivity />,
+    <StatsBar />, <LeadershipQuote />, <NewsGrid />, <SiteFooter />
+  - Use next/image for all images (fill + object-cover pattern)
+
+Asset handling:
+  - Placeholder images → picsum.photos as specced
+  - Icons → inline SVGs (no icon font libraries)
+  - Fonts → Google Fonts @import in <head> or next/font
+
+Code quality:
+  - No inline styles (use CSS classes or Tailwind utilities only)
+  - Semantic HTML: <header>, <nav>, <main>, <section>, <article>, <footer>
+  - Section IDs for anchor nav: #about, #fields, #stats, #news, #contact
+  - Mark all placeholder content: <!-- TODO: replace with real asset -->
+  - Complete each section before starting the next
+```
+
+---
+
+## 8. COPY STRINGS (Use verbatim — do not paraphrase)
+
+```
+Hero eyebrow:    "ENGINEERING PROGRESS"
+Hero H1:         "Empowering Tomorrow"
+Hero body:       "As an innovative and solution-oriented company, we are
+                  dedicated to enhancing the quality of life and fostering
+                  a better world through cutting-edge technologies and
+                  advanced engineering solutions."
+Hero CTA:        "Explore Our Work"
+
+Fields intro:    "MAPNA plays a leading role in various industrial fields
+                  by utilizing its unparalleled engineering potential."
+
+CEO quote:       "Our mission is to develop projects that transcend time
+                  and geography, improving environmental, social, and
+                  economic conditions while paving the way for a sustainable
+                  future for generations to come."
+CEO name:        "Mohammad Owliya"
+CEO title:       "President, MAPNA Group"
+
+Footer tagline:  "Engineering Progress. Empowering Tomorrow."
+```

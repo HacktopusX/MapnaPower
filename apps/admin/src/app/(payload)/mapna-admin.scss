@@ -1,0 +1,305 @@
+/* MAPNA CMS admin shell — mirrors original AdminShell design */
+
+.mapna-nav-brand {
+  padding: 1.25rem 1.5rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+  .mapna-logo {
+    height: 2rem;
+  }
+
+  &__subtitle {
+    margin: 0.5rem 0 0;
+    color: var(--mapna-text-muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+.mapna-nav-dashboard {
+  padding: 0.75rem 0.75rem 0;
+
+  &__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0.625rem 0.875rem;
+    border-radius: 4px;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 200ms ease, color 200ms ease;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+    }
+
+    &--active {
+      background-color: var(--mapna-accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    &--external {
+      gap: 0.375rem;
+    }
+  }
+
+  &__external-icon {
+    font-size: 0.75rem;
+    opacity: 0.7;
+  }
+
+  &__indicator {
+    display: none;
+  }
+}
+
+.mapna-nav-future {
+  margin-top: 0.5rem;
+  padding: 0 0.75rem 1rem;
+
+  &__label {
+    margin: 0 0 0.5rem 0.875rem;
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: block;
+    padding: 0.5rem 0.875rem;
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 0.8125rem;
+    cursor: not-allowed;
+  }
+}
+
+.mapna-nav-user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0.75rem 1rem;
+  padding: 0.875rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+  &__avatar {
+    display: flex;
+    height: 2.25rem;
+    width: 2.25rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background-color: var(--mapna-accent);
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  &__meta {
+    min-width: 0;
+  }
+
+  &__name {
+    margin: 0;
+    overflow: hidden;
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__role {
+    margin: 0.125rem 0 0;
+    color: var(--mapna-text-muted);
+    font-size: 0.6875rem;
+    text-transform: lowercase;
+  }
+
+  &__email {
+    margin: 0.125rem 0 0;
+    overflow: hidden;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 0.6875rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.mapna-dashboard {
+  margin-bottom: 2rem;
+
+  &__header {
+    margin-bottom: 2rem;
+  }
+
+  &__eyebrow {
+    margin: 0 0 0.5rem;
+    color: var(--mapna-accent);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    margin: 0;
+    color: var(--mapna-text-on-light);
+    font-family: var(--font-serif);
+    font-size: 1.875rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  &__subtitle {
+    margin: 0.5rem 0 0;
+    color: var(--mapna-text-muted);
+    font-size: 1rem;
+  }
+
+  &__widgets {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+
+    @media (min-width: 640px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (min-width: 1280px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  &__widget {
+    padding: 1.5rem;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+
+  &__widget-label {
+    margin: 0;
+    color: var(--mapna-text-muted);
+    font-size: 0.875rem;
+  }
+
+  &__widget-value {
+    margin: 0.5rem 0 0;
+    color: var(--mapna-bg-dark);
+    font-family: var(--font-serif);
+    font-size: 1.875rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  &__widget-change {
+    margin: 0.25rem 0 0;
+    color: var(--mapna-accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  &__widget-link {
+    display: inline-block;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__panels {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+
+    @media (min-width: 1024px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__panel {
+    padding: 1.5rem;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+
+  &__panel-title {
+    margin: 0 0 1rem;
+    color: var(--mapna-text-on-light);
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    color: var(--mapna-text-on-light);
+    font-size: 0.875rem;
+
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+  }
+
+  &__badge {
+    flex-shrink: 0;
+    padding: 0.125rem 0.5rem;
+    border-radius: 4px;
+    background: var(--mapna-bg-light);
+    color: var(--mapna-text-muted);
+    font-size: 0.75rem;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  &__action {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--mapna-accent);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--mapna-accent);
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background-color 200ms ease, color 200ms ease;
+
+    &:hover {
+      background: var(--mapna-accent);
+      color: #ffffff;
+    }
+  }
+}

@@ -1,0 +1,167 @@
+---
+description: >
+  MAPNA CMS platform MVP scope — product requirements, feature boundaries,
+  architecture principles, and delivery priorities. Complements mapna-design.mdc.
+alwaysApply: true
+---
+
+# MAPNA CMS Platform — MVP Scope
+
+This project is a **MAPNA Group–themed content platform with an advanced admin CMS**,
+not a static marketing clone alone. Public pages follow `mapna-design.mdc`; admin and
+CMS surfaces reuse the same design tokens but optimize for density and workflow.
+
+---
+
+## MVP Feature Matrix
+
+| # | Feature | MVP status | Notes |
+|---|---------|------------|-------|
+| 1 | MAPNA public theme | **In scope** | Follow `mapna-design.mdc` verbatim for public pages |
+| 2 | Advanced customizable admin CMS | **In scope** | Dashboard layout, widgets, role-based nav, configurable views |
+| 3 | Form builder + content creation | **In scope** | Drag/drop or block-based forms; rich content editor |
+| 4 | Carousel / slide builder | **In scope** | Reusable slide component; admin preview |
+| 5 | Video + image support | **In scope** | Upload, optimize, alt text, poster frames for video |
+| 6 | SEO | **Deferred** | Do not implement now; leave hooks (meta fields, slugs, sitemap stub) |
+| 7 | User management + granular access | **In scope** | RBAC with resource-level permissions |
+| 8 | Auction pricing | **In scope** | CMS-managed auctions: lots, bids, schedules, status |
+| 9 | Link shortening | **In scope** | Short codes, redirects, click tracking |
+| 10 | Page view / engagement analytics | **In scope** | Views, sessions, dwell time, top pages, referrers |
+
+---
+
+## Architecture Principles
+
+```
+Public site          Admin CMS              Shared services
+─────────────        ─────────────          ────────────────
+Themed pages    ←→   Content API       ←→   Auth / RBAC
+Form submissions     Media library          Analytics ingest
+Short-link redirects Form builder           Link resolver
+Auction listings     Slide/carousel editor  Auction engine
+```
+
+- **Monorepo-friendly layout**: `apps/web` (public), `apps/admin` (CMS), `packages/*` (shared UI, auth, db).
+- **API-first**: Admin and public both consume the same backend; no admin-only business logic in the browser only.
+- **Extensible content model**: Pages, blocks, forms, slides, auctions, and short links are first-class entities — not hard-coded HTML.
+- **Audit trail**: Log create/update/delete on CMS entities and permission changes (required for granular access).
+
+---
+
+## Feature Specifications
+
+### 1. Public Theme (existing rule)
+
+All public-facing pages use tokens, typography, sections, and copy from `mapna-design.mdc`.
+CMS-rendered content (news, carousels, forms) must inherit MAPNA colors, fonts, and spacing.
+
+### 2. Advanced Admin CMS
+
+- Customizable dashboard: draggable widget grid (recent content, analytics snapshot, pending forms, active auctions).
+- Sidebar nav filtered by role/permission.
+- Global settings: site name, default locale (EN/FA), media limits, feature toggles.
+- Content list views: filter, sort, bulk actions, publish/draft/schedule states.
+
+### 3. Form Builder & Content Creation
+
+- **Forms**: field types — text, textarea, email, phone, select, checkbox, radio, file, date; validation rules; success message; optional email/webhook on submit.
+- **Content**: block editor (hero, rich text, image, video, carousel embed, CTA, stats, news grid); bilingual fields where applicable.
+- Store submissions in DB; export CSV from admin.
+
+### 4. Carousel / Slide Builder
+
+- Slide fields: image or video, headline, body, CTA label + URL, display order.
+- Autoplay, interval, pause-on-hover; accessible prev/next controls.
+- Live preview in admin; publish to public carousel block.
+
+### 5. Media Library
+
+- Upload images (JPEG, PNG, WebP) and video (MP4, WebM); max size configurable.
+- Thumbnails, dimensions, MIME type, alt text (required for images).
+- Video: poster image, optional muted autoplay flag for hero use.
+- Reuse assets across pages, slides, and news.
+
+### 6. SEO (deferred — design only)
+
+Do **not** build sitemap generation, Open Graph rendering, or structured data in MVP.
+**Do** reserve: `slug`, `metaTitle`, `metaDescription` columns on content entities for later.
+
+### 7. User Management & Granular Access
+
+Roles (seed): `super_admin`, `editor`, `analyst`, `auction_manager`, `viewer`.
+
+Permission granularity — assign per role or per user:
+
+| Resource | Actions |
+|----------|---------|
+| pages, news, slides | create, read, update, delete, publish |
+| forms | create, read, update, delete, view_submissions |
+| media | upload, read, delete |
+| users, roles | create, read, update, delete |
+| auctions | create, read, update, delete, manage_bids |
+| short_links | create, read, update, delete |
+| analytics | read, export |
+
+Enforce permissions on **every** API route and admin route; default deny.
+
+### 8. Auction Pricing
+
+CMS entity: **Auction** — title, description, media, start/end datetime, status (`draft` | `scheduled` | `live` | `closed`), currency.
+
+CMS entity: **Lot** — linked to auction, starting price, current price, bid increment, winner (nullable).
+
+Bid log: user/session, amount, timestamp; prevent bids after close or below increment.
+
+Public: listing page + lot detail; admin: manage auctions, view bid history, manual close/extend.
+
+### 9. Link Shortening
+
+- Create short code (auto or custom slug) → target URL.
+- `GET /r/:code` — 302 redirect; record click (timestamp, referrer, user-agent, geo if available).
+- Admin: list links, edit target, disable, view click stats per link.
+
+### 10. Page View & Engagement Analytics
+
+Track on public site (privacy-conscious, no PII in events):
+
+- `page_view` — path, referrer, session id, locale
+- `engagement` — time on page (heartbeat or unload), scroll depth (optional MVP: time only)
+
+Admin analytics dashboard (Google Analytics–style basics):
+
+- Total views, unique sessions, avg. time on page
+- Top pages, top referrers, views over time (daily chart)
+- Per short-link and per auction page breakdowns
+
+Use server-side aggregation (daily rollups) to keep queries fast.
+
+---
+
+## Delivery Phases (recommended)
+
+1. **Foundation** — project scaffold, auth/RBAC, media library, public shell themed per `mapna-design.mdc`
+2. **Content** — block editor, pages, news, carousel builder
+3. **Forms** — form builder + submissions
+4. **Growth tools** — link shortening + analytics ingest + dashboard
+5. **Auctions** — auction/lot CRUD, bidding, public listings
+
+SEO implementation is a **post-MVP phase**; do not block other work on it.
+
+---
+
+## Non-Goals (MVP)
+
+- Multi-tenant / white-label hosting
+- Full SEO suite (sitemap, OG tags, schema.org)
+- Payment gateway integration for auctions (record bids only unless specified later)
+- Native mobile apps
+- Real-time collaborative editing
+
+---
+
+## Agent Instructions
+
+- Before adding UI, check `mapna-design.mdc` for public pages; admin may use compact layouts but **same color tokens**.
+- When a feature touches permissions, define the permission key and enforce server-side in the same PR.
+- Prefer reusable blocks/components over one-off pages.
+- Ask before inventing copy, pricing rules, or auction legal flows not specified above.
