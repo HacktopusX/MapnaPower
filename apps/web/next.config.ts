@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+const isDev = process.env.NODE_ENV === "development";
+
 const nextConfig: NextConfig = {
   transpilePackages: ["@mapna/ui"],
   images: {
@@ -9,6 +11,8 @@ const nextConfig: NextConfig = {
         hostname: "picsum.photos",
       },
     ],
+    // Avoid server-side fetch timeouts for remote placeholders during dev.
+    unoptimized: isDev,
   },
 };
 

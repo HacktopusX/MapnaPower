@@ -53,7 +53,7 @@ export function SiteFooter() {
       <div className="container-content">
         <div className="grid grid-cols-1 gap-12 text-center md:grid-cols-2 md:text-start lg:grid-cols-4">
           <div className="flex flex-col items-center md:items-start">
-            <MapnaLogo className="text-white" />
+            <MapnaLogo />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-text-muted">
               Engineering Progress. Empowering Tomorrow.
             </p>

@@ -1,30 +1,32 @@
 import { cn } from "../lib/cn";
 
+/** Public path — place `mapna-logo-en-horizontal.png` in each app's `/public/brand/`. */
+export const MAPNA_LOGO_EN_SRC = "/brand/mapna-logo-en-horizontal.png";
+
+const LOGO_WIDTH = 236;
+const LOGO_HEIGHT = 45;
+
 interface MapnaLogoProps {
   className?: string;
+  src?: string;
+  priority?: boolean;
 }
 
-export function MapnaLogo({ className }: MapnaLogoProps) {
+export function MapnaLogo({
+  className,
+  src = MAPNA_LOGO_EN_SRC,
+  priority = false,
+}: MapnaLogoProps) {
   return (
-    <svg
-      className={cn("h-8 w-auto", className)}
-      viewBox="0 0 140 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-label="MAPNA Group"
-      role="img"
-    >
-      <text
-        x="0"
-        y="26"
-        fontFamily="var(--font-montserrat), sans-serif"
-        fontSize="28"
-        fontWeight="800"
-        letterSpacing="0.06em"
-      >
-        <tspan className="fill-white">MAP</tspan>
-        <tspan className="fill-accent">NA</tspan>
-      </text>
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element -- shared package; consumers may wrap with next/image
+    <img
+      src={src}
+      alt="MAPNA Group"
+      width={LOGO_WIDTH}
+      height={LOGO_HEIGHT}
+      className={cn("h-8 w-auto object-contain md:h-10", className)}
+      decoding="async"
+      fetchPriority={priority ? "high" : undefined}
+    />
   );
 }

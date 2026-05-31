@@ -1,4 +1,4 @@
-export { MapnaLogo } from "./components/MapnaLogo";
+export { MapnaLogo, MAPNA_LOGO_EN_SRC } from "./components/MapnaLogo";
 export { Eyebrow } from "./components/Eyebrow";
 export { SectionHeading } from "./components/SectionHeading";
 export { ArrowLink } from "./components/ArrowLink";
