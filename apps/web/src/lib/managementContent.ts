@@ -29,36 +29,42 @@ export const BOARD_MEMBERS = [
     name: "Dr. Abbas Aliabadi",
     role: "Chairman of the Board",
     imageSeed: "board-chairman",
+    bio: "Provides strategic leadership and governance oversight across MAPNA Group's power, oil & gas, and mobility divisions.",
   },
   {
     id: "vice-chair",
     name: "Eng. Mohammad Reza",
     role: "Vice Chairman",
     imageSeed: "board-vice-chair",
+    bio: "Supports board deliberations on capital projects, subsidiary performance, and long-term industrial policy.",
   },
   {
     id: "member-1",
     name: "Dr. Hassan Karimi",
     role: "Board Member",
     imageSeed: "board-member-1",
+    bio: "Brings deep expertise in energy systems engineering and large-scale EPC project evaluation.",
   },
   {
     id: "member-2",
     name: "Eng. Ali Mohammadi",
     role: "Board Member",
     imageSeed: "board-member-2",
+    bio: "Advises on manufacturing capacity, supply-chain resilience, and technology localization programs.",
   },
   {
     id: "member-3",
     name: "Dr. Sara Ahmadi",
     role: "Board Member",
     imageSeed: "board-member-3",
+    bio: "Focuses on financial governance, risk frameworks, and investor-relations transparency.",
   },
   {
     id: "member-4",
     name: "Eng. Reza Hosseini",
     role: "Board Member",
     imageSeed: "board-member-4",
+    bio: "Contributes operational insight on rail mobility, electrification, and cross-division coordination.",
   },
 ] as const;
 

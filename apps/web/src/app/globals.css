@@ -56,24 +56,243 @@
   }
 }
 
-.management-members-track {
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+/* Management board — leadership dossier layout */
+.management-board-layout {
+  display: grid;
+  gap: 1.5rem;
 }
 
-.management-members-track::-webkit-scrollbar {
-  display: none;
+@media (min-width: 1024px) {
+  .management-board-layout {
+    grid-template-columns: minmax(260px, 300px) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
 }
 
-.management-member-card {
-  width: min(220px, 70vw);
+.management-board-roster {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.management-board-roster-label {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted, #6b7280);
+}
+
+.management-board-roster-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: min(520px, 62vh);
+  overflow-y: auto;
+  padding-right: 0.25rem;
+  scroll-snap-type: y proximity;
+  scrollbar-width: thin;
+}
+
+.management-board-main {
+  min-width: 0;
+}
+
+.management-board-stage {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .management-board-stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: stretch;
+  }
+}
+
+.management-board-portrait-glare {
+  min-height: 320px;
+}
+
+@media (min-width: 1024px) {
+  .management-board-portrait-glare {
+    min-height: 460px;
+  }
+}
+
+.management-board-portrait {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 16px 40px rgba(26, 26, 26, 0.1);
+}
+
+.management-board-portrait-shell {
+  position: relative;
+}
+
+.management-board-portrait-slide {
+  position: absolute;
+  inset: 0;
+}
+
+.management-board-detail {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.5rem 0;
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .management-board-detail {
+    padding: 1.5rem 0 1.5rem 0.5rem;
+  }
+}
+
+.management-board-portrait-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 20px;
+  box-shadow: inset 0 -120px 80px rgba(26, 26, 26, 0.28);
+}
+
+.management-board-name {
+  font-family: var(--font-display, inherit);
+  font-size: clamp(1.35rem, 2.8vw, 2rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--color-bg-dark, #1a1a1a);
+}
+
+.management-board-role {
+  margin-top: 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.management-board-rule {
+  width: 56px;
+  height: 2px;
+  margin: 1.5rem 0 1.25rem;
+  background: var(--color-accent);
+}
+
+.management-board-bio {
+  max-width: 42ch;
+  font-size: clamp(0.92rem, 1.1vw, 1rem);
+  line-height: 1.75;
+  color: var(--color-text-muted, #6b7280);
+}
+
+.management-board-roster-item {
   scroll-snap-align: start;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.85rem;
+  border: 1px solid rgba(26, 26, 26, 0.1);
+  border-left: 3px solid transparent;
+  border-radius: 14px;
+  background: #fff;
+  padding: 0.65rem 0.85rem 0.65rem 0.75rem;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
 }
 
-@media (min-width: 768px) {
-  .management-member-card {
-    width: min(240px, 24vw);
+.management-board-roster-item:hover,
+.management-board-roster-item:focus-visible {
+  border-color: rgba(26, 26, 26, 0.16);
+  box-shadow: 0 8px 24px rgba(26, 26, 26, 0.06);
+}
+
+.management-board-roster-item[data-active="true"] {
+  border-color: rgba(232, 93, 4, 0.28);
+  border-left-color: var(--color-accent);
+  box-shadow: 0 10px 28px rgba(232, 93, 4, 0.1);
+}
+
+.management-board-roster-item:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.management-board-roster-thumb {
+  position: relative;
+  flex-shrink: 0;
+  width: 3.25rem;
+  height: 3.25rem;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--color-bg-light, #f5f5f5);
+}
+
+.management-board-roster-item:not([data-active="true"]) .management-board-roster-thumb img {
+  filter: grayscale(1) saturate(0.75);
+  opacity: 0.82;
+  transition:
+    filter 0.35s ease,
+    opacity 0.35s ease;
+}
+
+.management-board-roster-item:hover .management-board-roster-thumb img,
+.management-board-roster-item[data-active="true"] .management-board-roster-thumb img {
+  filter: none;
+  opacity: 1;
+}
+
+.management-board-roster-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.management-board-roster-name {
+  font-family: var(--font-display, inherit);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--color-bg-dark, #1a1a1a);
+}
+
+.management-board-roster-role {
+  font-size: 0.64rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-muted, #6b7280);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .management-board-roster-item,
+  .management-board-roster-item:not([data-active="true"]) .management-board-roster-thumb img {
+    transition: none;
   }
 }
 
