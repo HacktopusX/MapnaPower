@@ -1,32 +1,42 @@
 import Image from "next/image";
 import { ScrollReveal } from "@mapna/ui";
 
-const NEWS_ITEMS = [
+const DEFAULT_ITEMS = [
   {
     title:
       "IRI Railways' CEO Highlights Joint Cooperation with MAPNA Group During Visit to MAPNA Locomotive Factory",
-    seed: "railway",
+    imageUrl: "https://picsum.photos/seed/railway/400/300",
   },
   {
     title: "MAPNA Group Receives FAC for Steam Unit of Khorramabad CCPP",
-    seed: "powerplant",
+    imageUrl: "https://picsum.photos/seed/powerplant/400/300",
   },
   {
     title:
       "Commissioning of Sanitary and Advanced Treatment Sections of Esfahan Steel Co. Wastewater Treatment Plant",
-    seed: "infrastructure",
+    imageUrl: "https://picsum.photos/seed/infrastructure/400/300",
   },
   {
     title: "Khalil Behbahani Appointed as New CEO of MAPNA Group",
-    seed: "engineering",
+    imageUrl: "https://picsum.photos/seed/engineering/400/300",
   },
   {
     title: "MAPNA Group Inaugurates 2-Megawatt EV Charging Station in Eastern Tehran",
-    seed: "turbine",
+    imageUrl: "https://picsum.photos/seed/turbine/400/300",
   },
 ];
 
-export function NewsGlassSlider() {
+const DEFAULT_BACKGROUND = "https://picsum.photos/seed/powerplant/1920/900";
+
+export type NewsGlassSliderProps = {
+  backgroundUrl?: string;
+  items?: { title: string; imageUrl: string }[];
+};
+
+export function NewsGlassSlider({
+  backgroundUrl = DEFAULT_BACKGROUND,
+  items = DEFAULT_ITEMS,
+}: NewsGlassSliderProps = {}) {
   return (
     <section
       id="news"
@@ -35,7 +45,7 @@ export function NewsGlassSlider() {
     >
       {/* TODO: replace with real asset */}
       <Image
-        src="https://picsum.photos/seed/powerplant/1920/900"
+        src={backgroundUrl}
         alt=""
         fill
         className="object-cover"
@@ -55,7 +65,7 @@ export function NewsGlassSlider() {
               className="news-track flex gap-5 overflow-x-auto pb-2 md:gap-6"
               role="list"
             >
-              {NEWS_ITEMS.map((item, index) => (
+              {items.map((item, index) => (
                 <article
                   key={item.title}
                   role="listitem"
@@ -66,7 +76,7 @@ export function NewsGlassSlider() {
                     <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
                       {/* TODO: replace with real asset */}
                       <Image
-                        src={`https://picsum.photos/seed/${item.seed}/400/300`}
+                        src={item.imageUrl}
                         alt=""
                         fill
                         className="object-cover transition-transform duration-400 group-hover:scale-[1.03]"

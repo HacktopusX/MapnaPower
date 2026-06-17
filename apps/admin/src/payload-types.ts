@@ -65,7 +65,14 @@ export interface Config {
   auth: {
     users: UserAuthOperations;
   };
-  blocks: {};
+  blocks: {
+    hero: HeroBlock;
+    newsSlider: NewsSliderBlock;
+    fieldsOfActivity: FieldsOfActivityBlock;
+    exploreGrid: ExploreGridBlock;
+    stats: StatsBlock;
+    leadershipQuote: LeadershipQuoteBlock;
+  };
   collections: {
     users: User;
     media: Media;
@@ -123,6 +130,135 @@ export interface UserAuthOperations {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeroBlock".
+ */
+export interface HeroBlock {
+  eyebrow?: string | null;
+  headline: string;
+  body?: string | null;
+  ctaLabel?: string | null;
+  ctaUrl?: string | null;
+  /**
+   * Optional. Falls back to placeholder image when empty.
+   */
+  background?: (number | null) | Media;
+  /**
+   * Picsum placeholder seed when no background upload is set.
+   */
+  imageSeed?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'hero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  alt: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NewsSliderBlock".
+ */
+export interface NewsSliderBlock {
+  backgroundSeed?: string | null;
+  items?:
+    | {
+        title: string;
+        /**
+         * Picsum seed for card thumbnail.
+         */
+        imageSeed?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'newsSlider';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FieldsOfActivityBlock".
+ */
+export interface FieldsOfActivityBlock {
+  intro?: string | null;
+  cards?:
+    | {
+        label: string;
+        href?: string | null;
+        imageSeed?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'fieldsOfActivity';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ExploreGridBlock".
+ */
+export interface ExploreGridBlock {
+  tiles?:
+    | {
+        title: string;
+        subtitle?: string | null;
+        href?: string | null;
+        imageSeed?: string | null;
+        badge?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'exploreGrid';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatsBlock".
+ */
+export interface StatsBlock {
+  items?:
+    | {
+        value: number;
+        suffix?: string | null;
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'stats';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LeadershipQuoteBlock".
+ */
+export interface LeadershipQuoteBlock {
+  quote: string;
+  name?: string | null;
+  title?: string | null;
+  photo?: (number | null) | Media;
+  imageSeed?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'leadershipQuote';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -149,25 +285,8 @@ export interface User {
   collection: 'users';
 }
 /**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  alt: string;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
+ * Compose public pages with layout blocks. Homepage uses slug “home”.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages".
  */
@@ -187,8 +306,15 @@ export interface Page {
    * SEO hook — deferred in MVP
    */
   metaDescription?: string | null;
+  /**
+   * Page sections in display order. Used by the public site block renderer.
+   */
+  layout?:
+    | (HeroBlock | NewsSliderBlock | FieldsOfActivityBlock | ExploreGridBlock | StatsBlock | LeadershipQuoteBlock)[]
+    | null;
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -363,8 +489,114 @@ export interface PagesSelect<T extends boolean = true> {
   status?: T;
   metaTitle?: T;
   metaDescription?: T;
+  layout?:
+    | T
+    | {
+        hero?: T | HeroBlockSelect<T>;
+        newsSlider?: T | NewsSliderBlockSelect<T>;
+        fieldsOfActivity?: T | FieldsOfActivityBlockSelect<T>;
+        exploreGrid?: T | ExploreGridBlockSelect<T>;
+        stats?: T | StatsBlockSelect<T>;
+        leadershipQuote?: T | LeadershipQuoteBlockSelect<T>;
+      };
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeroBlock_select".
+ */
+export interface HeroBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  headline?: T;
+  body?: T;
+  ctaLabel?: T;
+  ctaUrl?: T;
+  background?: T;
+  imageSeed?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NewsSliderBlock_select".
+ */
+export interface NewsSliderBlockSelect<T extends boolean = true> {
+  backgroundSeed?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        imageSeed?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FieldsOfActivityBlock_select".
+ */
+export interface FieldsOfActivityBlockSelect<T extends boolean = true> {
+  intro?: T;
+  cards?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        imageSeed?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ExploreGridBlock_select".
+ */
+export interface ExploreGridBlockSelect<T extends boolean = true> {
+  tiles?:
+    | T
+    | {
+        title?: T;
+        subtitle?: T;
+        href?: T;
+        imageSeed?: T;
+        badge?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatsBlock_select".
+ */
+export interface StatsBlockSelect<T extends boolean = true> {
+  items?:
+    | T
+    | {
+        value?: T;
+        suffix?: T;
+        label?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LeadershipQuoteBlock_select".
+ */
+export interface LeadershipQuoteBlockSelect<T extends boolean = true> {
+  quote?: T;
+  name?: T;
+  title?: T;
+  photo?: T;
+  imageSeed?: T;
+  id?: T;
+  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

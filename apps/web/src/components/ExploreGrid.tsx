@@ -2,18 +2,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { ScrollReveal } from "@mapna/ui";
 
-const TILES = [
+const DEFAULT_TILES = [
   {
     title: "Products",
     subtitle: "MAPNA's key products",
     href: "#products",
-    seed: "turbine",
+    imageUrl: "https://picsum.photos/seed/turbine/800/600",
   },
   {
     title: "Projects",
     subtitle: "MAPNA's Achievements in Major Projects",
     href: "#projects",
-    seed: "powerplant",
+    imageUrl: "https://picsum.photos/seed/powerplant/800/600",
     badge: "UPDATED",
   },
   {
@@ -21,17 +21,27 @@ const TILES = [
     subtitle:
       "Join the industry pioneers and contribute to the development of innovative projects.",
     href: "#careers",
-    seed: "engineering",
+    imageUrl: "https://picsum.photos/seed/engineering/800/600",
   },
   {
     title: "Companies",
     subtitle: "Subsidiaries and Affiliates of MAPNA Group",
     href: "#subsidiaries",
-    seed: "infrastructure",
+    imageUrl: "https://picsum.photos/seed/infrastructure/800/600",
   },
 ];
 
-export function ExploreGrid() {
+export type ExploreGridProps = {
+  tiles?: {
+    title: string;
+    subtitle: string;
+    href: string;
+    imageUrl: string;
+    badge?: string;
+  }[];
+};
+
+export function ExploreGrid({ tiles = DEFAULT_TILES }: ExploreGridProps = {}) {
   return (
     <section
       id="explore"
@@ -43,7 +53,7 @@ export function ExploreGrid() {
         <ScrollReveal>
           <div className="explore-grid mx-auto max-w-content overflow-hidden rounded-2xl border border-white/20">
             <div className="grid grid-cols-1 md:grid-cols-2">
-              {TILES.map((tile, index) => (
+              {tiles.map((tile, index) => (
                 <Link
                   key={tile.title}
                   href={tile.href}
@@ -52,7 +62,7 @@ export function ExploreGrid() {
                 >
                   {/* TODO: replace with real asset */}
                   <Image
-                    src={`https://picsum.photos/seed/${tile.seed}/800/600`}
+                    src={tile.imageUrl}
                     alt=""
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"

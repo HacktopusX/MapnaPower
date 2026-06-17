@@ -1,7 +1,27 @@
 import Image from "next/image";
 import { ScrollReveal } from "@mapna/ui";
 
-export function LeadershipQuote() {
+const DEFAULTS = {
+  quote:
+    "Our mission is to develop projects that transcend time and geography, improving environmental, social, and economic conditions while paving the way for a sustainable future for generations to come.",
+  name: "Mohammad Owliya",
+  title: "President, MAPNA Group",
+  imageUrl: "https://picsum.photos/seed/portrait/480/600",
+};
+
+export type LeadershipQuoteProps = {
+  quote?: string;
+  name?: string;
+  title?: string;
+  imageUrl?: string;
+};
+
+export function LeadershipQuote({
+  quote = DEFAULTS.quote,
+  name = DEFAULTS.name,
+  title = DEFAULTS.title,
+  imageUrl = DEFAULTS.imageUrl,
+}: LeadershipQuoteProps = {}) {
   return (
     <section id="about" className="section-padding bg-white">
       <div className="container-content mx-auto max-w-quote">
@@ -10,8 +30,8 @@ export function LeadershipQuote() {
             {/* TODO: replace with real asset */}
             <div className="relative aspect-[4/5] w-full max-w-md overflow-hidden rounded shadow-lg">
               <Image
-                src="https://picsum.photos/seed/portrait/480/600"
-                alt="Mohammad Owliya, President of MAPNA Group"
+                src={imageUrl}
+                alt={`${name}, ${title}`}
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 480px"
@@ -28,16 +48,11 @@ export function LeadershipQuote() {
                 &ldquo;
               </span>
               <blockquote className="relative text-2xl font-medium leading-relaxed text-text-on-light">
-                Our mission is to develop projects that transcend time and
-                geography, improving environmental, social, and economic
-                conditions while paving the way for a sustainable future for
-                generations to come.
+                {quote}
               </blockquote>
               <footer className="mt-8">
-                <p className="font-bold text-text-on-light">Mohammad Owliya</p>
-                <p className="mt-1 text-sm text-text-muted">
-                  President, MAPNA Group
-                </p>
+                <p className="font-bold text-text-on-light">{name}</p>
+                <p className="mt-1 text-sm text-text-muted">{title}</p>
               </footer>
             </div>
           </ScrollReveal>

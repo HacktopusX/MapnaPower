@@ -2,33 +2,34 @@ import Image from "next/image";
 import Link from "next/link";
 import { ScrollReveal } from "@mapna/ui";
 
-const FIELDS = [
-  {
-    label: "Power & Water",
-    seed: "turbine",
-    href: "#power",
-  },
+const DEFAULT_FIELDS = [
+  { label: "Power & Water", href: "#power", imageUrl: "https://picsum.photos/seed/turbine/480/640" },
   {
     label: "Oil, Gas & Petrochemicals",
-    seed: "pipeline",
     href: "#oil-gas",
+    imageUrl: "https://picsum.photos/seed/pipeline/480/640",
   },
-  {
-    label: "Mobility",
-    seed: "railway",
-    href: "#mobility",
-  },
+  { label: "Mobility", href: "#mobility", imageUrl: "https://picsum.photos/seed/railway/480/640" },
   {
     label: "Investment",
-    seed: "infrastructure",
     href: "#investment",
+    imageUrl: "https://picsum.photos/seed/infrastructure/480/640",
   },
 ];
 
-const INTRO =
+const DEFAULT_INTRO =
   "MAPNA plays a leading role in various industrial fields by utilizing its unparalleled engineering potential.";
 
-export function FieldsOfActivity() {
+export type FieldsOfActivityProps = {
+  intro?: string;
+  cards?: { label: string; href: string; imageUrl: string }[];
+};
+
+export function FieldsOfActivity({
+  intro = DEFAULT_INTRO,
+  cards = DEFAULT_FIELDS,
+}: FieldsOfActivityProps = {}) {
+  const fields = cards;
   return (
     <section id="fields" className="section-padding bg-white">
       <div className="container-content">
@@ -39,7 +40,7 @@ export function FieldsOfActivity() {
                 Fields of Activity
               </h2>
               <p className="mt-4 text-base leading-relaxed text-text-on-light md:text-lg">
-                {INTRO}
+                {intro}
               </p>
               <div className="mt-5 h-1 w-16 bg-accent" aria-hidden="true" />
             </div>
@@ -51,7 +52,7 @@ export function FieldsOfActivity() {
         </ScrollReveal>
 
         <div className="grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-4">
-          {FIELDS.map((field, index) => (
+          {fields.map((field, index) => (
             <ScrollReveal key={field.label} delay={index * 80}>
               <Link
                 href={field.href}
@@ -59,7 +60,7 @@ export function FieldsOfActivity() {
               >
                 {/* TODO: replace with real asset */}
                 <Image
-                  src={`https://picsum.photos/seed/${field.seed}/480/640`}
+                  src={field.imageUrl}
                   alt={field.label}
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"

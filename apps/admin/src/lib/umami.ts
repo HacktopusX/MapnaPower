@@ -20,8 +20,6 @@ export type UmamiDashboardStats = {
   visitorsChangePct: number | null;
 };
 
-let cachedToken: { token: string; expiresAt: number } | null = null;
-
 function pctChange(current: number, previous: number): number | null {
   if (previous === 0) return current > 0 ? 100 : null;
   return Math.round(((current - previous) / previous) * 100);
@@ -49,10 +47,6 @@ async function getAuthToken(): Promise<string | null> {
 
   if (!apiUrl || !username || !password) return null;
 
-  if (cachedToken && cachedToken.expiresAt > Date.now()) {
-    return cachedToken.token;
-  }
-
   try {
     const res = await fetch(`${apiUrl}/api/auth/login`, {
       method: "POST",
@@ -64,14 +58,7 @@ async function getAuthToken(): Promise<string | null> {
     if (!res.ok) return null;
 
     const data = (await res.json()) as { token?: string };
-    if (!data.token) return null;
-
-    cachedToken = {
-      token: data.token,
-      expiresAt: Date.now() + 23 * 60 * 60 * 1000,
-    };
-
-    return data.token;
+    return data.token ?? null;
   } catch {
     return null;
   }

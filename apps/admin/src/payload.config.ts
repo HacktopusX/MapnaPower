@@ -5,10 +5,13 @@ import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { buildConfig } from "payload";
 import sharp from "sharp";
 
+import { pageBlocks } from "./blocks";
 import { Media } from "./collections/Media";
 import { News } from "./collections/News";
 import { Pages } from "./collections/Pages";
 import { Users } from "./collections/Users";
+import { migrations } from "./migrations";
+import { seedHomePage } from "./seed/homePage";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -38,8 +41,12 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
+  blocks: pageBlocks,
   collections: [Users, Media, Pages, News],
   editor: lexicalEditor(),
+  onInit: async (payload) => {
+    await seedHomePage(payload);
+  },
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: {
     outputFile: path.resolve(dirname, "payload-types.ts"),
@@ -48,6 +55,7 @@ export default buildConfig({
     client: {
       url: process.env.DATABASE_URL || `file:${path.resolve(dirname, "../payload.db")}`,
     },
+    prodMigrations: migrations,
   }),
   sharp,
 });

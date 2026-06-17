@@ -1,0 +1,502 @@
+{
+  "apps/admin/next.config.ts": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "8fd9a12ea6409ccc0da05f80ccca5a2a",
+    "semantic_hash": ""
+  },
+  "apps/admin/package.json": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "6b6dadd3ff07bd8ad31f91828a4b1ebb",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/app/(payload)/admin/[[...segments]]/not-found.tsx": {
+    "mtime": 1780168924.5843103,
+    "ast_hash": "65b9a7fd3822b1829b15275b3dcff1be",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/app/(payload)/admin/[[...segments]]/page.tsx": {
+    "mtime": 1780168923.9344795,
+    "ast_hash": "f1c9b01145ed8d658b1822b817665a0d",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/app/(payload)/admin/importMap.js": {
+    "mtime": 1780175039.490856,
+    "ast_hash": "024825dd9b2addbdeaf97708755284cc",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/app/(payload)/api/[...slug]/route.ts": {
+    "mtime": 1780168925.0651848,
+    "ast_hash": "20060be3d09b5e09ea57e17d6299031a",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/app/(payload)/api/graphql/route.ts": {
+    "mtime": 1780168925.3987646,
+    "ast_hash": "877c7afa87115eb5d39c0060537af172",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/app/(payload)/layout.tsx": {
+    "mtime": 1780253647.066179,
+    "ast_hash": "5dbec4ea11962484e5e421ca6c7e57f1",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/app/api/preview/page/route.ts": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "c84165ff8df0017488631ce4bac2e11c",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/blocks/ExploreGridBlock.ts": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "dc3dd9dc866efc506378db2b59c0d57e",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/blocks/FieldsOfActivityBlock.ts": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "94fb9f21f688056be4b27cf8d28d98a1",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/blocks/HeroBlock.ts": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "4e735754e064f886f975998738388b08",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/blocks/LeadershipQuoteBlock.ts": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "9dee89d7dc050e75e1e790747ee870eb",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/blocks/NewsSliderBlock.ts": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "cb881ada71fe3b4711c47e191e3626b9",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/blocks/StatsBlock.ts": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "c0f35eef6fac8610f4e933eb522a63a4",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/blocks/index.ts": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "dca656b4a284202b9294c5e361e27e2d",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/collections/Media.ts": {
+    "mtime": 1780168912.2278461,
+    "ast_hash": "ed61ea7503aa8fc9c696589917bc8116",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/collections/News.ts": {
+    "mtime": 1780168915.1520844,
+    "ast_hash": "33f5412f0730bfc481966a2977ccb1f0",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/collections/Pages.ts": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "64e52d40d0489bac1e4d8fb93975c596",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/collections/Users.ts": {
+    "mtime": 1780168911.824951,
+    "ast_hash": "fa171ee71bc61ab830afe501f6c4ed74",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/components/BeforeLogin.tsx": {
+    "mtime": 1780168917.4178271,
+    "ast_hash": "8aacd97c55c5576a1ce2e81611c39139",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/components/PayloadIcon.tsx": {
+    "mtime": 1780179357.5093117,
+    "ast_hash": "51747b1703ef3b4cc1180495fe6785bd",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/components/PayloadLogo.tsx": {
+    "mtime": 1780178176.3281615,
+    "ast_hash": "d9c61d75d864bb2574bbb81da8c334fb",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/components/admin/MapnaAnalyticsNavLink.tsx": {
+    "mtime": 1780175026.351279,
+    "ast_hash": "0444d15f57116711a9506d5c92dfe743",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/components/admin/MapnaDashboard.tsx": {
+    "mtime": 1780316957.5035324,
+    "ast_hash": "bd478de11d32017392c54b347eadf063",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/components/admin/MapnaFutureNavLinks.tsx": {
+    "mtime": 1780175032.0394638,
+    "ast_hash": "dab7f67ea7fe83041331e11f28a43f46",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/components/admin/MapnaNavBrand.tsx": {
+    "mtime": 1780242705.5021453,
+    "ast_hash": "f07f7b2bee6d73d5ac71dcb4fb239c43",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/components/admin/MapnaNavDashboardLink.tsx": {
+    "mtime": 1780169206.2160368,
+    "ast_hash": "d159771b0b06e5955b4bcc340e1ce5f2",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/components/admin/MapnaNavUser.tsx": {
+    "mtime": 1780169207.9099288,
+    "ast_hash": "9c261930438faa6daaca869358d5009d",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/lib/previewUrl.ts": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "8f5ab7039fe843076eb07150b6ed7710",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/lib/umami.ts": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "0b920db7835b606dffa2e5fa16d129b9",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/migrations/20260531_162200_add_pages_versions.ts": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "96ec90720061cee4003acfed305a797a",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/migrations/index.ts": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "6f6f3ced6095163b12a87aff464e886d",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/payload-types.ts": {
+    "mtime": 1780244287.9200146,
+    "ast_hash": "00b29372d9e72a5509da73be03389a82",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/payload.config.ts": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "f97ee0a2ff5fbcc7e6cbd8adda2ae52c",
+    "semantic_hash": ""
+  },
+  "apps/admin/src/seed/homePage.ts": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "a954aef5ab1d8114aff5f63410180103",
+    "semantic_hash": ""
+  },
+  "apps/admin/tsconfig.json": {
+    "mtime": 1780168907.5360684,
+    "ast_hash": "3c9dfa358d40cd5d3a072fe236f3f6dc",
+    "semantic_hash": ""
+  },
+  "apps/web/next.config.ts": {
+    "mtime": 1781098736.7155495,
+    "ast_hash": "6d8d74a3fcbbdc2f70d830c8ecd45ec4",
+    "semantic_hash": ""
+  },
+  "apps/web/package.json": {
+    "mtime": 1781098647.9490576,
+    "ast_hash": "1e3db61e15467a62c2e2f80b092faca6",
+    "semantic_hash": ""
+  },
+  "apps/web/postcss.config.mjs": {
+    "mtime": 1780168519.7097638,
+    "ast_hash": "c56b5f3c12f777a86e2513f45daab56a",
+    "semantic_hash": ""
+  },
+  "apps/web/src/app/RefreshRouteOnSave.tsx": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "0b84914104b98b76d7552e90b68c779c",
+    "semantic_hash": ""
+  },
+  "apps/web/src/app/api/draft/disable/route.ts": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "9ac9a2ff99e1e4e10eaf3fa20e694219",
+    "semantic_hash": ""
+  },
+  "apps/web/src/app/api/draft/route.ts": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "729d17397a5aa232c026508435e4bca8",
+    "semantic_hash": ""
+  },
+  "apps/web/src/app/company/about/page.tsx": {
+    "mtime": 1780233349.4305203,
+    "ast_hash": "c6e415dd6651d27052fb242c812d5f79",
+    "semantic_hash": ""
+  },
+  "apps/web/src/app/company/awards/page.tsx": {
+    "mtime": 1781098937.7791607,
+    "ast_hash": "7e6e336cf46795f9a961ea7a106abd2b",
+    "semantic_hash": ""
+  },
+  "apps/web/src/app/company/structure/page.tsx": {
+    "mtime": 1781099200.4151762,
+    "ast_hash": "ab7cc995c52f694a37a138fd6986b260",
+    "semantic_hash": ""
+  },
+  "apps/web/src/app/layout.tsx": {
+    "mtime": 1780316957.5035324,
+    "ast_hash": "3716e7619511958e08ebbd500ee7e990",
+    "semantic_hash": ""
+  },
+  "apps/web/src/app/page.tsx": {
+    "mtime": 1780248930.0938332,
+    "ast_hash": "5fc63c8f24ae09eb7ce40c64fa14b82e",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/ExploreGrid.tsx": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "9df05e8dedd51b4d2ae4ca90a3b57d0f",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/FieldsOfActivity.tsx": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "d4791b1098c743c7f2c7437648465634",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/HeroSection.tsx": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "63c5f54a757f2ac7ef3303e4332faf4a",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/LeadershipQuote.tsx": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "c39407cfc1357cc9f31d87ab0962dde4",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/MegaMenuPanel.tsx": {
+    "mtime": 1780233349.4305203,
+    "ast_hash": "3468bfc5f351398dfc97857a6559bf59",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/NewsGlassSlider.tsx": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "799e22da452b648bc05283f31c17b40a",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/NewsGrid.tsx": {
+    "mtime": 1780168624.057566,
+    "ast_hash": "942d7f83c61475adeee1544e0999dd55",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/ScrollToTop.tsx": {
+    "mtime": 1780233349.4305203,
+    "ast_hash": "9beb4432f4bfde604bd6b5c743f5caaf",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/SiteFooter.tsx": {
+    "mtime": 1780233349.4305203,
+    "ast_hash": "7d623d9dc77da438e7d431ab0d3793ef",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/StatsBar.tsx": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "bb70a8dd09a2441f4fe04c507bcdcdfb",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/StickyNav.tsx": {
+    "mtime": 1780233349.4305203,
+    "ast_hash": "86d77b1893e314c8ddcb6948a0e8384f",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/UmamiAnalytics.tsx": {
+    "mtime": 1780175029.6047647,
+    "ast_hash": "c6e92624823b819e399d2860b5d2a406",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/about/AboutHero.tsx": {
+    "mtime": 1780233349.4305203,
+    "ast_hash": "1583502c0077b1e5e854bbebe7cf6051",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/about/AboutHistorySection.tsx": {
+    "mtime": 1780233349.4305203,
+    "ast_hash": "8c7b8206f8ea04afc1531180c4a8949e",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/about/AboutHonorsSection.tsx": {
+    "mtime": 1780233349.4305203,
+    "ast_hash": "b26a37383a8d9f76cd04396eadc667c2",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/about/AboutIntroSection.tsx": {
+    "mtime": 1780233349.4305203,
+    "ast_hash": "c4ed2e44fb7dc047de7dc5faa584646b",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/about/AboutPioneerSection.tsx": {
+    "mtime": 1780233349.4305203,
+    "ast_hash": "534b8d2504b9dc41bce9628814005a1a",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/awards/AwardsGallerySection.tsx": {
+    "mtime": 1781098934.6584227,
+    "ast_hash": "5f395b09ccdddab271a2178f1e4b0bf6",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/awards/AwardsIntroSection.tsx": {
+    "mtime": 1781098934.657442,
+    "ast_hash": "cd41f158ed86825d1980de23278ced2c",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/blocks/RenderBlocks.tsx": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "791f25ae742382579c995a1a4973d161",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/blocks/StaticHomeFallback.tsx": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "77b462602b4a5e790cdaab6dd89e1eb6",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/structure/StructureDiagramSection.tsx": {
+    "mtime": 1781099198.9065068,
+    "ast_hash": "03d9ea2d2e21f58672f4429351f1552a",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/structure/StructureIntroSection.tsx": {
+    "mtime": 1781099101.7117727,
+    "ast_hash": "9d2c285dc0a91b08007d240f8e530df9",
+    "semantic_hash": ""
+  },
+  "apps/web/src/lib/aboutContent.ts": {
+    "mtime": 1780233349.4305203,
+    "ast_hash": "52ade7ed15f93f5afdc66dfcf3895fb6",
+    "semantic_hash": ""
+  },
+  "apps/web/src/lib/awardsContent.ts": {
+    "mtime": 1781098934.657442,
+    "ast_hash": "0fa935bfef6bebbf666c34a4f098285c",
+    "semantic_hash": ""
+  },
+  "apps/web/src/lib/cms-types.ts": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "8c1fcead28ef676b8e8a01a21e4f860d",
+    "semantic_hash": ""
+  },
+  "apps/web/src/lib/navConfig.ts": {
+    "mtime": 1780233349.4305203,
+    "ast_hash": "63e2fba6358d0706fec1b14af4defb02",
+    "semantic_hash": ""
+  },
+  "apps/web/src/lib/payload.ts": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "c88f472a26ca62d7ae53d63fea690d4d",
+    "semantic_hash": ""
+  },
+  "apps/web/src/lib/structureContent.ts": {
+    "mtime": 1781099198.0600893,
+    "ast_hash": "c060f4021dc287c0a46fdc838c075e05",
+    "semantic_hash": ""
+  },
+  "apps/web/src/providers/LocaleProvider.tsx": {
+    "mtime": 1780168532.3929803,
+    "ast_hash": "2be44a7acde1369e8cba699a27750e59",
+    "semantic_hash": ""
+  },
+  "apps/web/src/types/umami.d.ts": {
+    "mtime": 1780175023.0414748,
+    "ast_hash": "0747727efa032abdd1bdd21b2c333062",
+    "semantic_hash": ""
+  },
+  "apps/web/tailwind.config.ts": {
+    "mtime": 1780168521.5856082,
+    "ast_hash": "adb9861409f670f5b459ad8bb1710535",
+    "semantic_hash": ""
+  },
+  "apps/web/tsconfig.json": {
+    "mtime": 1780168517.1277697,
+    "ast_hash": "44eb551de4fe935d272b52d70100b11a",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1781098054.1233613,
+    "ast_hash": "01cdb20f4c81c4d6f2db77735c0a6021",
+    "semantic_hash": ""
+  },
+  "packages/config/package.json": {
+    "mtime": 1780168502.3552349,
+    "ast_hash": "1da9eebcf84de3065c7e98e3c846ae3e",
+    "semantic_hash": ""
+  },
+  "packages/config/tailwind/mapna-preset.ts": {
+    "mtime": 1780168503.910869,
+    "ast_hash": "e5ccdb4ae1c6a38b81621e39b9ae86bb",
+    "semantic_hash": ""
+  },
+  "packages/ui/package.json": {
+    "mtime": 1780168504.660475,
+    "ast_hash": "8ce84e1b2b62b41adea822c46b208f19",
+    "semantic_hash": ""
+  },
+  "packages/ui/src/components/ArrowLink.tsx": {
+    "mtime": 1780168513.126926,
+    "ast_hash": "0933c0fb39c5d72d9c758b8498f4573f",
+    "semantic_hash": ""
+  },
+  "packages/ui/src/components/Eyebrow.tsx": {
+    "mtime": 1780168511.4477365,
+    "ast_hash": "8575540c2a3d2cd1146bcc789735ffd9",
+    "semantic_hash": ""
+  },
+  "packages/ui/src/components/MapnaLogo.tsx": {
+    "mtime": 1780233349.4305203,
+    "ast_hash": "3386f8dc5fded84ffa81848159390182",
+    "semantic_hash": ""
+  },
+  "packages/ui/src/components/ScrollReveal.tsx": {
+    "mtime": 1780168623.2214503,
+    "ast_hash": "f2e8d91fba2ca33d18d27852a5505393",
+    "semantic_hash": ""
+  },
+  "packages/ui/src/components/SectionHeading.tsx": {
+    "mtime": 1780168512.5412574,
+    "ast_hash": "377dcf9cc6b6b06278323ba500fc9b11",
+    "semantic_hash": ""
+  },
+  "packages/ui/src/index.ts": {
+    "mtime": 1780233349.4305203,
+    "ast_hash": "a3954648a7be52b23f253dbfee04bd39",
+    "semantic_hash": ""
+  },
+  "packages/ui/src/lib/cn.ts": {
+    "mtime": 1780168508.6463568,
+    "ast_hash": "d9837f38cc05303254571985e3164050",
+    "semantic_hash": ""
+  },
+  "packages/ui/tsconfig.json": {
+    "mtime": 1780168504.9707959,
+    "ast_hash": "e4aa9b20a504dcda14006c5c161ed9de",
+    "semantic_hash": ""
+  },
+  "tsconfig.json": {
+    "mtime": 1780168500.9003541,
+    "ast_hash": "6671439c460087b10b2ac7dd12cd2bea",
+    "semantic_hash": ""
+  },
+  "turbo.json": {
+    "mtime": 1781098039.9296472,
+    "ast_hash": "e1a091881445744420bbaa9fea161303",
+    "semantic_hash": ""
+  },
+  "docker-compose.yml": {
+    "mtime": 1780177893.2277954,
+    "ast_hash": "77aa7ab1d4df313d0a153584c28b9cd0",
+    "semantic_hash": ""
+  },
+  "pnpm-workspace.yaml": {
+    "mtime": 1781098112.4496205,
+    "ast_hash": "fff3aef3742e3068c3908e2bfbe10ba7",
+    "semantic_hash": ""
+  },
+  "MAPNA-Group-Logo-EN-Horizontal-600-pyam990b2enhwh6rhtyeulvjr8utjex1ha0x0vx1he.png": {
+    "mtime": 1780175911.0356393,
+    "ast_hash": "eb6536ff42bc3c722fbc2a62b8f923e1",
+    "semantic_hash": ""
+  },
+  "apps/admin/public/brand/mapna-logo-en-horizontal.png": {
+    "mtime": 1780176210.9360871,
+    "ast_hash": "eb6536ff42bc3c722fbc2a62b8f923e1",
+    "semantic_hash": ""
+  },
+  "apps/web/public/brand/mapna-logo-en-horizontal.png": {
+    "mtime": 1780176210.931755,
+    "ast_hash": "eb6536ff42bc3c722fbc2a62b8f923e1",
+    "semantic_hash": ""
+  }
+}

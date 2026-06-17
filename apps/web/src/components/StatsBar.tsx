@@ -2,12 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const STATS = [
+const DEFAULT_STATS = [
   { value: 60000, suffix: " MW", label: "Electricity Generated" },
   { value: 30, suffix: "+", label: "Years of Operation" },
   { value: 15000, suffix: "+", label: "Team Members" },
   { value: 50, suffix: "+", label: "Projects in 20+ Countries" },
 ];
+
+export type StatsBarProps = {
+  stats?: { value: number; suffix: string; label: string }[];
+};
 
 function easeOutExpo(t: number): number {
   return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
@@ -63,7 +67,7 @@ function StatCounter({
   );
 }
 
-export function StatsBar() {
+export function StatsBar({ stats = DEFAULT_STATS }: StatsBarProps = {}) {
   const sectionRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(false);
 
@@ -93,7 +97,7 @@ export function StatsBar() {
     >
       <div className="container-content">
         <div className="grid grid-cols-2 gap-y-8 md:flex md:items-center md:justify-evenly">
-          {STATS.map((stat, index) => (
+          {stats.map((stat, index) => (
             <div key={stat.label} className="flex items-center">
               {index > 0 && (
                 <div
