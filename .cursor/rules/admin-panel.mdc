@@ -1,0 +1,130 @@
+---
+globs: apps/admin/**/**.tsx,apps/admin/**/**.scss
+alwaysApply: false
+---
+
+# PayloadCMS Admin Panel — Reference
+
+## Agent operating rules (read first)
+- Do not `grep -r` / `find` across `node_modules` to discover PayloadCMS APIs. It's slow, and `@payloadcms/ui` has no prose docs anyway — its `.d.ts` files are the source of truth *beyond this file*. If you genuinely need to check one, target a single file: `cat node_modules/@payloadcms/ui/dist/exports/client.d.ts`, never a recursive crawl.
+- If the terminal shows `Component not found in importMap` / `PayloadComponent not found in importMap`, that's a stale import map, not a bug in the component. Run `payload generate:importmap` (or `pnpm payload generate:importmap` / `npx payload generate:importmap`) before debugging anything else.
+- Never hand-edit `src/app/(payload)/admin/importMap.js` (or `app/(payload)/admin/importMap.js`) — it's auto-generated and gets overwritten.
+- Check `package.json` for the actual Payload version before assuming an API shape. This file targets stable **3.x**. A **4.0.0-beta** line exists in parallel with a still-changing admin API surface — don't apply it unless the project is explicitly on a `4.x`/beta version.
+
+## 1. Project anatomy (typical)
+```
+src/
+  payload.config.ts                  # buildConfig()
+  collections/                       # one CollectionConfig per file
+  globals/                           # one GlobalConfig per file
+  fields/                            # reusable Field exports
+  blocks/                            # reusable Block exports (blocks / richtext)
+  components/admin/                  # your custom admin React components
+  app/(payload)/admin/importMap.js   # AUTO-GENERATED — do not edit
+```
+
+## 2. Custom Components — the model
+- All Custom Components are **React Server Components by default**, which is what lets them call the Local API directly. Add `'use client'` at the top of a file to make it a Client Component.
+- Reference components from config as **string paths**, not direct imports: `'@/components/admin/MyField'`, or `'@/components/admin/MyField#MyField'` for a named export (omit `#Export` for default export). Payload resolves these through the generated import map at request time.
+- Inside the **admin panel**, import shared UI from the flat entry point: `import { Button } from '@payloadcms/ui'`.
+- Inside your **frontend app** (not the admin panel), import from the subpath instead — importing the flat entry point there pulls in the whole package and bloats the bundle: `import { Button } from '@payloadcms/ui/elements/Button'`.
+- `config.admin.importMap.baseDir` controls what relative paths resolve against (defaults to cwd); `config.admin.importMap.importMapFile` can relocate the generated file.
+
+## 3. Root-level admin config (`payload.config.ts` → `admin`)
+| Key | Purpose |
+|---|---|
+| `components` | Root Components — logo/icon, nav, header, actions, before/afterDashboard, before/afterLogin, providers, settingsMenu, logout.Button |
+| `custom.scss` | Global SCSS overrides, see §7 |
+| `meta` | `<title>` / favicon / OG defaults for the admin panel itself |
+| `livePreview` | Root-level Live Preview config, overridable per collection/global, see §6 |
+| `dashboard` | Replace the Dashboard view entirely, or add `widgets` |
+| `routes` | Rename `/admin`, `/api`, login route, etc. |
+| `user` | Which auth-enabled collection is allowed to log in |
+| `avatar` | `'gravatar' \| 'default' \| { Component }` |
+| `autoLogin` | Dev-only auto-auth convenience — never ship to prod |
+
+## 4. Collection / Global admin config
+Common `CollectionConfig.admin` / `GlobalConfig.admin` keys:
+- `useAsTitle` — field used as the document title in the UI; falls back to `id`
+- `defaultColumns` — initial List View columns. Once a user reorders/changes columns, that's saved as a per-user preference in the DB — editing the config afterward won't reset an existing user's view
+- `listSearchableFields` — fields the List View search box queries; index them
+- `enableListViewSelectAPI` *(experimental, likely default in v4)* — List View fetches only active columns via the Select API instead of full documents; real perf win on heavy documents
+- `group` — groups this collection/global under a label in the nav sidebar
+- `description` — helper text under the collection label
+- `hidden` — `boolean | ({ user }) => boolean`
+- `preview` — function returning a URL for the non-iframe "Preview" button
+- `livePreview` — overrides the root config for this collection/global, see §6
+- `components.beforeList` / `beforeListTable` / `afterListTable` / `afterList` — inject around the List View table
+- `components.edit.SaveButton` / `SaveDraftButton` / `PublishButton` / `PreviewButton` / `Status` / `Upload` / `beforeDocumentControls` — Edit View document-controls bar slots. Several have preconditions (e.g. `SaveButton` requires drafts disabled, `SaveDraftButton` requires drafts enabled + autosave disabled, `Status` requires drafts enabled) — check before assuming a slot is reachable
+
+## 5. Field-level admin config
+Common `Field.admin` keys:
+- `condition: (data, siblingData, { user, operation }) => boolean` — show/hide based on live form state
+- `position: 'sidebar'` — move the field out of the main column
+- `width: '50%'` — only meaningful inside a `row` field
+- `readOnly`, `hidden`, `disabled`
+- `description` — string, or a Custom Component for dynamic/rich content
+- `disableListColumn` / `disableListFilter` — opt a field out of the List View column/filter pickers
+- `components.Field` — replace the entire input
+- `components.Cell` — List View table cell renderer
+- `components.Filter` — List View filter control
+- `components.Label` — replace just the label
+- `components.Error` — replace the validation error renderer
+- `components.beforeInput` / `afterInput` — slot components in without replacing the whole Field
+
+All Field/Cell/Label/etc. components receive the typed "Default Field Component Props." Import the matching type instead of guessing the shape — convention is `<FieldType><Slot><Server|Client>Component`, e.g. `TextFieldClientComponent`, `TextFieldLabelServerComponent`.
+
+## 6. Live Preview
+```ts
+admin: {
+  livePreview: {
+    url: ({ data, collectionConfig, locale }) =>
+      `${process.env.NEXT_PUBLIC_SITE_URL}/${data.slug}`,
+    collections: ['pages'],
+    breakpoints: [{ name: 'mobile', width: 375, height: 667, label: 'Mobile' }],
+  },
+},
+```
+- `url` can be a string or a function; it becomes the preview iframe's `src`. Function receives `data`, `collectionConfig`/`globalConfig`, `locale`, `req`.
+- Define at root for broad coverage, or override per collection/global — overrides merge into the root config rather than replacing it wholesale.
+- Frontend needs `@payloadcms/live-preview` (+ `-react` for React) to subscribe to `postMessage` events and merge partial form data into the rendered page; `router.refresh()` handles the server-side variant in Next.js.
+- If the frontend sets a CSP, whitelist the admin origin via `frame-ancestors` or the iframe silently fails to load.
+
+## 7. CSS / theming
+- Global overrides go in a root `custom.scss`, loaded into the admin panel root.
+- All Payload styles live under `@layer payload-default`; unlayered custom CSS wins by default (highest specificity). To respect normal cascade ordering instead — i.e. apply *after* Payload's defaults but still play by specificity rules — wrap overrides in `@layer payload`.
+- For Custom Components, prefer importing your own stylesheet directly into the component over editing the global SCSS file.
+
+## 8. Dashboard widgets
+- Add via `admin.dashboard.widgets`, or replace `admin.dashboard.Component` entirely for a fully custom dashboard.
+- Widgets are RSCs receiving `WidgetServerProps`. Valid `width`: `'x-small' | 'small' | 'medium' | 'large' | 'x-large' | 'full'`.
+- Use the `card` class on the widget's root element for consistent styling, and Payload's theme CSS variables for colors so it respects dark mode.
+
+## 9. Blocks (Blocks field / Lexical) admin customization
+- `admin.components.Label` on a Block — replaces both the editable name and the label in the UI.
+- `admin.components.Block` (Lexical blocks specifically) — replaces how the block renders **inside the rich text editor**, e.g. rendering an actual gallery instead of a form preview.
+- `admin.disableBlockName` — hides the editable block-name input.
+- Define a block once at the config root (`blocks: [...]`) and reference it elsewhere via `blockReferences: ['slug']` instead of duplicating the full block config — keeps the client bundle and config size down.
+
+## 10. Useful `@payloadcms/ui` hooks (Client Components)
+No prose docs exist for these — confirmed via type defs, used constantly in real admin customization work:
+- `useField({ path })` — read/write a single field's value + validation state
+- `useFormFields` / `useForm` — broader form state access
+- `useDocumentInfo()` — current collection/global slug, id, savedDocumentData, etc.
+- `useConfig()` — client-safe Payload config
+- `useAuth()` — current admin user
+- `useListQuery()` — List View query state (search, where, sort, page) inside list-scoped components
+
+## 11. Customizing Views (whole pages)
+- `admin.components.views` (root / collection / global scope) swaps or adds entire pages. New views need at least `Component` and `path`.
+- Routes cascade — a route matches anything starting with its `path` unless given an exact match, so order nested routes before their parent or scope them explicitly.
+- Build the component the same way as any other Custom Component (§2) before wiring it in as a view.
+
+## 12. Cheapest-first customization order
+Reach for the lightest mechanism that solves the problem:
+1. CSS override (`custom.scss`)
+2. Field-level slot (`Label`, `Cell`, `Description`, `beforeInput`/`afterInput`)
+3. `ui` field type — presentational-only field for buttons/messages inside a form, zero effect on document data
+4. Full `components.Field` replacement
+5. Root/Collection/Global component slot (nav, dashboard, document-controls)
+6. Custom View (`admin.components.views`) — full page, own route; only when the need genuinely isn't a variation of an existing view

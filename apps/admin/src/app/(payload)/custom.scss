@@ -1,6 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap");
 @import "./mapna-admin.scss";
 @import "../../components/dashboard/mapna-widgets.scss";
+@import "../../components/views/analytics-dashboard.scss";
 
 /* ── MAPNA design tokens ── */
 :root {
@@ -15,6 +16,7 @@
 
   /* Match Payload grid column to MAPNA sidebar width */
   --nav-width: 16rem;
+  --nav-width-collapsed: 3.75rem;
 
   /* Force light workspace — matches original MAPNA admin */
   --theme-bg: var(--mapna-bg-light);
@@ -202,19 +204,24 @@ body {
   }
 }
 
-/* Desktop: sidebar width only when open; clip overflow when collapsed */
+/* Desktop: rail width + visibility are CSS-only; never depend on navOpen flicker */
 @media (min-width: 1025px) {
-  .template-default--nav-open .nav {
-    width: 16rem;
+  .template-default .nav {
+    width: var(--nav-width);
+    min-width: var(--nav-width);
+    opacity: 1 !important;
+    transition: none !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
   }
 
-  .template-default:not(.template-default--nav-open) .nav {
-    width: 0;
-    min-width: 0;
-    overflow: hidden;
-    border-inline-end: 0;
-    visibility: hidden;
-    pointer-events: none;
+  .template-default:has(.mapna-nav--rail) {
+    --nav-width: var(--nav-width-collapsed);
+  }
+
+  .template-default .nav:has(.mapna-nav--rail) {
+    width: var(--nav-width-collapsed) !important;
+    min-width: var(--nav-width-collapsed) !important;
   }
 }
 

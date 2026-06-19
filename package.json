@@ -9,7 +9,12 @@
     "lint": "turbo lint --force",
     "typecheck": "turbo typecheck --force",
     "clean": "rm -rf .turbo apps/*/.next apps/*/.turbo packages/*/.turbo node_modules/.cache",
-    "docker:umami:up": "docker compose up -d",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f",
+    "docker:mongo:up": "docker compose up -d mongo",
+    "docker:mongo:down": "docker compose stop mongo",
+    "docker:umami:up": "docker compose up -d umami umami-db",
     "docker:umami:down": "docker compose down",
     "docker:umami:logs": "docker compose logs -f umami"
   },

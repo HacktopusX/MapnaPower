@@ -165,3 +165,4 @@ SEO implementation is a **post-MVP phase**; do not block other work on it.
 - When a feature touches permissions, define the permission key and enforce server-side in the same PR.
 - Prefer reusable blocks/components over one-off pages.
 - Ask before inventing copy, pricing rules, or auction legal flows not specified above.
+- Do not read or grep node_modules directory 

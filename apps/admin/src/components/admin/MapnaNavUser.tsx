@@ -2,6 +2,7 @@
 
 import { useAuth } from "@payloadcms/ui";
 
+import MapnaLogoutButton from "@/components/auth/MapnaLogoutButton";
 import { getMapnaUserDisplay } from "@/lib/mapnaUser";
 
 export function MapnaNavUser() {
@@ -10,8 +11,11 @@ export function MapnaNavUser() {
 
   return (
     <div className="mapna-nav-user">
-      <div className="mapna-nav-user__avatar" aria-hidden="true">
-        {initial}
+      <div className="mapna-nav-user__identity">
+        <div className="mapna-nav-user__avatar" aria-hidden="true">
+          {initial}
+        </div>
+        <MapnaLogoutButton compact />
       </div>
       <div className="mapna-nav-user__meta">
         <p className="mapna-nav-user__name">{name}</p>

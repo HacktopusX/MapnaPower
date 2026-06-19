@@ -1,19 +1,28 @@
 import type { WidgetServerProps } from "payload";
+import { formatAdminURL } from "payload/shared";
 
 import { MapnaWidgetCard } from "@/components/dashboard/MapnaWidgetCard";
 
-const ACTIVE_ACTIONS = [
-  { href: "/admin/collections/pages/create", label: "New Page" },
-  { href: "/admin/collections/media/create", label: "Upload Media" },
-] as const;
-
 const COMING_SOON_ACTIONS = ["Create Form", "New Auction"] as const;
 
-export default async function QuickActionsWidget(_props: WidgetServerProps) {
+export default async function QuickActionsWidget({ req }: WidgetServerProps) {
+  const adminRoute = req.payload.config.routes.admin;
+
+  const activeActions = [
+    {
+      href: formatAdminURL({ adminRoute, path: "/collections/pages/create" }),
+      label: "New Page",
+    },
+    {
+      href: formatAdminURL({ adminRoute, path: "/collections/media/create" }),
+      label: "Upload Media",
+    },
+  ] as const;
+
   return (
     <MapnaWidgetCard title="Quick Actions">
       <div className="mapna-widget__actions">
-        {ACTIVE_ACTIONS.map((action) => (
+        {activeActions.map((action) => (
           <a key={action.label} className="mapna-widget__action" href={action.href}>
             {action.label}
           </a>

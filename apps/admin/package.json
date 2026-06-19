@@ -14,7 +14,7 @@
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types"
   },
   "dependencies": {
-    "@payloadcms/db-sqlite": "^3.85.0",
+    "@payloadcms/db-mongodb": "^3.85.0",
     "@payloadcms/next": "^3.85.0",
     "@payloadcms/richtext-lexical": "^3.85.0",
     "@payloadcms/ui": "^3.85.0",
@@ -24,6 +24,7 @@
     "payload": "^3.85.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
+    "recharts": "^3.8.1",
     "sharp": "^0.34.2"
   },
   "devDependencies": {

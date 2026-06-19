@@ -5,6 +5,7 @@
 
 export type NavItemDef =
   | { kind: "dashboard"; id: string; label: string }
+  | { kind: "view"; id: string; label: string; path: string; roles?: string[] }
   | { kind: "collection"; id: string; label: string; slug: string }
   | { kind: "global"; id: string; label: string; slug: string }
   | { kind: "external"; id: string; label: string; href: string }
@@ -48,13 +49,11 @@ export const MAPNA_NAV_SECTIONS: NavSectionDef[] = [
     defaultOpen: true,
     items: [
       {
-        kind: "external",
+        kind: "view",
         id: "analytics",
         label: "Analytics",
-        href:
-          process.env.NEXT_PUBLIC_UMAMI_DASHBOARD_URL ??
-          process.env.NEXT_PUBLIC_UMAMI_API_URL ??
-          "",
+        path: "/analytics",
+        roles: ["super_admin", "editor", "analyst"],
       },
     ],
   },

@@ -95,7 +95,7 @@ export interface Config {
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
   };
   db: {
-    defaultIDType: number;
+    defaultIDType: string;
   };
   fallbackLocale: null;
   globals: {};
@@ -147,7 +147,7 @@ export interface HeroBlock {
   /**
    * Optional. Falls back to placeholder image when empty.
    */
-  background?: (number | null) | Media;
+  background?: (string | null) | Media;
   /**
    * Picsum placeholder seed when no background upload is set.
    */
@@ -161,7 +161,7 @@ export interface HeroBlock {
  * via the `definition` "media".
  */
 export interface Media {
-  id: number;
+  id: string;
   alt: string;
   updatedAt: string;
   createdAt: string;
@@ -257,7 +257,7 @@ export interface LeadershipQuoteBlock {
   quote: string;
   name?: string | null;
   title?: string | null;
-  photo?: (number | null) | Media;
+  photo?: (string | null) | Media;
   imageSeed?: string | null;
   id?: string | null;
   blockName?: string | null;
@@ -268,7 +268,7 @@ export interface LeadershipQuoteBlock {
  * via the `definition` "users".
  */
 export interface User {
-  id: number;
+  id: string;
   name?: string | null;
   roles?: ('super_admin' | 'editor' | 'analyst' | 'auction_manager' | 'viewer')[] | null;
   updatedAt: string;
@@ -297,7 +297,7 @@ export interface User {
  * via the `definition` "pages".
  */
 export interface Page {
-  id: number;
+  id: string;
   title: string;
   /**
    * Reserved for future SEO routes
@@ -327,12 +327,12 @@ export interface Page {
  * via the `definition` "news".
  */
 export interface News {
-  id: number;
+  id: string;
   title: string;
   slug: string;
   category: string;
   publishedAt?: string | null;
-  featuredImage?: (number | null) | Media;
+  featuredImage?: (string | null) | Media;
   excerpt?: string | null;
   body?: {
     root: {
@@ -366,7 +366,7 @@ export interface News {
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
-  id: number;
+  id: string;
   key: string;
   data:
     | {
@@ -383,28 +383,28 @@ export interface PayloadKv {
  * via the `definition` "payload-locked-documents".
  */
 export interface PayloadLockedDocument {
-  id: number;
+  id: string;
   document?:
     | ({
         relationTo: 'users';
-        value: number | User;
+        value: string | User;
       } | null)
     | ({
         relationTo: 'media';
-        value: number | Media;
+        value: string | Media;
       } | null)
     | ({
         relationTo: 'pages';
-        value: number | Page;
+        value: string | Page;
       } | null)
     | ({
         relationTo: 'news';
-        value: number | News;
+        value: string | News;
       } | null);
   globalSlug?: string | null;
   user: {
     relationTo: 'users';
-    value: number | User;
+    value: string | User;
   };
   updatedAt: string;
   createdAt: string;
@@ -414,10 +414,10 @@ export interface PayloadLockedDocument {
  * via the `definition` "payload-preferences".
  */
 export interface PayloadPreference {
-  id: number;
+  id: string;
   user: {
     relationTo: 'users';
-    value: number | User;
+    value: string | User;
   };
   key?: string | null;
   value?:
@@ -437,7 +437,7 @@ export interface PayloadPreference {
  * via the `definition` "payload-migrations".
  */
 export interface PayloadMigration {
-  id: number;
+  id: string;
   name?: string | null;
   batch?: number | null;
   updatedAt: string;

@@ -12,7 +12,7 @@ export type PageLayoutBlock =
       body?: string | null;
       ctaLabel?: string | null;
       ctaUrl?: string | null;
-      background?: CmsMedia | number | null;
+      background?: CmsMedia | string | null;
       imageSeed?: string | null;
     }
   | {
@@ -49,12 +49,12 @@ export type PageLayoutBlock =
       quote?: string | null;
       name?: string | null;
       title?: string | null;
-      photo?: CmsMedia | number | null;
+      photo?: CmsMedia | string | null;
       imageSeed?: string | null;
     };
 
 export type CmsPage = {
-  id: number;
+  id: string;
   title: string;
   slug: string;
   status: string;

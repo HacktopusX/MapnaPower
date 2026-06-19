@@ -22,10 +22,11 @@ import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997e
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { default as default_d683465ecc3c3770b2d21d03ae1cf575 } from '@/components/admin/MapnaNav'
-import { MapnaSettingsMenu as MapnaSettingsMenu_a80acc84846ee8fefae8ec414f9a08aa } from '@/components/admin/MapnaSettingsMenu'
 import { default as default_9b856fedceb3b93f8c479c40c74c6064 } from '@/components/PayloadIcon'
 import { default as default_65cc9be9018731e3bd563176f312ec95 } from '@/components/PayloadLogo'
 import { default as default_8a7ab0eb7ab5c511aba12e68480bfe5e } from '@/components/BeforeLogin'
+import { default as default_3b910ab8efe40b083c630181258097e3 } from '@/components/auth/MapnaLoginView'
+import { default as default_1c02e3b014660ecab69281c8a191e328 } from '@/components/views/AnalyticsDashboardView'
 import { default as default_2876d0bcf5fd66d58fff9ba37a30b48b } from '@/components/dashboard/widgets/AnalyticsSnapshotWidget'
 import { default as default_8823aa33736e511a1c310e89658e174c } from '@/components/dashboard/widgets/ContentStatsWidget'
 import { default as default_01cf6e2a5ab8b49cdb8be767fd9b1943 } from '@/components/dashboard/widgets/FormsPlaceholderWidget'
@@ -60,10 +61,11 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@/components/admin/MapnaNav#default": default_d683465ecc3c3770b2d21d03ae1cf575,
-  "@/components/admin/MapnaSettingsMenu#MapnaSettingsMenu": MapnaSettingsMenu_a80acc84846ee8fefae8ec414f9a08aa,
   "@/components/PayloadIcon#default": default_9b856fedceb3b93f8c479c40c74c6064,
   "@/components/PayloadLogo#default": default_65cc9be9018731e3bd563176f312ec95,
   "@/components/BeforeLogin#default": default_8a7ab0eb7ab5c511aba12e68480bfe5e,
+  "@/components/auth/MapnaLoginView#default": default_3b910ab8efe40b083c630181258097e3,
+  "@/components/views/AnalyticsDashboardView#default": default_1c02e3b014660ecab69281c8a191e328,
   "@/components/dashboard/widgets/AnalyticsSnapshotWidget#default": default_2876d0bcf5fd66d58fff9ba37a30b48b,
   "@/components/dashboard/widgets/ContentStatsWidget#default": default_8823aa33736e511a1c310e89658e174c,
   "@/components/dashboard/widgets/FormsPlaceholderWidget#default": default_01cf6e2a5ab8b49cdb8be767fd9b1943,

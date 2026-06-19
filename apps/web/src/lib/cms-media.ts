@@ -3,9 +3,9 @@ import type { CmsMedia } from "./cms-types";
 const PAYLOAD_URL = process.env.NEXT_PUBLIC_PAYLOAD_URL ?? "http://localhost:3001";
 
 export function resolveMediaUrl(
-  media: CmsMedia | number | null | undefined,
+  media: CmsMedia | string | number | null | undefined,
 ): string | undefined {
-  if (!media || typeof media === "number") return undefined;
+  if (!media || typeof media === "string" || typeof media === "number") return undefined;
   const url = media.url;
   if (!url) return undefined;
   if (url.startsWith("http")) return url;

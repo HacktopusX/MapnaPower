@@ -1,0 +1,11 @@
+apps/**/node_modules/**
+apps/**/dist/**
+apps/**/build/**
+apps/**/coverage/**
+apps/**/logs/**
+apps/**/temp/**
+apps/**/tmp/**
+apps/**/cache/**
+apps/**/temp/**
+apps/**/tmp/**
+apps/**/cache/**

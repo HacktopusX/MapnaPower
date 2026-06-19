@@ -1,15 +1,22 @@
 "use client";
 
-import { PopupList } from "@payloadcms/ui";
+import { Link, PopupList, useConfig } from "@payloadcms/ui";
+import { formatAdminURL } from "payload/shared";
 
-const webUrl = (process.env.NEXT_PUBLIC_WEB_URL ?? "http://localhost:3000").replace(/\/$/, "");
-
-/** Gear menu above logout — public site + external tools. */
+/** Settings gear menu — rendered by MapnaNavControls, not a Payload settingsMenu slot. */
 export function MapnaSettingsMenu() {
+  const { config } = useConfig();
+  const analyticsHref = formatAdminURL({
+    adminRoute: config.routes.admin,
+    path: "/analytics",
+  });
+
   return (
     <PopupList.ButtonGroup>
-      <PopupList.Button onClick={() => window.open(webUrl, "_blank", "noopener,noreferrer")}>
-        View public site
+      <PopupList.Button>
+        <Link href={analyticsHref} prefetch={false}>
+          Analytics
+        </Link>
       </PopupList.Button>
     </PopupList.ButtonGroup>
   );

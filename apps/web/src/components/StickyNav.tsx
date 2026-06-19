@@ -103,9 +103,8 @@ export function StickyNav() {
                     <button
                       type="button"
                       id={`nav-trigger-${item.id}`}
-                      className={`site-nav-link site-nav-trigger ${
-                        expanded ? "site-nav-link--active" : ""
-                      }`}
+                      className={`site-nav-link site-nav-trigger ${expanded ? "site-nav-link--active" : ""
+                        }`}
                       aria-expanded={expanded}
                       aria-controls={`mega-menu-${item.id}`}
                       onClick={() => toggleMegaMenu(item.id)}
@@ -119,14 +118,14 @@ export function StickyNav() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-3 md:gap-4">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3 md:gap-4">
             <div className="hidden lg:flex">
               <LocaleToggle locale={locale} onLocaleChange={setLocale} />
             </div>
 
             <button
               type="button"
-              className="site-nav-search"
+              className="site-nav-search hidden sm:flex"
               aria-label="Search"
             >
               <svg
@@ -145,15 +144,24 @@ export function StickyNav() {
 
             <button
               type="button"
-              className="flex flex-col gap-1.5 p-2 lg:hidden"
+              className="site-nav-menu-toggle lg:hidden"
               aria-label="Open menu"
               aria-expanded={menuOpen}
               aria-controls="mobile-nav-drawer"
               onClick={() => setMenuOpen(true)}
             >
-              <span className="block h-0.5 w-6 bg-white" />
-              <span className="block h-0.5 w-6 bg-white" />
-              <span className="block h-0.5 w-6 bg-white" />
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
             </button>
           </div>
         </div>

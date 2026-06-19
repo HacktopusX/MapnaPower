@@ -12,6 +12,7 @@ function resolveItem(
   item: NavItemDef,
   adminRoute: string,
   visible: VisibleEntities,
+  userRoles?: string[] | null,
 ): MapnaNavLink | null {
   switch (item.kind) {
     case "dashboard":
@@ -21,6 +22,20 @@ function resolveItem(
         href: formatAdminURL({ adminRoute, path: "" }),
         match: "exact",
       };
+
+    case "view": {
+      if (item.roles?.length) {
+        const allowed = userRoles?.some((role) => item.roles?.includes(role)) ?? false;
+        if (!allowed) return null;
+      }
+
+      return {
+        id: item.id,
+        label: item.label,
+        href: formatAdminURL({ adminRoute, path: item.path as `/${string}` }),
+        match: "exact",
+      };
+    }
 
     case "collection":
       if (!visible.collections.includes(item.slug)) return null;
@@ -65,9 +80,10 @@ function resolveSection(
   section: (typeof MAPNA_NAV_SECTIONS)[number],
   adminRoute: string,
   visible: VisibleEntities,
+  userRoles?: string[] | null,
 ): MapnaNavSection | null {
   const items = section.items
-    .map((item) => resolveItem(item, adminRoute, visible))
+    .map((item) => resolveItem(item, adminRoute, visible, userRoles))
     .filter((item): item is MapnaNavLink => item !== null);
 
   if (items.length === 0) return null;
@@ -84,18 +100,19 @@ function resolveSection(
 export function buildMapnaNavModel(
   adminRoute: string,
   visibleEntities: VisibleEntities,
+  userRoles?: string[] | null,
 ): MapnaNavModel {
   const visible = {
     collections: visibleEntities.collections ?? [],
     globals: visibleEntities.globals ?? [],
   };
 
-  const topLinks = MAPNA_NAV_TOP.map((item) => resolveItem(item, adminRoute, visible)).filter(
-    (item): item is MapnaNavLink => item !== null,
-  );
+  const topLinks = MAPNA_NAV_TOP.map((item) =>
+    resolveItem(item, adminRoute, visible, userRoles),
+  ).filter((item): item is MapnaNavLink => item !== null);
 
   const sections = MAPNA_NAV_SECTIONS.map((section) =>
-    resolveSection(section, adminRoute, visible),
+    resolveSection(section, adminRoute, visible, userRoles),
   ).filter((section): section is MapnaNavSection => section !== null);
 
   return { topLinks, sections };

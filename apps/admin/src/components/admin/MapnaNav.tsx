@@ -6,6 +6,7 @@ import { buildMapnaNavModel } from "@/nav/buildNavModel";
 import MapnaNavBody from "./MapnaNavBody";
 import MapnaNavBrand from "./MapnaNavBrand";
 import MapnaNavControls from "./MapnaNavControls";
+import MapnaNavShell from "./MapnaNavShell";
 import MapnaNavUser from "./MapnaNavUser";
 
 export type MapnaNavProps = {
@@ -15,16 +16,16 @@ export type MapnaNavProps = {
 const baseClass = "nav";
 
 export default async function MapnaNav(props: MapnaNavProps) {
-  const { payload, visibleEntities } = props;
+  const { payload, visibleEntities, req } = props;
 
   if (!payload?.config || !visibleEntities) return null;
 
   const adminRoute = payload.config.routes.admin;
-  const model = buildMapnaNavModel(adminRoute, visibleEntities);
+  const model = buildMapnaNavModel(adminRoute, visibleEntities, req?.user?.roles);
 
   return (
     <NavWrapper baseClass={baseClass}>
-      <div className="mapna-nav">
+      <MapnaNavShell>
         <MapnaNavBrand />
 
         <div className="mapna-nav__scroll">
@@ -37,7 +38,7 @@ export default async function MapnaNav(props: MapnaNavProps) {
           </div>
           <MapnaNavUser />
         </footer>
-      </div>
+      </MapnaNavShell>
 
       <div className={`${baseClass}__header`}>
         <div className={`${baseClass}__header-content`}>

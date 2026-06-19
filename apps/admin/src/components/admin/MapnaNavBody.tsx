@@ -4,7 +4,10 @@ import { Link } from "@payloadcms/ui";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
+import { MapnaNavExternalIcon, MapnaNavIcon } from "@/nav/icons";
 import type { MapnaNavLink, MapnaNavModel, MapnaNavSection } from "@/nav/types";
+
+import { useMapnaNavRail } from "./MapnaNavRailContext";
 
 const STORAGE_KEY = "mapna-nav-sections";
 
@@ -21,7 +24,7 @@ function isLinkActive(pathname: string, href: string, match: "exact" | "prefix" 
   return path.startsWith(`${normalized}/`);
 }
 
-function NavLinkItem({ link }: { link: MapnaNavLink }) {
+function NavLinkItem({ link, iconRail }: { link: MapnaNavLink; iconRail: boolean }) {
   const pathname = usePathname();
   const active = !link.disabled && isLinkActive(pathname, link.href, link.match ?? "prefix");
   const className = [
@@ -35,6 +38,11 @@ function NavLinkItem({ link }: { link: MapnaNavLink }) {
 
   const content = (
     <>
+      {link.external ? (
+        <MapnaNavExternalIcon />
+      ) : (
+        <MapnaNavIcon id={link.id} label={link.label} />
+      )}
       <span className="mapna-nav__link-label">{link.label}</span>
       {link.badge ? <span className="mapna-nav__link-badge">{link.badge}</span> : null}
       {link.external ? (
@@ -45,9 +53,13 @@ function NavLinkItem({ link }: { link: MapnaNavLink }) {
     </>
   );
 
+  const tooltipProps = iconRail
+    ? { title: link.label, "aria-label": link.label }
+    : {};
+
   if (link.disabled) {
     return (
-      <span className={className} aria-disabled="true">
+      <span className={className} aria-disabled="true" {...tooltipProps}>
         {content}
       </span>
     );
@@ -60,6 +72,7 @@ function NavLinkItem({ link }: { link: MapnaNavLink }) {
         href={link.href}
         target="_blank"
         rel="noopener noreferrer"
+        {...tooltipProps}
       >
         {content}
       </a>
@@ -68,14 +81,14 @@ function NavLinkItem({ link }: { link: MapnaNavLink }) {
 
   if (active) {
     return (
-      <span className={className} aria-current="page">
+      <span className={className} aria-current="page" {...tooltipProps}>
         {content}
       </span>
     );
   }
 
   return (
-    <Link className={className} href={link.href} prefetch={false}>
+    <Link className={className} href={link.href} prefetch={false} {...tooltipProps}>
       {content}
     </Link>
   );
@@ -85,16 +98,19 @@ function NavSectionBlock({
   section,
   open,
   onToggle,
+  iconRail,
 }: {
   section: MapnaNavSection;
   open: boolean;
   onToggle: () => void;
+  iconRail: boolean;
 }) {
   const sectionId = `mapna-nav-section-${section.id}`;
+  const showItems = iconRail || !section.collapsible || open;
 
   return (
     <div className={`mapna-nav__section${open ? " mapna-nav__section--open" : ""}`}>
-      {section.collapsible ? (
+      {!iconRail && section.collapsible ? (
         <button
           type="button"
           className="mapna-nav__section-toggle"
@@ -107,16 +123,16 @@ function NavSectionBlock({
             {open ? "−" : "+"}
           </span>
         </button>
-      ) : (
+      ) : !iconRail ? (
         <p className="mapna-nav__section-label mapna-nav__section-label--static">
           {section.label}
         </p>
-      )}
-      {(!section.collapsible || open) && (
+      ) : null}
+      {showItems && (
         <ul id={sectionId} className="mapna-nav__list">
           {section.items.map((link) => (
             <li key={link.id}>
-              <NavLinkItem link={link} />
+              <NavLinkItem link={link} iconRail={iconRail} />
             </li>
           ))}
         </ul>
@@ -145,9 +161,13 @@ function readStoredOpenState(sections: MapnaNavSection[]): Record<string, boolea
 }
 
 export default function MapnaNavBody({ model }: MapnaNavBodyProps) {
+  const { hydrated, rail } = useMapnaNavRail();
   const [openSections, setOpenSections] = useState<Record<string, boolean>>(() =>
     Object.fromEntries(model.sections.map((s) => [s.id, s.defaultOpen])),
   );
+
+  /* Until client preferences hydrate, keep SSR-shaped DOM (expanded, not rail). */
+  const iconRail = hydrated && rail;
 
   useEffect(() => {
     setOpenSections(readStoredOpenState(model.sections));
@@ -166,12 +186,15 @@ export default function MapnaNavBody({ model }: MapnaNavBodyProps) {
   }, []);
 
   return (
-    <nav className="mapna-nav__menu" aria-label="Main">
+    <nav
+      className={`mapna-nav__menu${iconRail ? " mapna-nav__menu--icon-rail" : ""}`}
+      aria-label="Main"
+    >
       {model.topLinks.length > 0 && (
         <ul className="mapna-nav__list mapna-nav__list--top">
           {model.topLinks.map((link) => (
             <li key={link.id}>
-              <NavLinkItem link={link} />
+              <NavLinkItem link={link} iconRail={iconRail} />
             </li>
           ))}
         </ul>
@@ -183,6 +206,7 @@ export default function MapnaNavBody({ model }: MapnaNavBodyProps) {
           section={section}
           open={openSections[section.id] ?? section.defaultOpen}
           onToggle={() => toggleSection(section.id)}
+          iconRail={iconRail}
         />
       ))}
     </nav>

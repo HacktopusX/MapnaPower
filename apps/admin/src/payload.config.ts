@@ -1,6 +1,6 @@
 import path from "path";
 import { fileURLToPath } from "url";
-import { sqliteAdapter } from "@payloadcms/db-sqlite";
+import { mongooseAdapter } from "@payloadcms/db-mongodb";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { buildConfig } from "payload";
 import sharp from "sharp";
@@ -11,7 +11,6 @@ import { News } from "./collections/News";
 import { Pages } from "./collections/Pages";
 import { Users } from "./collections/Users";
 import { defaultDashboardLayout } from "./dashboard/defaultLayout";
-import { migrations } from "./migrations";
 import { seedHomePage } from "./seed/homePage";
 
 const filename = fileURLToPath(import.meta.url);
@@ -71,9 +70,21 @@ export default buildConfig({
       ],
     },
     components: {
+      views: {
+        login: {
+          Component: "@/components/auth/MapnaLoginView",
+        },
+        analytics: {
+          Component: "@/components/views/AnalyticsDashboardView",
+          path: "/analytics",
+          exact: true,
+          meta: {
+            title: "Analytics",
+          },
+        },
+      },
       Nav: "@/components/admin/MapnaNav",
       beforeLogin: ["@/components/BeforeLogin"],
-      settingsMenu: ["@/components/admin/MapnaSettingsMenu#MapnaSettingsMenu"],
       graphics: {
         Logo: "@/components/PayloadLogo",
         Icon: "@/components/PayloadIcon",
@@ -93,11 +104,8 @@ export default buildConfig({
   typescript: {
     outputFile: path.resolve(dirname, "payload-types.ts"),
   },
-  db: sqliteAdapter({
-    client: {
-      url: process.env.DATABASE_URL || `file:${path.resolve(dirname, "../payload.db")}`,
-    },
-    prodMigrations: migrations,
+  db: mongooseAdapter({
+    url: process.env.DATABASE_URL || "mongodb://127.0.0.1:27017/mapna",
   }),
   sharp,
 });

@@ -5,7 +5,7 @@ import { MapnaWidgetCard } from "@/components/dashboard/MapnaWidgetCard";
 type RecentItem = {
   collection: "pages" | "news";
   href: string;
-  id: number;
+  id: string;
   status: string;
   title: string;
   updatedAt: string;
