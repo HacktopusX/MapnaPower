@@ -1,5 +1,3 @@
-"use client";
-
 const dashboardUrl =
   process.env.NEXT_PUBLIC_UMAMI_DASHBOARD_URL ??
   process.env.NEXT_PUBLIC_UMAMI_API_URL ??

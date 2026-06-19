@@ -14,6 +14,7 @@
 
   /* Match Payload grid column to MAPNA sidebar width */
   --nav-width: 16rem;
+  --app-header-height: 0;
 
   /* Force light workspace — matches original MAPNA admin */
   --theme-bg: var(--mapna-bg-light);
@@ -187,16 +188,88 @@ body {
   /* Main content area */
   .template-default__wrap {
     background-color: var(--mapna-bg-light);
+    position: relative;
   }
 
-  .app-header {
-    background-color: #ffffff;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  /* No reserved header band — content starts flush, account floats in the corner */
+  --app-header-height: 0;
 
-    &__step-nav {
-      font-family: var(--font-serif);
-      font-weight: 700;
+  .app-header {
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    width: 100%;
+    height: auto;
+    z-index: calc(var(--z-modal) + 2);
+    background: transparent;
+    border: none;
+    pointer-events: none;
+
+    &__bg {
+      display: none;
     }
+
+    &__content {
+      height: auto;
+      padding: 0;
+      pointer-events: none;
+    }
+
+    &__wrapper {
+      width: 100%;
+      height: auto;
+      justify-content: flex-end;
+      pointer-events: none;
+    }
+
+    &__controls-wrapper {
+      flex: 0 0 auto;
+      width: auto;
+      pointer-events: none;
+    }
+
+    &__step-nav-wrapper,
+    &__actions-wrapper,
+    &__localizer-spacing {
+      display: none;
+    }
+
+    &__account {
+      display: flex;
+      pointer-events: auto;
+      padding: 0.875rem var(--gutter-h) 0 0;
+    }
+
+    &__mobile-nav-toggler {
+      position: fixed;
+      top: 0.875rem;
+      inset-inline-start: var(--gutter-h);
+      z-index: calc(var(--z-modal) + 3);
+      pointer-events: auto;
+    }
+
+    @media (min-width: 769px) {
+      &__mobile-nav-toggler {
+        display: none;
+      }
+    }
+  }
+
+  /* Compact top spacing + room for the account icon */
+  .template-default__wrap > .collection-list,
+  .template-default__wrap > .dashboard,
+  .template-default__wrap > .document-fields {
+    padding-top: 0.875rem;
+  }
+
+  .collection-list .list-header,
+  .dashboard .mapna-dashboard__header,
+  .doc-header {
+    padding-inline-end: 2.75rem;
+  }
+
+  .doc-header {
+    margin-top: 0;
   }
 
   .collection-list,
@@ -315,8 +388,8 @@ body {
  */
 .template-default__nav-toggler-wrapper {
   position: fixed !important;
-  top: 1.125rem !important;
-  inset-inline-start: 1rem !important;
+  top: 0.875rem !important;
+  inset-inline-start: var(--gutter-h) !important;
   width: auto !important;
   height: auto !important;
   transform: none !important;

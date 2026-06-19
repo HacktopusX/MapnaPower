@@ -1,7 +1,6 @@
 "use client";
 
-import { Link } from "@payloadcms/ui";
-import { useConfig } from "@payloadcms/ui";
+import { Link, useConfig } from "@payloadcms/ui";
 import { usePathname } from "next/navigation";
 import { formatAdminURL } from "payload/shared";
 

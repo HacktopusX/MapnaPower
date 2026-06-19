@@ -1,5 +1,3 @@
-"use client";
-
 const FUTURE_LINKS = ["Slides", "Forms", "Auctions", "Short Links", "Settings"];
 
 export function MapnaFutureNavLinks() {
