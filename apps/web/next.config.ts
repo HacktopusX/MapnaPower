@@ -3,7 +3,13 @@ import type { NextConfig } from "next";
 const isDev = process.env.NODE_ENV === "development";
 
 const payloadServerURL =
-  process.env.NEXT_PUBLIC_PAYLOAD_URL ?? "http://localhost:3001";
+  process.env.NEXT_PUBLIC_PAYLOAD_URL ??
+  process.env.NEXT_PUBLIC_PAYLOAD_ADMIN_URL ??
+  "http://localhost:3001";
+
+const frameAncestors = isDev
+  ? `'self' ${payloadServerURL} http://localhost:3001 http://127.0.0.1:3001`
+  : `'self' ${payloadServerURL}`;
 
 const nextConfig: NextConfig = {
   transpilePackages: ["@mapna/ui"],
@@ -14,7 +20,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Content-Security-Policy",
-            value: `frame-ancestors 'self' ${payloadServerURL}`,
+            value: `frame-ancestors ${frameAncestors}`,
           },
           {
             key: "Cache-Control",

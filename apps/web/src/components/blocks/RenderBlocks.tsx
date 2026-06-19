@@ -5,7 +5,7 @@ import { HeroSection } from "@/components/HeroSection";
 import { LeadershipQuote } from "@/components/LeadershipQuote";
 import { NewsGlassSlider } from "@/components/NewsGlassSlider";
 import { StatsBar } from "@/components/StatsBar";
-import { picsumUrl, resolveMediaUrl } from "@/lib/payload";
+import { picsumUrl, resolveMediaUrl } from "@/lib/cms-media";
 
 type RenderBlocksProps = {
   blocks: PageLayoutBlock[];

@@ -1,18 +1,42 @@
 "use client";
 
-import { RefreshRouteOnSave as PayloadRefreshRouteOnSave } from "@payloadcms/live-preview-react";
-import { useRouter } from "next/navigation";
+import { ready } from "@payloadcms/live-preview";
+import { useCallback, useEffect, useRef } from "react";
 
-const payloadServerURL =
-  process.env.NEXT_PUBLIC_PAYLOAD_URL ?? "http://localhost:3001";
+import { isPayloadAdminMessage, payloadAdminOrigin } from "@/lib/livePreview";
 
+/**
+ * SSR-only live preview refresh for routes that do not use LivePreviewBlocks.
+ * Do not mount alongside LivePreviewBlocks — autosave fires payload-document-event
+ * and a reload breaks the client-side preview handshake.
+ */
 export function RefreshRouteOnSave() {
-  const router = useRouter();
+  const hasSentReady = useRef(false);
 
-  return (
-    <PayloadRefreshRouteOnSave
-      refresh={() => router.refresh()}
-      serverURL={payloadServerURL}
-    />
+  const refresh = useCallback(() => {
+    window.location.reload();
+  }, []);
+
+  const onMessage = useCallback(
+    (event: MessageEvent) => {
+      const msg = event.data as { type?: string } | null;
+      if (isPayloadAdminMessage(event) && msg?.type === "payload-document-event") {
+        refresh();
+      }
+    },
+    [refresh],
   );
+
+  useEffect(() => {
+    window.addEventListener("message", onMessage);
+
+    if (!hasSentReady.current) {
+      hasSentReady.current = true;
+      ready({ serverURL: payloadAdminOrigin });
+    }
+
+    return () => window.removeEventListener("message", onMessage);
+  }, [onMessage]);
+
+  return null;
 }

@@ -1,23 +1,14 @@
+import { unstable_noStore as noStore } from "next/cache";
 import { draftMode } from "next/headers";
 
-import type { CmsMedia, CmsPage } from "./cms-types";
+import type { CmsPage } from "./cms-types";
 
 const PAYLOAD_URL = process.env.PAYLOAD_URL ?? "http://localhost:3001";
 const PAYLOAD_SECRET = process.env.PAYLOAD_SECRET;
 
-export function resolveMediaUrl(
-  media: CmsMedia | number | null | undefined,
-): string | undefined {
-  if (!media || typeof media === "number") return undefined;
-  const url = media.url;
-  if (!url) return undefined;
-  if (url.startsWith("http")) return url;
-  return `${PAYLOAD_URL.replace(/\/$/, "")}${url.startsWith("/") ? url : `/${url}`}`;
-}
-
-import { picsumUrl } from "./images";
-
-export { picsumUrl };
+export type { CmsMedia, CmsPage } from "./cms-types";
+export { picsumUrl } from "./images";
+export { resolveMediaUrl } from "./cms-media";
 
 async function fetchPublishedHomePage(): Promise<CmsPage | null> {
   const params = new URLSearchParams({
@@ -64,6 +55,7 @@ async function fetchDraftHomePage(): Promise<CmsPage | null> {
 }
 
 export async function getHomePage(): Promise<CmsPage | null> {
+  noStore();
   const { isEnabled } = await draftMode();
 
   try {
