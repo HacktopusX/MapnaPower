@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 
 import { NewsArticleDetail } from "@/components/news/NewsArticleDetail";
 import { ScrollToTop } from "@/components/ScrollToTop";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { StickyNav } from "@/components/StickyNav";
 import { getArticleBySlug, NEWS_ARTICLES } from "@/lib/newsContent";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildArticleGraphSchema, buildPageMetadata, NEWS_AUTHOR } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -32,14 +33,21 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: article.excerpt,
     path: `/media/news/${article.slug}`,
     type: "article",
+    publishedTime: `${article.publishedAt}T12:00:00.000Z`,
+    authors: [NEWS_AUTHOR],
+    section: article.category,
+    tags: [article.sector, article.category],
   });
 }
 
 export default async function NewsArticlePage({ params }: PageProps) {
   const { slug } = await params;
+  const article = getArticleBySlug(slug);
+  const articleSchema = article ? buildArticleGraphSchema(article) : null;
 
   return (
     <>
+      {articleSchema ? <JsonLd data={articleSchema} /> : null}
       <StickyNav />
       <main id="main-content" className="text-text-on-light">
         <NewsArticleDetail slug={slug} />

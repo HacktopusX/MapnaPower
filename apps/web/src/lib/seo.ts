@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 
+import type { NewsArticle } from "@/lib/newsContent";
+import { newsImageUrl } from "@/lib/newsContent";
+
 export const SITE_NAME = "MAPNA Group";
 export const SITE_TAGLINE = "Engineering Progress";
 export const DEFAULT_DESCRIPTION =
   "MAPNA Group — empowering tomorrow through cutting-edge technologies and advanced engineering solutions.";
+export const NEWS_AUTHOR = "MAPNA Group Corporate Communications";
 
 export function getSiteUrl(): URL {
   const raw = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -23,6 +27,11 @@ type PageSeoInput = {
   noIndex?: boolean;
   /** Bypass the root layout title template (e.g. homepage). */
   absoluteTitle?: boolean;
+  publishedTime?: string;
+  modifiedTime?: string;
+  authors?: string[];
+  section?: string;
+  tags?: string[];
 };
 
 export function buildPageMetadata({
@@ -32,6 +41,11 @@ export function buildPageMetadata({
   type = "website",
   noIndex,
   absoluteTitle,
+  publishedTime,
+  modifiedTime,
+  authors,
+  section,
+  tags,
 }: PageSeoInput): Metadata {
   const canonical = absoluteUrl(path);
 
@@ -46,6 +60,15 @@ export function buildPageMetadata({
       siteName: SITE_NAME,
       type,
       locale: "en_US",
+      ...(type === "article" && publishedTime
+        ? {
+            publishedTime,
+            modifiedTime: modifiedTime ?? publishedTime,
+            authors,
+            section,
+            tags,
+          }
+        : {}),
     },
     twitter: {
       card: "summary_large_image",
@@ -64,11 +87,37 @@ export type BreadcrumbItem = {
 export function buildOrganizationSchema() {
   return {
     "@context": "https://schema.org",
+    ...buildOrganizationNode(),
+  };
+}
+
+function buildOrganizationNode() {
+  return {
     "@type": "Organization",
     name: SITE_NAME,
     url: getSiteUrl().toString(),
     slogan: SITE_TAGLINE,
     description: DEFAULT_DESCRIPTION,
+  };
+}
+
+function buildWebSiteNode() {
+  return {
+    "@type": "WebSite",
+    name: SITE_NAME,
+    url: getSiteUrl().toString(),
+    description: DEFAULT_DESCRIPTION,
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+    },
+  };
+}
+
+export function buildSiteGraphSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [buildOrganizationNode(), buildWebSiteNode()],
   };
 }
 
@@ -117,6 +166,49 @@ export const COMPANY_BREADCRUMB: BreadcrumbItem = {
   name: "Company",
   path: "/company/about",
 };
+
+export const MEDIA_BREADCRUMB: BreadcrumbItem = {
+  name: "Media",
+  path: "/media/news",
+};
+
+export function buildArticleGraphSchema(article: NewsArticle) {
+  const path = `/media/news/${article.slug}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        headline: article.title,
+        description: article.excerpt,
+        image: [newsImageUrl(article.imageSeed, 1200, 630)],
+        datePublished: article.publishedAt,
+        dateModified: article.publishedAt,
+        author: {
+          "@type": "Organization",
+          name: NEWS_AUTHOR,
+          url: getSiteUrl().toString(),
+        },
+        publisher: {
+          "@type": "Organization",
+          name: SITE_NAME,
+          url: getSiteUrl().toString(),
+        },
+        articleSection: article.category,
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": absoluteUrl(path),
+        },
+      },
+      buildBreadcrumbSchema([
+        { name: "Home", path: "/" },
+        MEDIA_BREADCRUMB,
+        { name: article.title, path },
+      ]),
+    ],
+  };
+}
 
 /** Static public routes included in sitemap.xml */
 export const SITEMAP_STATIC_PATHS = [

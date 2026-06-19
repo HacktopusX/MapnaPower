@@ -4,9 +4,14 @@ import { NewsHeroSection } from "@/components/news/NewsHeroSection";
 import { NewsLatestTicker } from "@/components/news/NewsLatestTicker";
 import { NewsMilestoneTimeline } from "@/components/news/NewsMilestoneTimeline";
 import { ScrollToTop } from "@/components/ScrollToTop";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { StickyNav } from "@/components/StickyNav";
-import { buildPageMetadata } from "@/lib/seo";
+import {
+  buildPageGraphSchema,
+  buildPageMetadata,
+  MEDIA_BREADCRUMB,
+} from "@/lib/seo";
 
 const PATH = "/media/news";
 const TITLE = "News";
@@ -19,9 +24,15 @@ export const metadata = buildPageMetadata({
   path: PATH,
 });
 
+const pageSchema = buildPageGraphSchema(TITLE, DESCRIPTION, PATH, [
+  { name: "Home", path: "/" },
+  MEDIA_BREADCRUMB,
+]);
+
 export default function NewsPage() {
   return (
     <>
+      <JsonLd data={pageSchema} />
       <StickyNav />
       <main id="main-content" className="text-text-on-light">
         <NewsHeroSection />

@@ -10,6 +10,7 @@ import {
   getRelatedArticles,
   newsImageUrl,
 } from "@/lib/newsContent";
+import { NEWS_AUTHOR } from "@/lib/seo";
 
 type NewsArticleDetailProps = {
   slug: string;
@@ -27,7 +28,7 @@ export function NewsArticleDetail({ slug }: NewsArticleDetailProps) {
         <header className="news-article-hero relative">
           <Image
             src={newsImageUrl(article.imageSeed, 1920, 720)}
-            alt=""
+            alt={article.title}
             fill
             priority
             className="object-cover"
@@ -39,6 +40,7 @@ export function NewsArticleDetail({ slug }: NewsArticleDetailProps) {
             <time className="mt-4 block text-sm text-white/80" dateTime={article.publishedAt}>
               {formatNewsDate(article.publishedAt)} · {article.readMinutes} min read
             </time>
+            <p className="mt-2 text-xs font-medium text-white/70">By {NEWS_AUTHOR}</p>
             <h1 className="news-article-title font-display font-extrabold uppercase text-white">
               {article.title}
             </h1>

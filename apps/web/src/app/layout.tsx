@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { UmamiAnalytics } from "@/components/UmamiAnalytics";
 import { LocaleProvider } from "@/providers/LocaleProvider";
 import {
-  buildOrganizationSchema,
+  buildSiteGraphSchema,
   DEFAULT_DESCRIPTION,
   getSiteUrl,
   SITE_NAME,
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   },
 };
 
-const organizationSchema = buildOrganizationSchema();
+const siteSchema = buildSiteGraphSchema();
 
 export default function RootLayout({
   children,
@@ -64,7 +64,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="bg-bg-dark text-text-primary">
-        <JsonLd data={organizationSchema} />
+        <JsonLd data={siteSchema} />
         <LocaleProvider>
           <UmamiAnalytics />
           <a
