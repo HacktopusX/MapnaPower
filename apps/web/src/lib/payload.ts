@@ -15,9 +15,9 @@ export function resolveMediaUrl(
   return `${PAYLOAD_URL.replace(/\/$/, "")}${url.startsWith("/") ? url : `/${url}`}`;
 }
 
-export function picsumUrl(seed: string, width: number, height: number): string {
-  return `https://picsum.photos/seed/${seed}/${width}/${height}`;
-}
+import { picsumUrl } from "./images";
+
+export { picsumUrl };
 
 async function fetchPublishedHomePage(): Promise<CmsPage | null> {
   const params = new URLSearchParams({

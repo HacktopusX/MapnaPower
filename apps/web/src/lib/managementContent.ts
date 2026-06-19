@@ -1,3 +1,5 @@
+import { picsumUrl } from "./images";
+
 export const MANAGEMENT_INTRO = {
   eyebrow: "Company",
   title: "MAPNA Group — Management Team",
@@ -140,5 +142,5 @@ export const WORKING_GROUP = {
 } as const;
 
 export function memberImageUrl(seed: string) {
-  return `https://picsum.photos/seed/${seed}/400/500`;
+  return picsumUrl(seed, 400, 500);
 }

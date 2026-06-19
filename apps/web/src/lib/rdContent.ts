@@ -1,3 +1,5 @@
+import { picsumUrl } from "./images";
+
 export const RD_INTRO = {
   eyebrow: "Get to Know MAPNA",
   title: "Research & Development",
@@ -126,6 +128,15 @@ export const RD_SLIDES: readonly RdSlide[] = [
   },
 ] as const;
 
+export function rdSlideState(
+  index: number,
+  activeIndex: number,
+): "active" | "before" | "after" {
+  if (index === activeIndex) return "active";
+  if (index < activeIndex) return "before";
+  return "after";
+}
+
 export function rdImageUrl(seed: string, width = 1920, height = 1080) {
-  return `https://picsum.photos/seed/${seed}/${width}/${height}`;
+  return picsumUrl(seed, width, height);
 }

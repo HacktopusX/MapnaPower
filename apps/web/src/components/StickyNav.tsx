@@ -2,116 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MapnaLogo } from "@mapna/ui";
+
 import { MegaMenuPanel } from "@/components/MegaMenuPanel";
+import { LocaleToggle } from "@/components/nav/LocaleToggle";
+import { MobileAccordionItem } from "@/components/nav/MobileAccordionItem";
+import { NavChevron } from "@/components/nav/NavChevron";
 import { NAV_ITEMS, type NavItem } from "@/lib/navConfig";
 import { useLocale } from "@/providers/LocaleProvider";
-
-function NavChevron({ expanded }: { expanded: boolean }) {
-  return (
-    <svg
-      width="10"
-      height="10"
-      viewBox="0 0 10 10"
-      fill="none"
-      aria-hidden="true"
-      className={`ms-1.5 shrink-0 transition-transform duration-200 ${
-        expanded ? "rotate-180" : ""
-      }`}
-    >
-      <path
-        d="M2 3.5L5 6.5L8 3.5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function MobileAccordionItem({
-  item,
-  open,
-  onToggle,
-  onNavigate,
-}: {
-  item: NavItem;
-  open: boolean;
-  onToggle: () => void;
-  onNavigate: () => void;
-}) {
-  if (item.type === "link") {
-    return (
-      <a
-        href={item.href}
-        className="mobile-nav-link"
-        onClick={onNavigate}
-      >
-        {item.label}
-      </a>
-    );
-  }
-
-  return (
-    <div className="mobile-nav-accordion">
-      <button
-        type="button"
-        className="mobile-nav-trigger"
-        aria-expanded={open}
-        onClick={onToggle}
-      >
-        {item.label}
-        <NavChevron expanded={open} />
-      </button>
-      {open && (
-        <div className="mobile-nav-submenu">
-          {item.columns.map((column, colIndex) =>
-            column.sections.map((section) => (
-              <div key={`${colIndex}-${section.title}`} className="mb-6 last:mb-0">
-                {section.links.length > 0 && (
-                  <>
-                    <p className="mobile-nav-submenu-heading">{section.title}</p>
-                    <ul className="space-y-2">
-                      {section.links.map((link) => (
-                        <li key={link.href}>
-                          <a
-                            href={link.href}
-                            className="mobile-nav-submenu-link"
-                            onClick={onNavigate}
-                          >
-                            {link.label}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-                {column.featured && section.links.length === 0 && (
-                  <>
-                    <p className="mobile-nav-submenu-heading">{section.title}</p>
-                    <ul className="space-y-3">
-                      {column.featured.map((featured) => (
-                        <li key={featured.href}>
-                          <a
-                            href={featured.href}
-                            className="mobile-nav-submenu-link"
-                            onClick={onNavigate}
-                          >
-                            {featured.title}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-              </div>
-            )),
-          )}
-        </div>
-      )}
-    </div>
-  );
-}
 
 export function StickyNav() {
   const { locale, setLocale } = useLocale();
@@ -223,35 +120,8 @@ export function StickyNav() {
           </nav>
 
           <div className="flex items-center gap-3 md:gap-4">
-            <div
-              className="site-nav-locale hidden items-center rounded-full p-0.5 lg:flex"
-              role="group"
-              aria-label="Language toggle"
-            >
-              <button
-                type="button"
-                onClick={() => setLocale("en")}
-                className={`rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase transition-colors ${
-                  locale === "en"
-                    ? "bg-accent text-white"
-                    : "text-white/70 hover:text-white"
-                }`}
-                aria-pressed={locale === "en"}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                onClick={() => setLocale("fa")}
-                className={`rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase transition-colors ${
-                  locale === "fa"
-                    ? "bg-accent text-white"
-                    : "text-white/70 hover:text-white"
-                }`}
-                aria-pressed={locale === "fa"}
-              >
-                FA
-              </button>
+            <div className="hidden lg:flex">
+              <LocaleToggle locale={locale} onLocaleChange={setLocale} />
             </div>
 
             <button
@@ -340,31 +210,8 @@ export function StickyNav() {
             ))}
           </nav>
 
-          <div
-            className="site-nav-locale mt-8 flex items-center rounded-full p-0.5"
-            role="group"
-            aria-label="Language toggle"
-          >
-            <button
-              type="button"
-              onClick={() => setLocale("en")}
-              className={`rounded-full px-4 py-1.5 text-sm font-semibold uppercase ${
-                locale === "en" ? "bg-accent text-white" : "text-white/70"
-              }`}
-              aria-pressed={locale === "en"}
-            >
-              EN
-            </button>
-            <button
-              type="button"
-              onClick={() => setLocale("fa")}
-              className={`rounded-full px-4 py-1.5 text-sm font-semibold uppercase ${
-                locale === "fa" ? "bg-accent text-white" : "text-white/70"
-              }`}
-              aria-pressed={locale === "fa"}
-            >
-              FA
-            </button>
+          <div className="mt-8">
+            <LocaleToggle locale={locale} onLocaleChange={setLocale} size="md" />
           </div>
         </div>
       )}

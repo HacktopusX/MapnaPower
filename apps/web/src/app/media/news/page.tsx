@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-
 import { NewsFeaturedSpotlight } from "@/components/news/NewsFeaturedSpotlight";
 import { NewsFeedSection } from "@/components/news/NewsFeedSection";
 import { NewsHeroSection } from "@/components/news/NewsHeroSection";
@@ -8,12 +6,18 @@ import { NewsMilestoneTimeline } from "@/components/news/NewsMilestoneTimeline";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { SiteFooter } from "@/components/SiteFooter";
 import { StickyNav } from "@/components/StickyNav";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "News — MAPNA Group",
-  description:
-    "MAPNA Group news — operational milestones, commissioning, strategic partnerships, and technology leadership across power, water, oil & gas, and rail.",
-};
+const PATH = "/media/news";
+const TITLE = "News";
+const DESCRIPTION =
+  "MAPNA Group news — operational milestones, commissioning, strategic partnerships, and technology leadership across power, water, oil & gas, and rail.";
+
+export const metadata = buildPageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: PATH,
+});
 
 export default function NewsPage() {
   return (

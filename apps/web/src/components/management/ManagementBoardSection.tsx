@@ -1,16 +1,5 @@
 import { MANAGEMENT_INTRO } from "@/lib/managementContent";
-
-function ResponsibilitiesList({ items }: { items: readonly string[] }) {
-  return (
-    <ul className="about-honors-list space-y-4">
-      {items.map((item) => (
-        <li key={item.slice(0, 60)} className="text-[15px] leading-[1.75] text-text-muted">
-          {item}
-        </li>
-      ))}
-    </ul>
-  );
-}
+import { ContentBulletList } from "@/components/shared/ContentBulletList";
 
 export function ManagementBoardSection() {
   const { boardOfDirectors, downloadCv } = MANAGEMENT_INTRO;
@@ -49,7 +38,7 @@ export function ManagementBoardSection() {
             <p className="mb-8 max-w-2xl text-[15px] leading-[1.85] text-text-muted">
               {boardOfDirectors.description}
             </p>
-            <ResponsibilitiesList items={boardOfDirectors.responsibilities} />
+            <ContentBulletList items={boardOfDirectors.responsibilities} />
           </div>
 
           <aside className="lg:pt-2">

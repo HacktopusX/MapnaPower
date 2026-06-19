@@ -1,16 +1,5 @@
 import { ABOUT_HONORS } from "@/lib/aboutContent";
-
-function HonorsList({ items }: { items: readonly string[] }) {
-  return (
-    <ul className="about-honors-list space-y-4">
-      {items.map((item) => (
-        <li key={item.slice(0, 60)} className="text-[15px] leading-[1.75] text-text-muted">
-          {item}
-        </li>
-      ))}
-    </ul>
-  );
-}
+import { ContentBulletList } from "@/components/shared/ContentBulletList";
 
 export function AboutHonorsSection() {
   return (
@@ -29,8 +18,8 @@ export function AboutHonorsSection() {
         </p>
 
         <div className="grid gap-12 md:grid-cols-2 md:gap-16">
-          <HonorsList items={ABOUT_HONORS.leftColumn} />
-          <HonorsList items={ABOUT_HONORS.rightColumn} />
+          <ContentBulletList items={ABOUT_HONORS.leftColumn} />
+          <ContentBulletList items={ABOUT_HONORS.rightColumn} />
         </div>
       </div>
     </section>

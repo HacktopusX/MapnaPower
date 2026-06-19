@@ -1,3 +1,5 @@
+import { picsumUrl } from "./images";
+
 export type NewsSector = "power" | "oil-gas" | "rail" | "rd" | "corporate";
 
 export type MilestoneType =
@@ -299,7 +301,7 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
 ];
 
 export function newsImageUrl(seed: string, width: number, height: number): string {
-  return `https://picsum.photos/seed/${seed}/${width}/${height}`;
+  return picsumUrl(seed, width, height);
 }
 
 export function formatNewsDate(iso: string): string {

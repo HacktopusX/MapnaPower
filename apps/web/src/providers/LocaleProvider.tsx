@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from "react";
 
-type Locale = "en" | "fa";
+export type Locale = "en" | "fa";
 
 interface LocaleContextValue {
   locale: Locale;

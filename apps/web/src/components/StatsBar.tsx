@@ -1,6 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
+
+import { useCountUp } from "@/hooks/useCountUp";
+import { useIntersectionOnce } from "@/hooks/useIntersectionOnce";
+import { formatNumber } from "@/lib/format";
 
 const DEFAULT_STATS = [
   { value: 60000, suffix: " MW", label: "Electricity Generated" },
@@ -13,14 +17,6 @@ export type StatsBarProps = {
   stats?: { value: number; suffix: string; label: string }[];
 };
 
-function easeOutExpo(t: number): number {
-  return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
-}
-
-function formatNumber(n: number): string {
-  return n.toLocaleString("en-US");
-}
-
 function StatCounter({
   value,
   suffix,
@@ -32,24 +28,7 @@ function StatCounter({
   label: string;
   active: boolean;
 }) {
-  const [display, setDisplay] = useState(0);
-
-  useEffect(() => {
-    if (!active) return;
-
-    const duration = 1800;
-    const start = performance.now();
-
-    const tick = (now: number) => {
-      const elapsed = now - start;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = easeOutExpo(progress);
-      setDisplay(Math.round(value * eased));
-      if (progress < 1) requestAnimationFrame(tick);
-    };
-
-    requestAnimationFrame(tick);
-  }, [active, value]);
+  const display = useCountUp(value, active);
 
   return (
     <div className="flex flex-col items-center px-4 py-6 text-center md:py-0">
@@ -69,25 +48,7 @@ function StatCounter({
 
 export function StatsBar({ stats = DEFAULT_STATS }: StatsBarProps = {}) {
   const sectionRef = useRef<HTMLElement>(null);
-  const [active, setActive] = useState(false);
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setActive(true);
-          observer.unobserve(el);
-        }
-      },
-      { threshold: 0.3 },
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+  const active = useIntersectionOnce(sectionRef);
 
   return (
     <section

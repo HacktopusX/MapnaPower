@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { ArrowLink, ScrollReveal, SectionHeading } from "@mapna/ui";
 
+import { picsumUrl } from "@/lib/images";
+
 const ARTICLES = [
   {
     title: "Challenges of EV Adoption in Iran",
@@ -37,7 +39,7 @@ export function NewsGrid() {
                 <div className="relative aspect-video overflow-hidden">
                   {/* TODO: replace with real asset */}
                   <Image
-                    src={`https://picsum.photos/seed/${article.seed}/480/270`}
+                    src={picsumUrl(article.seed, 480, 270)}
                     alt={`Thumbnail for ${article.title}`}
                     fill
                     className="object-cover transition-transform duration-400 group-hover:scale-[1.04]"

@@ -5,6 +5,7 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 import { SiteFooter } from "@/components/SiteFooter";
 import { StickyNav } from "@/components/StickyNav";
 import { getArticleBySlug, NEWS_ARTICLES } from "@/lib/newsContent";
+import { buildPageMetadata } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -19,13 +20,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const article = getArticleBySlug(slug);
 
   if (!article) {
-    return { title: "News — MAPNA Group" };
+    return buildPageMetadata({
+      title: "News",
+      description: "News article — MAPNA Group",
+      path: "/media/news",
+    });
   }
 
-  return {
-    title: `${article.title} — MAPNA Group`,
+  return buildPageMetadata({
+    title: article.title,
     description: article.excerpt,
-  };
+    path: `/media/news/${article.slug}`,
+    type: "article",
+  });
 }
 
 export default async function NewsArticlePage({ params }: PageProps) {

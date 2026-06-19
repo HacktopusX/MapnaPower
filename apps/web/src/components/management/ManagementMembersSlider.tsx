@@ -8,37 +8,12 @@ import AnimatedContent from "@/components/reactbits/AnimatedContent";
 import BlurText from "@/components/reactbits/BlurText";
 import GlareHover from "@/components/reactbits/GlareHover";
 import { BOARD_MEMBERS, memberImageUrl } from "@/lib/managementContent";
+import { horizontalSlideVariants } from "@/lib/sliderMotion";
 
 const MEMBER_COUNT = BOARD_MEMBERS.length;
-const SLIDE_OFFSET = 56;
 const SLIDE_EASE = [0.22, 1, 0.36, 1] as const;
 const WHEEL_THRESHOLD = 52;
 const TRANSITION_MS = 450;
-
-function slideVariants(reduceMotion: boolean) {
-  if (reduceMotion) {
-    return {
-      enter: { opacity: 1, x: 0 },
-      center: { opacity: 1, x: 0 },
-      exit: { opacity: 1, x: 0 },
-    };
-  }
-
-  return {
-    enter: (direction: number) => ({
-      opacity: 0,
-      x: direction * SLIDE_OFFSET,
-    }),
-    center: {
-      opacity: 1,
-      x: 0,
-    },
-    exit: (direction: number) => ({
-      opacity: 0,
-      x: direction * -SLIDE_OFFSET,
-    }),
-  };
-}
 
 export function ManagementMembersSlider() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -54,7 +29,7 @@ export function ManagementMembersSlider() {
   const [reduceMotion, setReduceMotion] = useState(false);
 
   const activeMember = BOARD_MEMBERS[activeIndex];
-  const variants = slideVariants(reduceMotion);
+  const variants = horizontalSlideVariants(reduceMotion);
   activeIndexRef.current = activeIndex;
 
   useEffect(() => {

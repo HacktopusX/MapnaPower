@@ -1,16 +1,5 @@
 import { STRUCTURE_INTRO } from "@/lib/structureContent";
-
-function StructureList({ items }: { items: readonly string[] }) {
-  return (
-    <ul className="about-honors-list space-y-4">
-      {items.map((item) => (
-        <li key={item.slice(0, 60)} className="text-[15px] leading-[1.75] text-text-muted">
-          {item}
-        </li>
-      ))}
-    </ul>
-  );
-}
+import { ContentBulletList } from "@/components/shared/ContentBulletList";
 
 export function StructureIntroSection() {
   return (
@@ -44,13 +33,13 @@ export function StructureIntroSection() {
             <h2 className="mb-6 text-sm font-bold uppercase tracking-[0.12em] text-accent">
               Corporate governance
             </h2>
-            <StructureList items={STRUCTURE_INTRO.leftColumn} />
+            <ContentBulletList items={STRUCTURE_INTRO.leftColumn} />
           </div>
           <div>
             <h2 className="mb-6 text-sm font-bold uppercase tracking-[0.12em] text-accent">
               Business divisions
             </h2>
-            <StructureList items={STRUCTURE_INTRO.rightColumn} />
+            <ContentBulletList items={STRUCTURE_INTRO.rightColumn} />
           </div>
         </div>
       </div>

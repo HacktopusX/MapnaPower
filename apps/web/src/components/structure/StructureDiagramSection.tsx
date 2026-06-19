@@ -1,10 +1,7 @@
 import Image from "next/image";
 
 import { STRUCTURE_DIAGRAM } from "@/lib/structureContent";
-
-function structureImageUrl(seed: string) {
-  return `https://picsum.photos/seed/${seed}/1400/900`;
-}
+import { picsumUrl } from "@/lib/images";
 
 export function StructureDiagramSection() {
   return (
@@ -13,7 +10,7 @@ export function StructureDiagramSection() {
         <figure className="structure-diagram-figure">
           <div className="structure-diagram-image-wrap">
             <Image
-              src={structureImageUrl(STRUCTURE_DIAGRAM.imageSeed)}
+              src={picsumUrl(STRUCTURE_DIAGRAM.imageSeed, 1400, 900)}
               alt={STRUCTURE_DIAGRAM.alt}
               fill
               className="object-contain p-6 md:p-10"

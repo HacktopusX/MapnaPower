@@ -1,16 +1,5 @@
 import { AWARDS_INTRO } from "@/lib/awardsContent";
-
-function HonorsList({ items }: { items: readonly string[] }) {
-  return (
-    <ul className="about-honors-list space-y-4">
-      {items.map((item) => (
-        <li key={item.slice(0, 60)} className="text-[15px] leading-[1.75] text-text-muted">
-          {item}
-        </li>
-      ))}
-    </ul>
-  );
-}
+import { ContentBulletList } from "@/components/shared/ContentBulletList";
 
 export function AwardsIntroSection() {
   return (
@@ -41,13 +30,13 @@ export function AwardsIntroSection() {
             <h2 className="mb-6 text-sm font-bold uppercase tracking-[0.12em] text-accent">
               Corporate recognition
             </h2>
-            <HonorsList items={AWARDS_INTRO.leftColumn} />
+            <ContentBulletList items={AWARDS_INTRO.leftColumn} />
           </div>
           <div>
             <h2 className="mb-6 text-sm font-bold uppercase tracking-[0.12em] text-accent">
               Industry &amp; quality awards
             </h2>
-            <HonorsList items={AWARDS_INTRO.rightColumn} />
+            <ContentBulletList items={AWARDS_INTRO.rightColumn} />
           </div>
         </div>
       </div>

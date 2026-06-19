@@ -1,6 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
+
+import { useCountUp } from "@/hooks/useCountUp";
+import { useIntersectionOnce } from "@/hooks/useIntersectionOnce";
+import { easeOutCubic } from "@/lib/easing";
+import { formatNumber } from "@/lib/format";
 
 type PulseStat = {
   value: number;
@@ -8,59 +13,19 @@ type PulseStat = {
   label: string;
 };
 
-function formatValue(value: number): string {
-  return value.toLocaleString("en-US");
-}
-
 function AnimatedStat({ value, suffix, label }: PulseStat) {
   const ref = useRef<HTMLDivElement>(null);
-  const [display, setDisplay] = useState(0);
-  const [started, setStarted] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setStarted(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.3 },
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!started) return;
-
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) {
-      setDisplay(value);
-      return;
-    }
-
-    const duration = 1200;
-    const start = performance.now();
-
-    const tick = (now: number) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - (1 - progress) ** 3;
-      setDisplay(Math.round(value * eased));
-      if (progress < 1) requestAnimationFrame(tick);
-    };
-
-    requestAnimationFrame(tick);
-  }, [started, value]);
+  const started = useIntersectionOnce(ref);
+  const display = useCountUp(value, started, {
+    duration: 1200,
+    ease: easeOutCubic,
+    respectReducedMotion: true,
+  });
 
   return (
     <div ref={ref} className="news-pulse-stat">
       <p className="news-pulse-stat-value font-display">
-        {formatValue(display)}
+        {formatNumber(display)}
         {suffix && <span className="news-pulse-stat-suffix">{suffix}</span>}
       </p>
       <p className="news-pulse-stat-label">{label}</p>

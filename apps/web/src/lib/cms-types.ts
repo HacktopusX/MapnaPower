@@ -58,5 +58,7 @@ export type CmsPage = {
   title: string;
   slug: string;
   status: string;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
   layout?: PageLayoutBlock[] | null;
 };

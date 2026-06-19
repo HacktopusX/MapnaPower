@@ -3,61 +3,12 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { RD_SLIDES, rdImageUrl, type RdSlide } from "@/lib/rdContent";
+import { RdSlideBody } from "@/components/rd/RdSlideBody";
+import { RD_SLIDES, rdImageUrl, rdSlideState } from "@/lib/rdContent";
 
 const SLIDE_COUNT = RD_SLIDES.length;
 const TRANSITION_MS = 820;
 const WHEEL_THRESHOLD = 48;
-
-function SlideBody({ slide }: { slide: RdSlide }) {
-  return (
-    <>
-      {slide.subtitle && (
-        <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-accent">
-          {slide.subtitle}
-        </p>
-      )}
-
-      <div className="space-y-5">
-        {slide.paragraphs.map((paragraph) => (
-          <p key={paragraph.slice(0, 48)} className="text-[15px] leading-[1.85] text-text-muted">
-            {paragraph}
-          </p>
-        ))}
-      </div>
-
-      {slide.type === "table" && (
-        <div className="mt-8 overflow-hidden rounded-card border border-bg-dark/10 bg-white/90">
-          <p className="border-b border-bg-dark/8 px-5 py-3 text-[11px] font-bold uppercase tracking-[0.1em] text-bg-dark">
-            {slide.tableCaption}
-          </p>
-          <table className="rd-tech-table w-full text-left text-sm">
-            <thead>
-              <tr>
-                <th scope="col">Competitive position (CP)</th>
-                <th scope="col">Competitive impact (CI)</th>
-              </tr>
-            </thead>
-            <tbody>
-              {slide.tableRows.map((row) => (
-                <tr key={row.position}>
-                  <td>{row.position}</td>
-                  <td>{row.impact || "—"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </>
-  );
-}
-
-function slideState(index: number, activeIndex: number): "active" | "before" | "after" {
-  if (index === activeIndex) return "active";
-  if (index < activeIndex) return "before";
-  return "after";
-}
 
 export function RdContentSlider() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -258,7 +209,7 @@ export function RdContentSlider() {
                   <h3 className="mb-6 font-display text-[clamp(1.25rem,2.5vw,1.75rem)] font-extrabold uppercase tracking-tight text-bg-dark">
                     {slide.title}
                   </h3>
-                  <SlideBody slide={slide} />
+                  <RdSlideBody slide={slide} />
                 </div>
                 <figure className="overflow-hidden rounded-card border border-bg-dark/10">
                   <div className="relative aspect-[4/3]">
@@ -292,7 +243,7 @@ export function RdContentSlider() {
             <div
               key={slide.id}
               className="rd-bg-layer absolute inset-0"
-              data-state={slideState(index, activeIndex)}
+              data-state={rdSlideState(index, activeIndex)}
             >
               <Image
                 src={rdImageUrl(slide.imageSeed)}
@@ -375,7 +326,7 @@ export function RdContentSlider() {
               <article
                 key={slide.id}
                 className="rd-slide-layer absolute inset-0"
-                data-state={slideState(index, activeIndex)}
+                data-state={rdSlideState(index, activeIndex)}
                 aria-labelledby={`rd-slide-title-${slide.id}`}
                 aria-hidden={index !== activeIndex}
               >
@@ -388,7 +339,7 @@ export function RdContentSlider() {
                       {slide.title}
                     </h3>
                     <div className="rd-slide-body">
-                      <SlideBody slide={slide} />
+                      <RdSlideBody slide={slide} />
                     </div>
                   </div>
 

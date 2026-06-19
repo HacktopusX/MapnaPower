@@ -1,10 +1,7 @@
 import Image from "next/image";
 
 import { AWARD_GALLERY } from "@/lib/awardsContent";
-
-function awardImageUrl(seed: string) {
-  return `https://picsum.photos/seed/${seed}/480/360`;
-}
+import { picsumUrl } from "@/lib/images";
 
 export function AwardsGallerySection() {
   return (
@@ -26,7 +23,7 @@ export function AwardsGallerySection() {
               <figure className="awards-gallery-figure">
                 <div className="awards-gallery-image-wrap">
                   <Image
-                    src={awardImageUrl(award.imageSeed)}
+                    src={picsumUrl(award.imageSeed, 480, 360)}
                     alt={award.title}
                     fill
                     className="object-contain p-4"
