@@ -21,15 +21,17 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { default as default_d683465ecc3c3770b2d21d03ae1cf575 } from '@/components/admin/MapnaNav'
+import { MapnaSettingsMenu as MapnaSettingsMenu_a80acc84846ee8fefae8ec414f9a08aa } from '@/components/admin/MapnaSettingsMenu'
 import { default as default_9b856fedceb3b93f8c479c40c74c6064 } from '@/components/PayloadIcon'
 import { default as default_65cc9be9018731e3bd563176f312ec95 } from '@/components/PayloadLogo'
-import { default as default_c5110695b310d9ce1b3a9b5aab44b210 } from '@/components/admin/MapnaNavUser'
-import { default as default_8006963aad947c58a734d7bc3d0b024d } from '@/components/admin/MapnaAnalyticsNavLink'
-import { default as default_e9082784d206d7204d3826b6d25c78a6 } from '@/components/admin/MapnaFutureNavLinks'
-import { default as default_d4cc2e24796e8622997a969592f60d6b } from '@/components/admin/MapnaDashboard'
 import { default as default_8a7ab0eb7ab5c511aba12e68480bfe5e } from '@/components/BeforeLogin'
-import { default as default_81627e89a3c6fcd6cfc9fc5074563ebf } from '@/components/admin/MapnaNavBrand'
-import { default as default_6314f8facaed2cb7e1ea43820529cb22 } from '@/components/admin/MapnaNavDashboardLink'
+import { default as default_2876d0bcf5fd66d58fff9ba37a30b48b } from '@/components/dashboard/widgets/AnalyticsSnapshotWidget'
+import { default as default_8823aa33736e511a1c310e89658e174c } from '@/components/dashboard/widgets/ContentStatsWidget'
+import { default as default_01cf6e2a5ab8b49cdb8be767fd9b1943 } from '@/components/dashboard/widgets/FormsPlaceholderWidget'
+import { default as default_62e086c8227461066e67cc33284a0c53 } from '@/components/dashboard/widgets/AuctionsPlaceholderWidget'
+import { default as default_716d1723a9204d3ba10d8cd534bef50f } from '@/components/dashboard/widgets/RecentContentWidget'
+import { default as default_fef58adb16e72278706713d5c0d64876 } from '@/components/dashboard/widgets/QuickActionsWidget'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -57,14 +59,16 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "@/components/admin/MapnaNav#default": default_d683465ecc3c3770b2d21d03ae1cf575,
+  "@/components/admin/MapnaSettingsMenu#MapnaSettingsMenu": MapnaSettingsMenu_a80acc84846ee8fefae8ec414f9a08aa,
   "@/components/PayloadIcon#default": default_9b856fedceb3b93f8c479c40c74c6064,
   "@/components/PayloadLogo#default": default_65cc9be9018731e3bd563176f312ec95,
-  "@/components/admin/MapnaNavUser#default": default_c5110695b310d9ce1b3a9b5aab44b210,
-  "@/components/admin/MapnaAnalyticsNavLink#default": default_8006963aad947c58a734d7bc3d0b024d,
-  "@/components/admin/MapnaFutureNavLinks#default": default_e9082784d206d7204d3826b6d25c78a6,
-  "@/components/admin/MapnaDashboard#default": default_d4cc2e24796e8622997a969592f60d6b,
   "@/components/BeforeLogin#default": default_8a7ab0eb7ab5c511aba12e68480bfe5e,
-  "@/components/admin/MapnaNavBrand#default": default_81627e89a3c6fcd6cfc9fc5074563ebf,
-  "@/components/admin/MapnaNavDashboardLink#default": default_6314f8facaed2cb7e1ea43820529cb22,
+  "@/components/dashboard/widgets/AnalyticsSnapshotWidget#default": default_2876d0bcf5fd66d58fff9ba37a30b48b,
+  "@/components/dashboard/widgets/ContentStatsWidget#default": default_8823aa33736e511a1c310e89658e174c,
+  "@/components/dashboard/widgets/FormsPlaceholderWidget#default": default_01cf6e2a5ab8b49cdb8be767fd9b1943,
+  "@/components/dashboard/widgets/AuctionsPlaceholderWidget#default": default_62e086c8227461066e67cc33284a0c53,
+  "@/components/dashboard/widgets/RecentContentWidget#default": default_716d1723a9204d3ba10d8cd534bef50f,
+  "@/components/dashboard/widgets/QuickActionsWidget#default": default_fef58adb16e72278706713d5c0d64876,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

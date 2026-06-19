@@ -102,6 +102,12 @@ export interface Config {
   globalsSelect: {};
   locale: null;
   widgets: {
+    'analytics-snapshot': AnalyticsSnapshotWidget;
+    'content-stats': ContentStatsWidget;
+    'forms-placeholder': FormsPlaceholderWidget;
+    'auctions-placeholder': AuctionsPlaceholderWidget;
+    'recent-content': RecentContentWidget;
+    'quick-actions': QuickActionsWidget;
     collections: CollectionsWidget;
   };
   user: User;
@@ -655,6 +661,66 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "analytics-snapshot_widget".
+ */
+export interface AnalyticsSnapshotWidget {
+  data?: {
+    [k: string]: unknown;
+  };
+  width: 'small' | 'medium';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "content-stats_widget".
+ */
+export interface ContentStatsWidget {
+  data?: {
+    [k: string]: unknown;
+  };
+  width: 'medium' | 'large' | 'x-large' | 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "forms-placeholder_widget".
+ */
+export interface FormsPlaceholderWidget {
+  data?: {
+    [k: string]: unknown;
+  };
+  width: 'x-small' | 'small';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "auctions-placeholder_widget".
+ */
+export interface AuctionsPlaceholderWidget {
+  data?: {
+    [k: string]: unknown;
+  };
+  width: 'x-small' | 'small';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "recent-content_widget".
+ */
+export interface RecentContentWidget {
+  data?: {
+    [k: string]: unknown;
+  };
+  width: 'medium' | 'large' | 'x-large' | 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "quick-actions_widget".
+ */
+export interface QuickActionsWidget {
+  data?: {
+    [k: string]: unknown;
+  };
+  width: 'small' | 'medium';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -10,6 +10,7 @@ import { Media } from "./collections/Media";
 import { News } from "./collections/News";
 import { Pages } from "./collections/Pages";
 import { Users } from "./collections/Users";
+import { defaultDashboardLayout } from "./dashboard/defaultLayout";
 import { migrations } from "./migrations";
 import { seedHomePage } from "./seed/homePage";
 
@@ -22,16 +23,57 @@ export default buildConfig({
     meta: {
       titleSuffix: "— MAPNA CMS",
     },
-    components: {
-      beforeLogin: ["@/components/BeforeLogin"],
-      beforeNav: ["@/components/admin/MapnaNavBrand"],
-      beforeNavLinks: ["@/components/admin/MapnaNavDashboardLink"],
-      afterNavLinks: [
-        "@/components/admin/MapnaAnalyticsNavLink",
-        "@/components/admin/MapnaFutureNavLinks",
+    dashboard: {
+      defaultLayout: defaultDashboardLayout,
+      widgets: [
+        {
+          slug: "analytics-snapshot",
+          Component: "@/components/dashboard/widgets/AnalyticsSnapshotWidget",
+          label: "Analytics (7d)",
+          minWidth: "small",
+          maxWidth: "medium",
+        },
+        {
+          slug: "content-stats",
+          Component: "@/components/dashboard/widgets/ContentStatsWidget",
+          label: "Content Overview",
+          minWidth: "medium",
+          maxWidth: "full",
+        },
+        {
+          slug: "forms-placeholder",
+          Component: "@/components/dashboard/widgets/FormsPlaceholderWidget",
+          label: "Pending Forms",
+          minWidth: "x-small",
+          maxWidth: "small",
+        },
+        {
+          slug: "auctions-placeholder",
+          Component: "@/components/dashboard/widgets/AuctionsPlaceholderWidget",
+          label: "Active Auctions",
+          minWidth: "x-small",
+          maxWidth: "small",
+        },
+        {
+          slug: "recent-content",
+          Component: "@/components/dashboard/widgets/RecentContentWidget",
+          label: "Recent Content",
+          minWidth: "medium",
+          maxWidth: "full",
+        },
+        {
+          slug: "quick-actions",
+          Component: "@/components/dashboard/widgets/QuickActionsWidget",
+          label: "Quick Actions",
+          minWidth: "small",
+          maxWidth: "medium",
+        },
       ],
-      afterNav: ["@/components/admin/MapnaNavUser"],
-      beforeDashboard: ["@/components/admin/MapnaDashboard"],
+    },
+    components: {
+      Nav: "@/components/admin/MapnaNav",
+      beforeLogin: ["@/components/BeforeLogin"],
+      settingsMenu: ["@/components/admin/MapnaSettingsMenu#MapnaSettingsMenu"],
       graphics: {
         Logo: "@/components/PayloadLogo",
         Icon: "@/components/PayloadIcon",

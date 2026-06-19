@@ -1,5 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap");
 @import "./mapna-admin.scss";
+@import "../../components/dashboard/mapna-widgets.scss";
 
 /* ── MAPNA design tokens ── */
 :root {
@@ -14,7 +15,6 @@
 
   /* Match Payload grid column to MAPNA sidebar width */
   --nav-width: 16rem;
-  --app-header-height: 0;
 
   /* Force light workspace — matches original MAPNA admin */
   --theme-bg: var(--mapna-bg-light);
@@ -100,7 +100,6 @@ body {
   background-color: var(--mapna-bg-light);
 
   .nav {
-    width: 16rem;
     background-color: var(--mapna-bg-dark);
     border-inline-end: 1px solid rgba(255, 255, 255, 0.12);
 
@@ -188,88 +187,11 @@ body {
   /* Main content area */
   .template-default__wrap {
     background-color: var(--mapna-bg-light);
-    position: relative;
   }
 
-  /* No reserved header band — content starts flush, account floats in the corner */
-  --app-header-height: 0;
-
-  .app-header {
-    position: absolute;
-    top: 0;
-    inset-inline: 0;
-    width: 100%;
-    height: auto;
-    z-index: calc(var(--z-modal) + 2);
-    background: transparent;
-    border: none;
-    pointer-events: none;
-
-    &__bg {
-      display: none;
-    }
-
-    &__content {
-      height: auto;
-      padding: 0;
-      pointer-events: none;
-    }
-
-    &__wrapper {
-      width: 100%;
-      height: auto;
-      justify-content: flex-end;
-      pointer-events: none;
-    }
-
-    &__controls-wrapper {
-      flex: 0 0 auto;
-      width: auto;
-      pointer-events: none;
-    }
-
-    &__step-nav-wrapper,
-    &__actions-wrapper,
-    &__localizer-spacing {
-      display: none;
-    }
-
-    &__account {
-      display: flex;
-      pointer-events: auto;
-      padding: 0.875rem var(--gutter-h) 0 0;
-    }
-
-    &__mobile-nav-toggler {
-      position: fixed;
-      top: 0.875rem;
-      inset-inline-start: var(--gutter-h);
-      z-index: calc(var(--z-modal) + 3);
-      pointer-events: auto;
-    }
-
-    @media (min-width: 769px) {
-      &__mobile-nav-toggler {
-        display: none;
-      }
-    }
-  }
-
-  /* Compact top spacing + room for the account icon */
-  .template-default__wrap > .collection-list,
-  .template-default__wrap > .dashboard,
-  .template-default__wrap > .document-fields {
-    padding-top: 0.875rem;
-  }
-
-  .collection-list .list-header,
-  .dashboard .mapna-dashboard__header,
-  .doc-header {
-    padding-inline-end: 2.75rem;
-  }
-
-  .doc-header {
-    margin-top: 0;
+  /* User info lives in the sidebar — hide duplicate header account control */
+  .app-header__account {
+    display: none;
   }
 
   .collection-list,
@@ -280,9 +202,20 @@ body {
   }
 }
 
-/* Hide Payload's default modular dashboard — we render MapnaDashboard */
-.dashboard .modular-dashboard {
-  display: none !important;
+/* Desktop: sidebar width only when open; clip overflow when collapsed */
+@media (min-width: 1025px) {
+  .template-default--nav-open .nav {
+    width: 16rem;
+  }
+
+  .template-default:not(.template-default--nav-open) .nav {
+    width: 0;
+    min-width: 0;
+    overflow: hidden;
+    border-inline-end: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
 
 /* ── Buttons ── */
@@ -329,16 +262,36 @@ body {
     rgba(200, 16, 46, 0.15) 100%
   );
 
+  .template-minimal__wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
   .login__brand {
-    margin-bottom: 2rem;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 1.5rem;
 
     .mapna-logo {
       height: 2.5rem;
     }
   }
 
-  form {
+  .mapna-before-login {
+    width: 100%;
     max-width: 420px;
+    margin-inline: auto;
+  }
+
+  .login__form,
+  form.login__form {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 420px;
+    margin-inline: auto;
     padding: 2rem;
     border-radius: 8px;
     background: #ffffff;
@@ -384,7 +337,7 @@ body {
 
 /*
  * Floating nav toggler — open-menu control only (sidebar collapsed).
- * When open on desktop, collapse lives in `.mapna-nav-brand__collapse`.
+ * Collapse control lives in `.mapna-nav-brand__collapse` when sidebar is open.
  */
 .template-default__nav-toggler-wrapper {
   position: fixed !important;
@@ -526,32 +479,6 @@ div:has(> .template-default--nav-open) > .template-default__nav-toggler-wrapper 
       svg {
         width: 1rem !important;
         height: 1rem !important;
-      }
-    }
-  }
-}
-
-/* App header mobile toggler (≤768px) */
-@media (max-width: 768px) {
-  .app-header__mobile-nav-toggler {
-    width: 2rem;
-    height: 2rem;
-    opacity: 1 !important;
-
-    &.nav-toggler--is-open {
-      opacity: 1 !important;
-    }
-
-    .hamburger {
-      width: 2rem !important;
-      height: 2rem !important;
-      padding: 0.375rem !important;
-      background-color: transparent !important;
-      box-shadow: none !important;
-      --hamburger-size: 1rem;
-
-      &:hover {
-        box-shadow: none !important;
       }
     }
   }

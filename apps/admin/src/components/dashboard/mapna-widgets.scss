@@ -1,0 +1,142 @@
+.mapna-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+
+  &__title {
+    margin: 0;
+    color: var(--mapna-text-on-light);
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  &__stat-label {
+    margin: 0;
+    color: var(--mapna-text-muted);
+    font-size: 0.875rem;
+  }
+
+  &__stat-value {
+    margin: 0.25rem 0 0;
+    color: var(--mapna-bg-dark);
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  &__stat-meta {
+    margin: 0.25rem 0 0;
+    color: var(--mapna-accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  &__stat-link {
+    display: inline-block;
+    color: var(--mapna-accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+
+    @media (min-width: 640px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.625rem 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    font-size: 0.875rem;
+
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+  }
+
+  &__list-link {
+    color: var(--mapna-text-on-light);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--mapna-accent);
+      text-decoration: underline;
+    }
+  }
+
+  &__badge {
+    flex-shrink: 0;
+    padding: 0.125rem 0.5rem;
+    border-radius: 4px;
+    background: var(--mapna-bg-light);
+    color: var(--mapna-text-muted);
+    font-size: 0.75rem;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  &__action {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--mapna-accent);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--mapna-accent);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 200ms ease, color 200ms ease;
+
+    &:hover {
+      background: var(--mapna-accent);
+      color: #ffffff;
+    }
+  }
+
+  &__action--disabled {
+    border-color: rgba(0, 0, 0, 0.15);
+    color: var(--mapna-text-muted);
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  &__empty {
+    margin: 0;
+    color: var(--mapna-text-muted);
+    font-size: 0.875rem;
+  }
+}
