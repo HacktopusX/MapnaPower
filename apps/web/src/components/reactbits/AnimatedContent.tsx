@@ -24,7 +24,7 @@ interface AnimatedContentProps extends React.HTMLAttributes<HTMLDivElement> {
   onDisappearanceComplete?: () => void;
 }
 
-const AnimatedContent: React.FC<AnimatedContentProps> = ({
+export default function AnimatedContent({
   children,
   container,
   distance = 100,
@@ -44,7 +44,7 @@ const AnimatedContent: React.FC<AnimatedContentProps> = ({
   onDisappearanceComplete,
   className = '',
   ...props
-}) => {
+}: AnimatedContentProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -131,6 +131,5 @@ const AnimatedContent: React.FC<AnimatedContentProps> = ({
       {children}
     </div>
   );
-};
+}
 
-export default AnimatedContent;

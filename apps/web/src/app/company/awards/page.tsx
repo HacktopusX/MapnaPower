@@ -1,14 +1,11 @@
-import { AwardsGallerySection } from "@/components/awards/AwardsGallerySection";
-import { AwardsIntroSection } from "@/components/awards/AwardsIntroSection";
-import { ScrollToTop } from "@/components/ScrollToTop";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { SiteFooter } from "@/components/SiteFooter";
-import { StickyNav } from "@/components/StickyNav";
 import {
   buildPageGraphSchema,
   buildPageMetadata,
   COMPANY_BREADCRUMB,
 } from "@/lib/seo";
+import { AwardsGallerySection } from "./_components/AwardsGallerySection";
+import { AwardsIntroSection } from "./_components/AwardsIntroSection";
 
 const PATH = "/company/awards";
 const TITLE = "Awards & Honors";
@@ -31,13 +28,8 @@ export default function AwardsPage() {
   return (
     <>
       <JsonLd data={pageSchema} />
-      <StickyNav />
-      <main id="main-content" className="text-text-on-light">
-        <AwardsIntroSection />
-        <AwardsGallerySection />
-      </main>
-      <SiteFooter />
-      <ScrollToTop />
+      <AwardsIntroSection />
+      <AwardsGallerySection />
     </>
   );
 }

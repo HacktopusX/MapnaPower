@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 
-import { NewsArticleDetail } from "@/components/news/NewsArticleDetail";
-import { ScrollToTop } from "@/components/ScrollToTop";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { SiteFooter } from "@/components/SiteFooter";
-import { StickyNav } from "@/components/StickyNav";
 import { getArticleBySlug, NEWS_ARTICLES } from "@/lib/newsContent";
 import { buildArticleGraphSchema, buildPageMetadata, NEWS_AUTHOR } from "@/lib/seo";
+import { NewsArticleDetail } from "./_components/NewsArticleDetail";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -48,12 +45,7 @@ export default async function NewsArticlePage({ params }: PageProps) {
   return (
     <>
       {articleSchema ? <JsonLd data={articleSchema} /> : null}
-      <StickyNav />
-      <main id="main-content" className="text-text-on-light">
-        <NewsArticleDetail slug={slug} />
-      </main>
-      <SiteFooter />
-      <ScrollToTop />
+      <NewsArticleDetail slug={slug} />
     </>
   );
 }

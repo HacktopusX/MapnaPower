@@ -62,10 +62,10 @@ export const IR_SIDEBAR = {
 } as const;
 
 export const NEWS_LOCATIONS = [
-  { id: "khorramabad", label: "Khorramabad", x: 28, y: 58, slug: "khorramabad-fac" },
-  { id: "tehran", label: "Tehran", x: 42, y: 38, slug: "tehran-ev-charging" },
-  { id: "esfahan", label: "Esfahan", x: 38, y: 52, slug: "esfahan-steel-wastewater" },
-  { id: "khuzestan", label: "Khuzestan", x: 22, y: 68, slug: "nioc-oil-field-contracts" },
+  { id: "khorramabad", label: "Khorramabad", x: 27.8, y: 32.1, slug: "khorramabad-fac" },
+  { id: "tehran", label: "Tehran", x: 40.4, y: 21, slug: "tehran-ev-charging" },
+  { id: "esfahan", label: "Esfahan", x: 41.6, y: 36.2, slug: "esfahan-steel-wastewater" },
+  { id: "khuzestan", label: "Khuzestan", x: 29.2, y: 42.7, slug: "nioc-oil-field-contracts" },
 ] as const;
 
 export const NEWS_ARTICLES: readonly NewsArticle[] = [

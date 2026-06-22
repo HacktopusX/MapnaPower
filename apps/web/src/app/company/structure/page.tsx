@@ -1,14 +1,11 @@
-import { ScrollToTop } from "@/components/ScrollToTop";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { SiteFooter } from "@/components/SiteFooter";
-import { StickyNav } from "@/components/StickyNav";
-import { StructureDiagramSection } from "@/components/structure/StructureDiagramSection";
-import { StructureIntroSection } from "@/components/structure/StructureIntroSection";
 import {
   buildPageGraphSchema,
   buildPageMetadata,
   COMPANY_BREADCRUMB,
 } from "@/lib/seo";
+import { StructureDiagramSection } from "./_components/StructureDiagramSection";
+import { StructureIntroSection } from "./_components/StructureIntroSection";
 
 const PATH = "/company/structure";
 const TITLE = "Organizational Structure";
@@ -31,13 +28,8 @@ export default function StructurePage() {
   return (
     <>
       <JsonLd data={pageSchema} />
-      <StickyNav />
-      <main id="main-content" className="text-text-on-light">
-        <StructureIntroSection />
-        <StructureDiagramSection />
-      </main>
-      <SiteFooter />
-      <ScrollToTop />
+      <StructureIntroSection />
+      <StructureDiagramSection />
     </>
   );
 }

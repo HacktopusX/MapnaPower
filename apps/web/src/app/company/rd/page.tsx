@@ -1,14 +1,11 @@
-import { RdContentSlider } from "@/components/rd/RdContentSlider";
-import { RdIntroSection } from "@/components/rd/RdIntroSection";
-import { ScrollToTop } from "@/components/ScrollToTop";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { SiteFooter } from "@/components/SiteFooter";
-import { StickyNav } from "@/components/StickyNav";
 import {
   buildPageGraphSchema,
   buildPageMetadata,
   COMPANY_BREADCRUMB,
 } from "@/lib/seo";
+import { RdContentSlider } from "./_components/RdContentSlider";
+import { RdIntroSection } from "./_components/RdIntroSection";
 
 const PATH = "/company/rd";
 const TITLE = "Research & Development";
@@ -31,13 +28,8 @@ export default function ResearchDevelopmentPage() {
   return (
     <>
       <JsonLd data={pageSchema} />
-      <StickyNav />
-      <main id="main-content" className="text-text-on-light">
-        <RdIntroSection />
-        <RdContentSlider />
-      </main>
-      <SiteFooter />
-      <ScrollToTop />
+      <RdIntroSection />
+      <RdContentSlider />
     </>
   );
 }

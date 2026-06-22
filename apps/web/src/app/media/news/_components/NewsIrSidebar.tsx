@@ -6,13 +6,14 @@ import {
   formatNewsDate,
   getTopQuarterStories,
 } from "@/lib/newsContent";
+import { IRAN_MAP_PATH, IRAN_MAP_VIEWBOX } from "@/lib/iranMap";
 
 function NewsMap() {
   return (
     <div className="news-map" aria-hidden="true">
-      <svg viewBox="0 0 100 80" className="h-full w-full" preserveAspectRatio="xMidYMid meet">
+      <svg viewBox={IRAN_MAP_VIEWBOX} className="h-full w-full" preserveAspectRatio="xMidYMid meet">
         <path
-          d="M18 12 L42 8 L58 14 L72 10 L82 22 L78 38 L84 52 L76 68 L58 72 L42 68 L28 62 L16 48 L12 32 Z"
+          d={IRAN_MAP_PATH}
           fill="rgba(10,22,40,0.06)"
           stroke="rgba(10,22,40,0.15)"
           strokeWidth="0.5"

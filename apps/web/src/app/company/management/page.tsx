@@ -1,15 +1,12 @@
-import { ManagementBoardSection } from "@/components/management/ManagementBoardSection";
-import { ManagementExecutiveSection } from "@/components/management/ManagementExecutiveSection";
-import { ManagementMembersSlider } from "@/components/management/ManagementMembersSlider";
-import { ScrollToTop } from "@/components/ScrollToTop";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { SiteFooter } from "@/components/SiteFooter";
-import { StickyNav } from "@/components/StickyNav";
 import {
   buildPageGraphSchema,
   buildPageMetadata,
   COMPANY_BREADCRUMB,
 } from "@/lib/seo";
+import { ManagementBoardSection } from "./_components/ManagementBoardSection";
+import { ManagementExecutiveSection } from "./_components/ManagementExecutiveSection";
+import { ManagementMembersSlider } from "./_components/ManagementMembersSlider";
 
 const PATH = "/company/management";
 const TITLE = "Management Team";
@@ -32,14 +29,9 @@ export default function ManagementPage() {
   return (
     <>
       <JsonLd data={pageSchema} />
-      <StickyNav />
-      <main id="main-content" className="text-text-on-light">
-        <ManagementBoardSection />
-        <ManagementMembersSlider />
-        <ManagementExecutiveSection />
-      </main>
-      <SiteFooter />
-      <ScrollToTop />
+      <ManagementBoardSection />
+      <ManagementMembersSlider />
+      <ManagementExecutiveSection />
     </>
   );
 }

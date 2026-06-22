@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { NewsPulseStats } from "@/components/news/NewsPulseStats";
+import { NewsPulseStats } from "./NewsPulseStats";
 import { NEWS_HERO, PORTFOLIO_PULSE, newsImageUrl } from "@/lib/newsContent";
 
 export function NewsHeroSection() {

@@ -1,17 +1,14 @@
-import { StickyNav } from "@/components/StickyNav";
-import { SiteFooter } from "@/components/SiteFooter";
-import { ScrollToTop } from "@/components/ScrollToTop";
-import { AboutHero } from "@/components/about/AboutHero";
-import { AboutIntroSection } from "@/components/about/AboutIntroSection";
-import { AboutHistorySection } from "@/components/about/AboutHistorySection";
-import { AboutPioneerSection } from "@/components/about/AboutPioneerSection";
-import { AboutHonorsSection } from "@/components/about/AboutHonorsSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   buildPageGraphSchema,
   buildPageMetadata,
   COMPANY_BREADCRUMB,
 } from "@/lib/seo";
+import { AboutHero } from "./_components/AboutHero";
+import { AboutHistorySection } from "./_components/AboutHistorySection";
+import { AboutHonorsSection } from "./_components/AboutHonorsSection";
+import { AboutIntroSection } from "./_components/AboutIntroSection";
+import { AboutPioneerSection } from "./_components/AboutPioneerSection";
 
 const PATH = "/company/about";
 const TITLE = "About MAPNA Group";
@@ -34,16 +31,11 @@ export default function AboutPage() {
   return (
     <>
       <JsonLd data={pageSchema} />
-      <StickyNav />
-      <main id="main-content" className="text-text-on-light">
-        <AboutHero />
-        <AboutIntroSection />
-        <AboutHistorySection />
-        <AboutPioneerSection />
-        <AboutHonorsSection />
-      </main>
-      <SiteFooter />
-      <ScrollToTop />
+      <AboutHero />
+      <AboutIntroSection />
+      <AboutHistorySection />
+      <AboutPioneerSection />
+      <AboutHonorsSection />
     </>
   );
 }

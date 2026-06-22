@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 
 import { ArrowLink, ScrollReveal } from "@mapna/ui";
 
-import { NewsIrSidebar } from "@/components/news/NewsIrSidebar";
+import { NewsIrSidebar } from "./NewsIrSidebar";
 import {
   NEWS_ARTICLES,
   SECTOR_FILTERS,

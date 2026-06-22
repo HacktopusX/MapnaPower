@@ -3,7 +3,7 @@
 import { mergeData, ready } from "@payloadcms/live-preview";
 import { useEffect, useRef, useState } from "react";
 
-import { RenderBlocks } from "@/components/blocks/RenderBlocks";
+import { RenderBlocks } from "./blocks/RenderBlocks";
 import type { CmsPage } from "@/lib/cms-types";
 import {
   isPayloadAdminMessage,

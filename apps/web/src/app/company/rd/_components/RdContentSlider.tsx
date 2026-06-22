@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { RdSlideBody } from "@/components/rd/RdSlideBody";
+import { RdSlideBody } from "./RdSlideBody";
 import { RD_SLIDES, rdImageUrl, rdSlideState } from "@/lib/rdContent";
 
 const SLIDE_COUNT = RD_SLIDES.length;

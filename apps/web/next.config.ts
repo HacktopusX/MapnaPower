@@ -13,6 +13,13 @@ const frameAncestors = isDev
 
 const nextConfig: NextConfig = {
   transpilePackages: ["@mapna/ui"],
+  webpack: (config) => {
+    config.resolve.extensionAlias = {
+      ".js": [".ts", ".tsx", ".js", ".jsx"],
+      ".mjs": [".mts", ".mjs"],
+    };
+    return config;
+  },
   async headers() {
     return [
       {
@@ -43,7 +50,6 @@ const nextConfig: NextConfig = {
         pathname: "/api/media/file/**",
       },
     ],
-    // Avoid server-side fetch timeouts for remote placeholders during dev.
     unoptimized: isDev,
   },
 };

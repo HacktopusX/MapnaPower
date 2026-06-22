@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { draftMode } from "next/headers";
 
-import { RenderBlocks } from "@/components/blocks/RenderBlocks";
-import { StaticHomeFallback } from "@/components/blocks/StaticHomeFallback";
-import { LivePreviewBlocks } from "@/components/LivePreviewBlocks";
-import { StickyNav } from "@/components/StickyNav";
-import { SiteFooter } from "@/components/SiteFooter";
+import { RenderBlocks } from "@/app/_components/blocks/RenderBlocks";
+import { StaticHomeFallback } from "@/app/_components/blocks/StaticHomeFallback";
+import { LivePreviewBlocks } from "@/app/_components/LivePreviewBlocks";
 import { getHomePage } from "@/lib/payload";
 import {
   buildPageMetadata,
@@ -40,7 +38,6 @@ export default async function HomePage() {
 
   return (
     <>
-      <StickyNav />
       {isPreview && (
         <div className="flex items-center justify-center gap-3 bg-bg-dark px-4 py-2 text-center text-xs text-white">
           <span>Live preview — changes appear as you edit</span>
@@ -49,18 +46,15 @@ export default async function HomePage() {
           </a>
         </div>
       )}
-      <main id="main-content">
-        {fromCms ? (
-          isPreview && page ? (
-            <LivePreviewBlocks initialData={page} />
-          ) : (
-            <RenderBlocks blocks={layout} />
-          )
+      {fromCms ? (
+        isPreview && page ? (
+          <LivePreviewBlocks initialData={page} />
         ) : (
-          <StaticHomeFallback />
-        )}
-      </main>
-      <SiteFooter />
+          <RenderBlocks blocks={layout} />
+        )
+      ) : (
+        <StaticHomeFallback />
+      )}
     </>
   );
 }

@@ -17,7 +17,7 @@ interface GlareHoverProps {
   style?: React.CSSProperties;
 }
 
-const GlareHover: React.FC<GlareHoverProps> = ({
+export default function GlareHover({
   width = '500px',
   height = '500px',
   background = '#000',
@@ -32,7 +32,7 @@ const GlareHover: React.FC<GlareHoverProps> = ({
   playOnce = false,
   className = '',
   style = {}
-}) => {
+}: GlareHoverProps) {
   const hex = glareColor.replace('#', '');
   let rgba = glareColor;
   if (/^[\dA-Fa-f]{6}$/.test(hex)) {
@@ -103,6 +103,5 @@ const GlareHover: React.FC<GlareHoverProps> = ({
       {children}
     </div>
   );
-};
+}
 
-export default GlareHover;

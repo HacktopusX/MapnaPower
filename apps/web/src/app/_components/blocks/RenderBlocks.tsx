@@ -1,10 +1,10 @@
 import type { PageLayoutBlock } from "@/lib/cms-types";
-import { ExploreGrid } from "@/components/ExploreGrid";
-import { FieldsOfActivity } from "@/components/FieldsOfActivity";
-import { HeroSection } from "@/components/HeroSection";
-import { LeadershipQuote } from "@/components/LeadershipQuote";
-import { NewsGlassSlider } from "@/components/NewsGlassSlider";
-import { StatsBar } from "@/components/StatsBar";
+import { ExploreGrid } from "../ExploreGrid";
+import { FieldsOfActivity } from "../FieldsOfActivity";
+import { HeroSection } from "../HeroSection";
+import { LeadershipQuote } from "../LeadershipQuote";
+import { NewsGlassSlider } from "../NewsGlassSlider";
+import { StatsBar } from "../StatsBar";
 import { picsumUrl, resolveMediaUrl } from "@/lib/cms-media";
 
 type RenderBlocksProps = {

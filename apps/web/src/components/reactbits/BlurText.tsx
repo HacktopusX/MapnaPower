@@ -31,7 +31,7 @@ const buildKeyframes = (
   return keyframes;
 };
 
-const BlurText: React.FC<BlurTextProps> = ({
+export default function BlurText({
   text = '',
   delay = 200,
   className = '',
@@ -45,7 +45,7 @@ const BlurText: React.FC<BlurTextProps> = ({
   onAnimationComplete,
   stepDuration = 0.35,
   startAnimation = false
-}) => {
+}: BlurTextProps) {
   const elements = animateBy === 'words' ? text.split(' ') : text.split('');
   const [inView, setInView] = useState(startAnimation);
   const ref = useRef<HTMLParagraphElement>(null);
@@ -125,6 +125,5 @@ const BlurText: React.FC<BlurTextProps> = ({
       })}
     </p>
   );
-};
+}
 
-export default BlurText;

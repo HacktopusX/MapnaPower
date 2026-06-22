@@ -23,14 +23,14 @@ export interface ChromaGridProps {
 
 type SetterFn = (v: number | string) => void;
 
-const ChromaGrid: React.FC<ChromaGridProps> = ({
+export default function ChromaGrid({
   items,
   className = '',
   radius = 300,
   damping = 0.45,
   fadeOut = 0.6,
   ease = 'power3.out'
-}) => {
+}: ChromaGridProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const fadeRef = useRef<HTMLDivElement>(null);
   const setX = useRef<SetterFn | null>(null);
@@ -220,6 +220,5 @@ const ChromaGrid: React.FC<ChromaGridProps> = ({
       />
     </div>
   );
-};
+}
 
-export default ChromaGrid;
