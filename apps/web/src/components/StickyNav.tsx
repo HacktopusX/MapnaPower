@@ -4,7 +4,6 @@ import {
   motion,
   useMotionValueEvent,
   useScroll,
-  useSpring,
   useTransform,
   type MotionStyle,
 } from "motion/react";
@@ -18,8 +17,18 @@ import { NavChevron } from "@/components/nav/NavChevron";
 import { NAV_ITEMS, type NavItem } from "@/lib/navConfig";
 import { useLocale } from "@/providers/LocaleProvider";
 
-const SCROLL_START = 0;
-const SCROLL_END = 160;
+const SCROLL_END = 220;
+const MEGA_MENU_SCROLL_LIMIT = SCROLL_END * 0.82;
+
+function clamp01(value: number) {
+  return Math.min(1, Math.max(0, value));
+}
+
+/** Smooth acceleration and deceleration — same curve on scroll down and up. */
+function easeInOutCubic(t: number) {
+  const x = clamp01(t);
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+}
 
 function useMediaQuery(query: string) {
   const [matches, setMatches] = useState(false);
@@ -41,47 +50,50 @@ interface NavIslandProps {
 
 function NavIsland({ isDesktop }: NavIslandProps) {
   const { locale, setLocale } = useLocale();
-  const [compact, setCompact] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
 
-  const { scrollY, scrollYProgress } = useScroll();
-  const smoothScroll = useSpring(scrollY, { stiffness: 280, damping: 32, mass: 0.6 });
+  const { scrollY } = useScroll();
 
-  const mobileCompact = compact && !isDesktop;
+  const morph = useTransform(scrollY, [0, SCROLL_END], [0, 1]);
+  const easedMorph = useTransform(morph, (t) => easeInOutCubic(t));
 
   const islandHeight = useTransform(
-    smoothScroll,
-    [SCROLL_START, SCROLL_END],
+    easedMorph,
+    [0, 1],
     isDesktop ? ["4.5rem", "4rem"] : ["4.5rem", "3rem"],
   );
-  const top = useTransform(smoothScroll, [SCROLL_START, SCROLL_END], ["0rem", "1rem"]);
+  const top = useTransform(easedMorph, [0, 1], ["0rem", "1rem"]);
   const width = useTransform(
-    smoothScroll,
-    [SCROLL_START, SCROLL_END],
+    easedMorph,
+    [0, 1],
     isDesktop ? ["100vw", "min(100% - 2rem, 72rem)"] : ["100vw", "14rem"],
   );
   const borderRadius = useTransform(
-    smoothScroll,
-    [SCROLL_START, SCROLL_END],
+    easedMorph,
+    [0, 1],
     isDesktop ? ["0rem", "1.25rem"] : ["0rem", "9999px"],
   );
-  const paddingX = useTransform(smoothScroll, [SCROLL_START, SCROLL_END], ["0rem", "0.875rem"]);
-  const backdropBlur = useTransform(smoothScroll, [SCROLL_START, SCROLL_END], ["20px", "24px"]);
-  const shadowOpacity = useTransform(smoothScroll, [SCROLL_START, SCROLL_END], [0.15, 0.35]);
+  const paddingX = useTransform(easedMorph, [0, 1], ["0rem", "0.875rem"]);
+  const backdropBlur = useTransform(easedMorph, [0, 1], ["20px", "24px"]);
+  const shadowOpacity = useTransform(easedMorph, [0, 1], [0.15, 0.35]);
   const boxShadow = useTransform(shadowOpacity, (o: number) =>
     `0 8px 32px rgba(0, 0, 0, ${o}), 0 0 0 1px rgba(255, 255, 255, ${o * 0.25})`,
   );
   const backdropFilter = useTransform(backdropBlur, (b: string) => `blur(${b}) saturate(160%)`);
   const background = useTransform(
-    smoothScroll,
-    [SCROLL_START, SCROLL_END],
+    easedMorph,
+    [0, 1],
     ["rgba(10, 22, 40, 0.55)", "rgba(10, 22, 40, 0.82)"],
   );
-  const progressOpacity = useTransform(smoothScroll, [70, 140], [0, 1]);
-  const progressWidth = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+  const spacerHeight = useTransform(
+    [islandHeight, top],
+    ([height, offsetTop]) => `calc(${height} + ${offsetTop})`,
+  );
+  const logoScale = useTransform(easedMorph, [0, 1], [1, 0.82]);
+  const mapnaLabelOpacity = useTransform(easedMorph, [0.45, 0.9], [0, 1]);
 
   const islandStyle: MotionStyle = {
     width,
@@ -98,10 +110,8 @@ function NavIsland({ isDesktop }: NavIslandProps) {
     setActiveMenu(null);
   }, []);
 
-  useMotionValueEvent(smoothScroll, "change", (value) => {
-    const isCompact = value > 100;
-    setCompact(isCompact);
-    if (isCompact && !isDesktop) {
+  useMotionValueEvent(scrollY, "change", (value) => {
+    if (value > MEGA_MENU_SCROLL_LIMIT) {
       setActiveMenu(null);
     }
   });
@@ -153,104 +163,101 @@ function NavIsland({ isDesktop }: NavIslandProps) {
         style={{ top }}
       >
         <motion.div
-          className="site-header-island pointer-events-auto relative"
+          className="site-header-island pointer-events-auto relative will-change-[width,height,transform,border-radius]"
           style={islandStyle}
         >
           <div className="site-header-bar">
-            <div
-              className={
-                mobileCompact
-                  ? "flex h-full items-center gap-3 px-1"
-                  : "container-content flex h-full items-center gap-6"
-              }
-            >
-              <a href="/" className="shrink-0" aria-label="MAPNA Group home">
-                <MapnaLogo priority className={mobileCompact ? "h-6" : undefined} />
-              </a>
+            <div className="container-content flex h-full items-center gap-6">
+              <motion.a
+                href="/"
+                className="shrink-0"
+                aria-label="MAPNA Group home"
+                style={isDesktop ? undefined : { scale: logoScale }}
+              >
+                <MapnaLogo priority className={isDesktop ? undefined : "origin-left"} />
+              </motion.a>
 
-              {!mobileCompact && (
-                <nav
-                  className="hidden min-w-0 flex-1 justify-center lg:flex"
-                  aria-label="Main navigation"
-                >
-                  <ul className="flex items-center gap-7 xl:gap-9">
-                    {NAV_ITEMS.map((item) => {
-                      if (item.type === "link") {
-                        return (
-                          <li key={item.id}>
-                            <a href={item.href} className="site-nav-link whitespace-nowrap">
-                              {item.label}
-                            </a>
-                          </li>
-                        );
-                      }
-
-                      const expanded = activeMenu === item.id;
-
+              <nav
+                className="hidden min-w-0 flex-1 justify-center lg:flex"
+                aria-label="Main navigation"
+              >
+                <ul className="flex items-center gap-7 xl:gap-9">
+                  {NAV_ITEMS.map((item) => {
+                    if (item.type === "link") {
                       return (
-                        <li
-                          key={item.id}
-                          className="relative"
-                          onMouseEnter={() => setActiveMenu(item.id)}
-                        >
-                          <button
-                            type="button"
-                            id={`nav-trigger-${item.id}`}
-                            className={`site-nav-link site-nav-trigger whitespace-nowrap ${
-                              expanded ? "site-nav-link--active" : ""
-                            }`}
-                            aria-expanded={expanded}
-                            aria-controls={`mega-menu-${item.id}`}
-                            onClick={() => toggleMegaMenu(item.id)}
-                          >
+                        <li key={item.id}>
+                          <a href={item.href} className="site-nav-link whitespace-nowrap">
                             {item.label}
-                            <NavChevron expanded={expanded} />
-                          </button>
+                          </a>
                         </li>
                       );
-                    })}
-                  </ul>
-                </nav>
-              )}
+                    }
 
-              {mobileCompact && (
-                <span className="min-w-0 flex-1 truncate text-center text-[11px] font-semibold tracking-[0.18em] text-white/85">
+                    const expanded = activeMenu === item.id;
+
+                    return (
+                      <li
+                        key={item.id}
+                        className="relative"
+                        onMouseEnter={() => setActiveMenu(item.id)}
+                      >
+                        <button
+                          type="button"
+                          id={`nav-trigger-${item.id}`}
+                          className={`site-nav-link site-nav-trigger whitespace-nowrap ${
+                            expanded ? "site-nav-link--active" : ""
+                          }`}
+                          aria-expanded={expanded}
+                          aria-controls={`mega-menu-${item.id}`}
+                          onClick={() => toggleMegaMenu(item.id)}
+                        >
+                          {item.label}
+                          <NavChevron expanded={expanded} />
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
+
+              {!isDesktop && (
+                <motion.span
+                  className="min-w-0 flex-1 truncate text-center text-[11px] font-semibold tracking-[0.18em] text-white/85 lg:hidden"
+                  style={{ opacity: mapnaLabelOpacity }}
+                  aria-hidden={true}
+                >
                   MAPNA
-                </span>
+                </motion.span>
               )}
 
               <div className="ms-auto flex shrink-0 items-center gap-2 sm:gap-3 md:gap-4">
-                {!mobileCompact && (
-                  <div className="hidden lg:flex">
-                    <LocaleToggle locale={locale} onLocaleChange={setLocale} />
-                  </div>
-                )}
+                <div className="hidden lg:flex">
+                  <LocaleToggle locale={locale} onLocaleChange={setLocale} />
+                </div>
 
-                {!mobileCompact && (
-                  <button
-                    type="button"
-                    className="site-nav-search hidden sm:flex"
-                    aria-label="Search"
+                <button
+                  type="button"
+                  className="site-nav-search hidden sm:flex"
+                  aria-label="Search"
+                >
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    aria-hidden="true"
                   >
-                    <svg
-                      width="20"
-                      height="20"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      aria-hidden="true"
-                    >
-                      <circle cx="11" cy="11" r="8" />
-                      <path d="m21 21-4.35-4.35" />
-                    </svg>
-                  </button>
-                )}
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.35-4.35" />
+                  </svg>
+                </button>
 
                 {!isDesktop && (
                   <button
                     type="button"
-                    className="site-nav-menu-toggle flex"
+                    className="site-nav-menu-toggle flex lg:hidden"
                     aria-label="Open menu"
                     aria-expanded={menuOpen}
                     aria-controls="mobile-nav-drawer"
@@ -274,18 +281,7 @@ function NavIsland({ isDesktop }: NavIslandProps) {
             </div>
           </div>
 
-          <motion.div
-            className="pointer-events-none absolute inset-x-3 bottom-1 h-0.5 overflow-hidden rounded-full bg-white/10"
-            style={{ opacity: progressOpacity }}
-            aria-hidden="true"
-          >
-            <motion.div
-              className="h-full rounded-full bg-[var(--color-accent)]"
-              style={{ width: progressWidth }}
-            />
-          </motion.div>
-
-          {activeMegaItem && !mobileCompact && (
+          {activeMegaItem && (
             <MegaMenuPanel
               columns={activeMegaItem.columns}
               menuId={`mega-menu-${activeMegaItem.id}`}
@@ -343,7 +339,7 @@ function NavIsland({ isDesktop }: NavIslandProps) {
 
       <motion.div
         className="site-header-spacer"
-        style={{ height: islandHeight }}
+        style={{ height: spacerHeight }}
         aria-hidden="true"
       />
     </>
