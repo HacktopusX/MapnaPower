@@ -329,38 +329,22 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 
-/* Site header — glass mega-menu navbar */
+/* Site header — dynamic island navbar */
 .site-header {
-  position: sticky;
-  top: 0;
   z-index: 1000;
-  background: rgba(10, 22, 40, 0.55);
-  border-top: 2px solid var(--color-accent);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  transition:
-    background 0.35s ease,
-    box-shadow 0.35s ease,
-    border-color 0.35s ease;
 }
 
-.site-header--scrolled {
-  background: rgba(10, 22, 40, 0.82);
-  border-bottom-color: rgba(255, 255, 255, 0.12);
-  box-shadow:
-    0 4px 24px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+.site-header-island {
+  border-top: 2px solid var(--color-accent);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.site-header-spacer {
+  flex-shrink: 0;
 }
 
 .site-header-bar {
-  height: 56px;
-}
-
-@media (min-width: 768px) {
-  .site-header-bar {
-    height: 72px;
-  }
+  height: 100%;
 }
 
 .site-nav-link {
