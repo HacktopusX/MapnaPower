@@ -42,7 +42,8 @@ function resolveShowChrome(scroll: number, hover: number) {
   return clamp01(hover);
 }
 
-function isCompactLogoState(scroll: number, hover: number) {
+function isCompactLogoState(scroll: number, hover: number, isDesktop: boolean) {
+  if (!isDesktop) return false;
   return scroll >= 0.98 && hover < 0.98;
 }
 
@@ -94,19 +95,22 @@ function NavIsland({ isDesktop, items }: NavIslandProps) {
   const top = useTransform(easedMorph, [0, 1], ["0rem", "1rem"]);
 
   const width = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) => {
-    const compact = isDesktop ? 9.75 : 11.75;
+    const compactDesktop = 9.75;
+    const mobileBar = "calc(100vw - 2rem)";
+
+    if (!isDesktop) {
+      if (scroll <= 0) return "100vw";
+      if (scroll < 1) return `calc(100vw - ${scroll * 2}rem)`;
+      return mobileBar;
+    }
 
     if (scroll < 1) {
-      return `clamp(${compact}rem, calc(100vw * ${1 - scroll}), 100vw)`;
+      return `clamp(${compactDesktop}rem, calc(100vw * ${1 - scroll}), 100vw)`;
     }
 
-    if (isDesktop) {
-      if (hover <= 0) return `${compact}rem`;
-      if (hover >= 1) return "min(calc(100vw - 2rem), 72rem)";
-      return `max(${compact}rem, calc(${compact}rem + (min(calc(100vw - 2rem), 72rem) - ${compact}rem) * ${hover}))`;
-    }
-
-    return lerpRem(compact, 14, hover);
+    if (hover <= 0) return `${compactDesktop}rem`;
+    if (hover >= 1) return "min(calc(100vw - 2rem), 72rem)";
+    return `max(${compactDesktop}rem, calc(${compactDesktop}rem + (min(calc(100vw - 2rem), 72rem) - ${compactDesktop}rem) * ${hover}))`;
   });
 
   const borderRadius = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) => {
@@ -168,9 +172,10 @@ function NavIsland({ isDesktop, items }: NavIslandProps) {
 
   const logoHeight = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) => {
     const full = 2.5;
-    const compact = 1.25;
+    const compact = isDesktop ? 1.25 : 2;
     if (scroll < 0.98) return `${full}rem`;
     if (scroll < 1) return lerpRem(full, compact, (scroll - 0.98) / 0.02);
+    if (!isDesktop) return `${compact}rem`;
     return lerpRem(compact, full, hover);
   });
 
@@ -178,20 +183,20 @@ function NavIsland({ isDesktop, items }: NavIslandProps) {
     resolveShowChrome(scroll, hover),
   );
   const isCompactLogo = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) =>
-    isCompactLogoState(scroll, hover),
+    isCompactLogoState(scroll, hover, isDesktop),
   );
   const chromeHidden = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) => {
     const show = resolveShowChrome(scroll, hover);
-    return show <= 0.08 || isCompactLogoState(scroll, hover);
+    return show <= 0.08 || isCompactLogoState(scroll, hover, isDesktop);
   });
   const chromePointerEvents = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) => {
     const show = resolveShowChrome(scroll, hover);
-    if (isCompactLogoState(scroll, hover)) return "none";
+    if (isCompactLogoState(scroll, hover, isDesktop)) return "none";
     return show > 0.35 ? "auto" : "none";
   });
   const navFlex = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) => {
     const show = resolveShowChrome(scroll, hover);
-    if (isCompactLogoState(scroll, hover)) return "0 0 auto";
+    if (isCompactLogoState(scroll, hover, isDesktop)) return "0 0 auto";
     return show > 0.2 ? "1 1 0%" : "0 0 auto";
   });
   const barJustify = useTransform(isCompactLogo, (compact: boolean) => {
@@ -212,14 +217,9 @@ function NavIsland({ isDesktop, items }: NavIslandProps) {
     compact ? "100%" : "auto",
   );
 
-  const mapnaLabelOpacity = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) => {
-    if (isDesktop) return 0;
-    if (scroll < 0.98) return 0;
-    return clamp01(hover);
-  });
-
   const setIslandHover = useCallback(
     (hovered: boolean) => {
+      if (!isDesktop) return;
       hoverAnimRef.current?.stop();
       if (!hovered && easedMorph.get() < 0.98) {
         hoverProgress.set(0);
@@ -230,7 +230,7 @@ function NavIsland({ isDesktop, items }: NavIslandProps) {
         ease: ISLAND_EASE,
       });
     },
-    [easedMorph, hoverProgress],
+    [easedMorph, hoverProgress, isDesktop],
   );
 
   useMotionValueEvent(easedMorph, "change", (value) => {
@@ -327,18 +327,26 @@ function NavIsland({ isDesktop, items }: NavIslandProps) {
         <motion.div
           className={`site-header-island pointer-events-auto relative will-change-[width,height,transform,border-radius]${megaMenuOpen ? " site-header-island--menu-open" : ""}`}
           style={islandMotionStyle}
-          onMouseEnter={() => setIslandHover(true)}
-          onMouseLeave={() => {
-            setIslandHover(false);
-            closeMenus();
-          }}
-          onFocusCapture={() => setIslandHover(true)}
-          onBlurCapture={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-              setIslandHover(false);
-              closeMenus();
-            }
-          }}
+          onMouseEnter={isDesktop ? () => setIslandHover(true) : undefined}
+          onMouseLeave={
+            isDesktop
+              ? () => {
+                  setIslandHover(false);
+                  closeMenus();
+                }
+              : undefined
+          }
+          onFocusCapture={isDesktop ? () => setIslandHover(true) : undefined}
+          onBlurCapture={
+            isDesktop
+              ? (event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                    setIslandHover(false);
+                    closeMenus();
+                  }
+                }
+              : undefined
+          }
         >
           <motion.div
             className="site-header-bar"
@@ -421,16 +429,6 @@ function NavIsland({ isDesktop, items }: NavIslandProps) {
                 </ul>
               </motion.nav>
 
-              {!isDesktop && (
-                <motion.span
-                  className="min-w-0 flex-1 truncate text-center text-[11px] font-semibold tracking-[0.18em] text-white/85 lg:hidden"
-                  style={{ opacity: mapnaLabelOpacity }}
-                  aria-hidden={true}
-                >
-                  MAPNA
-                </motion.span>
-              )}
-
               <motion.div
                 className="ms-auto hidden shrink-0 items-center gap-2 sm:gap-3 md:gap-4 lg:flex"
                 style={{
@@ -467,11 +465,11 @@ function NavIsland({ isDesktop, items }: NavIslandProps) {
               {!isDesktop && (
                 <button
                   type="button"
-                  className="site-nav-menu-toggle ms-auto flex lg:hidden"
-                  aria-label="Open menu"
+                  className="site-nav-menu-toggle relative z-10 ms-auto flex shrink-0 lg:hidden"
+                  aria-label={menuOpen ? "Close menu" : "Open menu"}
                   aria-expanded={menuOpen}
                   aria-controls="mobile-nav-drawer"
-                  onClick={() => setMenuOpen(true)}
+                  onClick={() => setMenuOpen((open) => !open)}
                 >
                   <svg
                     width="20"

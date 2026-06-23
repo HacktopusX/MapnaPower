@@ -43,6 +43,20 @@ function writeDockCollapsed(collapsed: boolean) {
   }
 }
 
+function useMobileDock() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 640px)");
+    const sync = () => setIsMobile(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  return isMobile;
+}
+
 function ChevronIcon({ direction }: { direction: "up" | "down" | "left" | "right" }) {
   const paths = {
     up: "M3 9L7 5L11 9",
@@ -105,6 +119,7 @@ export function BreakingNewsDock({ articles }: BreakingNewsDockProps) {
   const [mounted, setMounted] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const isMobileDock = useMobileDock();
 
   const count = articles.length;
   const hasMultiple = count > 1;
@@ -141,6 +156,8 @@ export function BreakingNewsDock({ articles }: BreakingNewsDockProps) {
   if (!mounted || count === 0 || !active) return null;
 
   const tabLabel = active.toastTag?.trim() || "Breaking News";
+  const displayLabel =
+    isMobileDock && tabLabel.toLowerCase() === "breaking news" ? "News" : tabLabel;
 
   return createPortal(
     <div className={`breaking-news-dock${collapsed ? " breaking-news-dock--collapsed" : ""}`}>
@@ -151,11 +168,18 @@ export function BreakingNewsDock({ articles }: BreakingNewsDockProps) {
           onClick={expand}
           aria-expanded="false"
           aria-controls="breaking-news-panel"
+          aria-label={
+            hasMultiple
+              ? `${tabLabel}, ${count} stories`
+              : `${tabLabel}: ${active.title}`
+          }
         >
           <span className="breaking-news-tab-pulse" aria-hidden="true" />
-          <span className="breaking-news-tab-label">{tabLabel}</span>
+          <span className="breaking-news-tab-label">{displayLabel}</span>
           {hasMultiple ? (
             <span className="breaking-news-tab-count">{count} stories</span>
+          ) : isMobileDock ? (
+            <span className="breaking-news-tab-count">{active.title}</span>
           ) : (
             <span className="breaking-news-tab-title">{active.title}</span>
           )}
