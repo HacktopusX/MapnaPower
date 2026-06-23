@@ -11,7 +11,9 @@ import { News } from "./collections/News";
 import { Pages } from "./collections/Pages";
 import { Users } from "./collections/Users";
 import { defaultDashboardLayout } from "./dashboard/defaultLayout";
+import { Navigation } from "./globals/Navigation";
 import { seedHomePage } from "./seed/homePage";
+import { seedNavigation } from "./seed/navigation";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -96,9 +98,11 @@ export default buildConfig({
   },
   blocks: pageBlocks,
   collections: [Users, Media, Pages, News],
+  globals: [Navigation],
   editor: lexicalEditor(),
   onInit: async (payload) => {
     await seedHomePage(payload);
+    await seedNavigation(payload);
   },
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: {

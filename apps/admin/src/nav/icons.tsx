@@ -26,6 +26,14 @@ function DashboardIcon() {
   );
 }
 
+function NavigationIcon() {
+  return (
+    <svg {...iconProps}>
+      <path d="M4 6h16M4 12h16M4 18h10" />
+    </svg>
+  );
+}
+
 function PagesIcon() {
   return (
     <svg {...iconProps}>
@@ -94,6 +102,7 @@ function ExternalIcon() {
 
 const ICONS: Record<string, () => ReactNode> = {
   dashboard: DashboardIcon,
+  navigation: NavigationIcon,
   pages: PagesIcon,
   news: NewsIcon,
   media: MediaIcon,

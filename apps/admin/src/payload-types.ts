@@ -98,8 +98,12 @@ export interface Config {
     defaultIDType: string;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    navigation: Navigation;
+  };
+  globalsSelect: {
+    navigation: NavigationSelect<false> | NavigationSelect<true>;
+  };
   locale: null;
   widgets: {
     'analytics-snapshot': AnalyticsSnapshotWidget;
@@ -300,9 +304,13 @@ export interface Page {
   id: string;
   title: string;
   /**
-   * Reserved for future SEO routes
+   * Unique identifier — used in URLs when path is empty
    */
   slug: string;
+  /**
+   * Public URL path (e.g. /company/about). Leave empty to use /{slug}; home uses /.
+   */
+  path?: string | null;
   status?: ('draft' | 'published' | 'scheduled') | null;
   /**
    * SEO hook — deferred in MVP
@@ -492,6 +500,7 @@ export interface MediaSelect<T extends boolean = true> {
 export interface PagesSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
+  path?: T;
   status?: T;
   metaTitle?: T;
   metaDescription?: T;
@@ -661,6 +670,171 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * Public site header menu — drag items to reorder. Mega menus can include CMS pages or custom links.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation".
+ */
+export interface Navigation {
+  id: string;
+  /**
+   * Top-level links appear left-to-right in this order.
+   */
+  items?:
+    | {
+        label: string;
+        /**
+         * Stable id for menus (e.g. company). Auto-generated from label if empty.
+         */
+        navKey?: string | null;
+        type: 'link' | 'mega';
+        linkType?: ('page' | 'custom') | null;
+        page?: (string | null) | Page;
+        /**
+         * e.g. /company/about or #contact
+         */
+        href?: string | null;
+        columns?:
+          | {
+              sections?:
+                | {
+                    title: string;
+                    links?:
+                      | {
+                          /**
+                           * Optional — defaults to the selected page title
+                           */
+                          label?: string | null;
+                          linkType?: ('page' | 'custom') | null;
+                          page?: (string | null) | Page;
+                          /**
+                           * e.g. /company/about or #contact
+                           */
+                          href?: string | null;
+                          id?: string | null;
+                        }[]
+                      | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              /**
+               * Optional featured cards (shown when section has no links).
+               */
+              featured?:
+                | {
+                    title: string;
+                    href: string;
+                    image?: (string | null) | Media;
+                    /**
+                     * External image URL if no media upload
+                     */
+                    imageUrl?: string | null;
+                    imageAlt?: string | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              /**
+               * Optional image column with overlay links.
+               */
+              image?: {
+                media?: (string | null) | Media;
+                /**
+                 * External image URL if no media upload
+                 */
+                imageUrl?: string | null;
+                alt?: string | null;
+                links?:
+                  | {
+                      /**
+                       * Optional — defaults to the selected page title
+                       */
+                      label?: string | null;
+                      linkType?: ('page' | 'custom') | null;
+                      page?: (string | null) | Page;
+                      /**
+                       * e.g. /company/about or #contact
+                       */
+                      href?: string | null;
+                      id?: string | null;
+                    }[]
+                  | null;
+              };
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation_select".
+ */
+export interface NavigationSelect<T extends boolean = true> {
+  items?:
+    | T
+    | {
+        label?: T;
+        navKey?: T;
+        type?: T;
+        linkType?: T;
+        page?: T;
+        href?: T;
+        columns?:
+          | T
+          | {
+              sections?:
+                | T
+                | {
+                    title?: T;
+                    links?:
+                      | T
+                      | {
+                          label?: T;
+                          linkType?: T;
+                          page?: T;
+                          href?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              featured?:
+                | T
+                | {
+                    title?: T;
+                    href?: T;
+                    image?: T;
+                    imageUrl?: T;
+                    imageAlt?: T;
+                    id?: T;
+                  };
+              image?:
+                | T
+                | {
+                    media?: T;
+                    imageUrl?: T;
+                    alt?: T;
+                    links?:
+                      | T
+                      | {
+                          label?: T;
+                          linkType?: T;
+                          page?: T;
+                          href?: T;
+                          id?: T;
+                        };
+                  };
+              id?: T;
+            };
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

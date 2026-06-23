@@ -7,6 +7,8 @@ export type MapnaNavLink = {
   external?: boolean;
   disabled?: boolean;
   badge?: string;
+  /** When set, link is shown only to users with at least one of these roles. */
+  roles?: string[];
   /** `exact` for dashboard/root; `prefix` for collection routes (default). */
   match?: "exact" | "prefix";
 };

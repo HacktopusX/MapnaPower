@@ -16,7 +16,7 @@ import { MegaMenuPanel } from "@/components/MegaMenuPanel";
 import { LocaleToggle } from "@/components/nav/LocaleToggle";
 import { MobileAccordionItem } from "@/components/nav/MobileAccordionItem";
 import { NavChevron } from "@/components/nav/NavChevron";
-import { NAV_ITEMS, type NavItem } from "@/lib/navConfig";
+import { DEFAULT_NAV_ITEMS, type NavItem } from "@/lib/navConfig";
 import { useLocale } from "@/providers/LocaleProvider";
 
 const SCROLL_END = 220;
@@ -65,9 +65,10 @@ function useMediaQuery(query: string) {
 
 interface NavIslandProps {
   isDesktop: boolean;
+  items: NavItem[];
 }
 
-function NavIsland({ isDesktop }: NavIslandProps) {
+function NavIsland({ isDesktop, items }: NavIslandProps) {
   const { locale, setLocale } = useLocale();
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
@@ -239,7 +240,7 @@ function NavIsland({ isDesktop }: NavIslandProps) {
     }
   });
 
-  const activeMegaItem = NAV_ITEMS.find(
+  const activeMegaItem = items.find(
     (item): item is Extract<NavItem, { type: "mega" }> =>
       item.type === "mega" && item.id === activeMenu,
   );
@@ -382,7 +383,7 @@ function NavIsland({ isDesktop }: NavIslandProps) {
                 }}
               >
                 <ul className="flex items-center gap-7 xl:gap-9">
-                  {NAV_ITEMS.map((item) => {
+                  {items.map((item) => {
                     if (item.type === "link") {
                       return (
                         <li key={item.id}>
@@ -520,7 +521,7 @@ function NavIsland({ isDesktop }: NavIslandProps) {
             </button>
 
             <nav className="mobile-nav-content" aria-label="Main navigation">
-              {NAV_ITEMS.map((item) => (
+              {items.map((item) => (
                 <MobileAccordionItem
                   key={item.id}
                   item={item}
@@ -554,8 +555,14 @@ function NavIsland({ isDesktop }: NavIslandProps) {
   );
 }
 
-export function StickyNav() {
+export function StickyNav({ items = DEFAULT_NAV_ITEMS }: { items?: NavItem[] }) {
   const isDesktop = useMediaQuery("(min-width: 1024px)");
 
-  return <NavIsland key={isDesktop ? "desktop" : "mobile"} isDesktop={isDesktop} />;
+  return (
+    <NavIsland
+      key={isDesktop ? "desktop" : "mobile"}
+      isDesktop={isDesktop}
+      items={items}
+    />
+  );
 }

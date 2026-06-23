@@ -1,8 +1,8 @@
 "use client";
 
-import { Link } from "@payloadcms/ui";
+import { Link, useAuth } from "@payloadcms/ui";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { MapnaNavExternalIcon, MapnaNavIcon } from "@/nav/icons";
 import type { MapnaNavLink, MapnaNavModel, MapnaNavSection } from "@/nav/types";
@@ -141,6 +141,29 @@ function NavSectionBlock({
   );
 }
 
+function canAccessNavLink(link: MapnaNavLink, userRoles: string[] | undefined): boolean {
+  if (!link.roles?.length) return true;
+  if (!userRoles?.length) return true;
+  return userRoles.some((role) => link.roles?.includes(role));
+}
+
+function filterNavModelByRoles(model: MapnaNavModel, userRoles: string[] | undefined): MapnaNavModel {
+  const filterLinks = (links: MapnaNavLink[]) =>
+    links.filter((link) => canAccessNavLink(link, userRoles));
+
+  const sections = model.sections
+    .map((section) => ({
+      ...section,
+      items: filterLinks(section.items),
+    }))
+    .filter((section) => section.items.length > 0);
+
+  return {
+    topLinks: filterLinks(model.topLinks),
+    sections,
+  };
+}
+
 function readStoredOpenState(sections: MapnaNavSection[]): Record<string, boolean> {
   if (typeof window === "undefined") {
     return Object.fromEntries(sections.map((s) => [s.id, s.defaultOpen]));
@@ -161,17 +184,26 @@ function readStoredOpenState(sections: MapnaNavSection[]): Record<string, boolea
 }
 
 export default function MapnaNavBody({ model }: MapnaNavBodyProps) {
+  const { user } = useAuth();
   const { hydrated, rail } = useMapnaNavRail();
+  const userRoles =
+    user && typeof user === "object" && "roles" in user && Array.isArray(user.roles)
+      ? (user.roles as string[])
+      : undefined;
+  const visibleModel = useMemo(
+    () => filterNavModelByRoles(model, userRoles),
+    [model, userRoles],
+  );
   const [openSections, setOpenSections] = useState<Record<string, boolean>>(() =>
-    Object.fromEntries(model.sections.map((s) => [s.id, s.defaultOpen])),
+    Object.fromEntries(visibleModel.sections.map((s) => [s.id, s.defaultOpen])),
   );
 
   /* Until client preferences hydrate, keep SSR-shaped DOM (expanded, not rail). */
   const iconRail = hydrated && rail;
 
   useEffect(() => {
-    setOpenSections(readStoredOpenState(model.sections));
-  }, [model.sections]);
+    setOpenSections(readStoredOpenState(visibleModel.sections));
+  }, [visibleModel.sections]);
 
   const toggleSection = useCallback((sectionId: string) => {
     setOpenSections((prev) => {
@@ -190,9 +222,9 @@ export default function MapnaNavBody({ model }: MapnaNavBodyProps) {
       className={`mapna-nav__menu${iconRail ? " mapna-nav__menu--icon-rail" : ""}`}
       aria-label="Main"
     >
-      {model.topLinks.length > 0 && (
+      {visibleModel.topLinks.length > 0 && (
         <ul className="mapna-nav__list mapna-nav__list--top">
-          {model.topLinks.map((link) => (
+          {visibleModel.topLinks.map((link) => (
             <li key={link.id}>
               <NavLinkItem link={link} iconRail={iconRail} />
             </li>
@@ -200,7 +232,7 @@ export default function MapnaNavBody({ model }: MapnaNavBodyProps) {
         </ul>
       )}
 
-      {model.sections.map((section) => (
+      {visibleModel.sections.map((section) => (
         <NavSectionBlock
           key={section.id}
           section={section}

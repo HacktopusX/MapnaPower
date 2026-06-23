@@ -24,8 +24,10 @@ function resolveItem(
       };
 
     case "view": {
-      if (item.roles?.length) {
-        const allowed = userRoles?.some((role) => item.roles?.includes(role)) ?? false;
+      // Custom views (e.g. /analytics) may not pass req.user.roles into Nav — only
+      // filter server-side when roles are available; MapnaNavBody enforces client-side.
+      if (item.roles?.length && userRoles?.length) {
+        const allowed = userRoles.some((role) => item.roles?.includes(role));
         if (!allowed) return null;
       }
 
@@ -34,6 +36,7 @@ function resolveItem(
         label: item.label,
         href: formatAdminURL({ adminRoute, path: item.path as `/${string}` }),
         match: "exact",
+        roles: item.roles,
       };
     }
 

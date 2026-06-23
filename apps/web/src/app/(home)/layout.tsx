@@ -1,5 +1,5 @@
 import { SiteFooter } from "@/components/SiteFooter";
-import { StickyNav } from "@/components/StickyNav";
+import { NavBar } from "@/components/NavBar";
 
 export default function HomeLayout({
   children,
@@ -8,7 +8,7 @@ export default function HomeLayout({
 }) {
   return (
     <>
-      <StickyNav />
+      <NavBar />
       <main id="main-content">{children}</main>
       <SiteFooter />
     </>

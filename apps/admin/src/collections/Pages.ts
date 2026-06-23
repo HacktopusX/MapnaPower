@@ -46,7 +46,15 @@ export const Pages: CollectionConfig = {
       required: true,
       unique: true,
       admin: {
-        description: "Reserved for future SEO routes",
+        description: "Unique identifier — used in URLs when path is empty",
+      },
+    },
+    {
+      name: "path",
+      type: "text",
+      admin: {
+        description:
+          "Public URL path (e.g. /company/about). Leave empty to use /{slug}; home uses /.",
       },
     },
     {

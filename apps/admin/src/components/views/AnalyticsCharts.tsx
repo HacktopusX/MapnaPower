@@ -280,31 +280,35 @@ export function EngagementChart({ stats }: EngagementChartProps) {
   }
 
   return (
-    <div className="mapna-analytics__chart-wrap">
-      <ResponsiveContainer width="100%" height="100%">
-        <PieChart>
-          <Pie
-            data={chartData}
-            dataKey="value"
-            nameKey="name"
-            cx="50%"
-            cy="50%"
-            innerRadius={48}
-            outerRadius={76}
-            paddingAngle={3}
-          >
-            {chartData.map((entry) => (
-              <Cell key={entry.name} fill={entry.color} />
-            ))}
-          </Pie>
-          <Tooltip content={<ChartTooltip />} />
-          <Legend
-            verticalAlign="bottom"
-            iconType="circle"
-            formatter={(value) => <span className="mapna-analytics__legend-item">{value}</span>}
-          />
-        </PieChart>
-      </ResponsiveContainer>
+    <div className="mapna-analytics__engagement">
+      <div className="mapna-analytics__chart-wrap">
+        <ResponsiveContainer width="100%" height="100%">
+          <PieChart margin={{ top: 4, right: 4, bottom: 4, left: 4 }}>
+            <Pie
+              data={chartData}
+              dataKey="value"
+              nameKey="name"
+              cx="38%"
+              cy="50%"
+              innerRadius={44}
+              outerRadius={68}
+              paddingAngle={3}
+            >
+              {chartData.map((entry) => (
+                <Cell key={entry.name} fill={entry.color} />
+              ))}
+            </Pie>
+            <Tooltip content={<ChartTooltip />} />
+            <Legend
+              layout="vertical"
+              align="right"
+              verticalAlign="middle"
+              iconType="circle"
+              formatter={(value) => <span className="mapna-analytics__legend-item">{value}</span>}
+            />
+          </PieChart>
+        </ResponsiveContainer>
+      </div>
       <p className="mapna-analytics__chart-caption">
         {stats.pageviews.toLocaleString()} page views across {stats.visits.toLocaleString()} visits
       </p>

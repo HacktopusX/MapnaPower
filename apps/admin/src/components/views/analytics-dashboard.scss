@@ -139,11 +139,21 @@
     }
   }
 
+  &__engagement {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: 0;
+  }
+
   &__chart-caption {
-    margin: 0.5rem 0 0;
+    margin: 0;
+    padding: 0 0.25rem;
     color: var(--mapna-text-muted);
     font-size: 0.75rem;
+    line-height: 1.4;
     text-align: center;
+    word-break: break-word;
   }
 
   &__legend-item {

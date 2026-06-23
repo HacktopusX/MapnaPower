@@ -31,6 +31,7 @@ export const MAPNA_NAV_SECTIONS: NavSectionDef[] = [
     label: "Content",
     defaultOpen: true,
     items: [
+      { kind: "global", id: "navigation", label: "Navigation", slug: "navigation" },
       { kind: "collection", id: "pages", label: "Pages", slug: "pages" },
       { kind: "collection", id: "news", label: "News", slug: "news" },
       { kind: "collection", id: "media", label: "Media", slug: "media" },

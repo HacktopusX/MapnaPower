@@ -11,7 +11,9 @@
     "typecheck": "tsc --noEmit",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
-    "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types"
+    "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
+    "seed:navigation": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/runNavigationSeed.ts",
+    "seed:navigation:force": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/runNavigationSeed.ts -- --force"
   },
   "dependencies": {
     "@payloadcms/db-mongodb": "^3.85.0",

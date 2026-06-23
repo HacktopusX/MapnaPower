@@ -41,7 +41,7 @@ export interface NavSimpleItem {
 
 export type NavItem = NavMegaItem | NavSimpleItem;
 
-export const NAV_ITEMS: NavItem[] = [
+export const DEFAULT_NAV_ITEMS: NavItem[] = [
   { id: "home", label: "Home", type: "link", href: "/" },
   {
     id: "company",
@@ -248,3 +248,6 @@ export const NAV_ITEMS: NavItem[] = [
   },
   { id: "contact", label: "Contact", type: "link", href: "#contact" },
 ];
+
+/** @deprecated Use DEFAULT_NAV_ITEMS or getNavigationItems() */
+export const NAV_ITEMS = DEFAULT_NAV_ITEMS;

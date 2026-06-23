@@ -1,6 +1,6 @@
+import { NavBar } from "@/components/NavBar";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { SiteFooter } from "@/components/SiteFooter";
-import { StickyNav } from "@/components/StickyNav";
 
 export default function CompanyLayout({
   children,
@@ -9,7 +9,7 @@ export default function CompanyLayout({
 }) {
   return (
     <>
-      <StickyNav />
+      <NavBar />
       <main id="main-content" className="text-text-on-light">
         {children}
       </main>

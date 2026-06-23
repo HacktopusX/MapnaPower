@@ -57,8 +57,62 @@ export type CmsPage = {
   id: string;
   title: string;
   slug: string;
+  path?: string | null;
   status: string;
   metaTitle?: string | null;
   metaDescription?: string | null;
   layout?: PageLayoutBlock[] | null;
+};
+
+export type CmsNavPageRef = Pick<CmsPage, "id" | "title" | "slug" | "path">;
+
+export type CmsNavLink = {
+  label?: string | null;
+  linkType?: "page" | "custom" | null;
+  href?: string | null;
+  page?: CmsNavPageRef | string | null;
+};
+
+export type CmsNavFeatured = {
+  title: string;
+  href: string;
+  image?: CmsMedia | string | null;
+  imageUrl?: string | null;
+  imageAlt?: string | null;
+};
+
+export type CmsNavImageColumn = {
+  media?: CmsMedia | string | null;
+  imageUrl?: string | null;
+  alt?: string | null;
+  links?: CmsNavLink[] | null;
+};
+
+export type CmsNavColumn = {
+  sections?: {
+    title: string;
+    links?: CmsNavLink[] | null;
+  }[] | null;
+  featured?: CmsNavFeatured[] | null;
+  image?: CmsNavImageColumn | null;
+};
+
+export type CmsNavItem =
+  | {
+      label: string;
+      navKey?: string | null;
+      type: "link";
+      linkType?: "page" | "custom" | null;
+      href?: string | null;
+      page?: CmsNavPageRef | string | null;
+    }
+  | {
+      label: string;
+      navKey?: string | null;
+      type: "mega";
+      columns?: CmsNavColumn[] | null;
+    };
+
+export type CmsNavigation = {
+  items?: CmsNavItem[] | null;
 };
