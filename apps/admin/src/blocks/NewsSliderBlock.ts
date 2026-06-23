@@ -9,6 +9,9 @@ export const NewsSliderBlock: Block = {
       name: "backgroundSeed",
       type: "text",
       defaultValue: "powerplant",
+      admin: {
+        description: "Picsum placeholder seed for the section background image.",
+      },
     },
     {
       name: "items",
@@ -16,12 +19,7 @@ export const NewsSliderBlock: Block = {
       minRows: 1,
       fields: [
         { name: "title", type: "text", required: true },
-        {
-          name: "imageSeed",
-          type: "text",
-          defaultValue: "engineering",
-          admin: { description: "Picsum seed for card thumbnail." },
-        },
+        { name: "imageSeed", type: "text", defaultValue: "engineering" },
       ],
     },
   ],

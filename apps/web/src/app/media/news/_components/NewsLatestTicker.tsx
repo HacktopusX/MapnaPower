@@ -68,7 +68,7 @@ export function NewsLatestTicker() {
                           </span>
                         )}
                       </div>
-                      <p className="mt-3 line-clamp-4 text-[11px] font-medium uppercase leading-snug tracking-wide text-text-muted transition-colors group-hover:text-text-on-light md:text-xs">
+                      <p className="news-card-title mt-3 line-clamp-4 text-[11px] font-semibold uppercase leading-snug tracking-wide transition-colors md:text-xs">
                         {item.title}
                       </p>
                     </Link>

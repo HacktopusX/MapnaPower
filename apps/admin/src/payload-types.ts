@@ -184,13 +184,13 @@ export interface Media {
  * via the `definition` "NewsSliderBlock".
  */
 export interface NewsSliderBlock {
+  /**
+   * Picsum placeholder seed for the section background image.
+   */
   backgroundSeed?: string | null;
   items?:
     | {
         title: string;
-        /**
-         * Picsum seed for card thumbnail.
-         */
         imageSeed?: string | null;
         id?: string | null;
       }[]

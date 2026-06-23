@@ -109,12 +109,28 @@ export async function seedHomePage(payload: Payload): Promise<void> {
 
   if (existing.docs.length > 0) {
     const page = existing.docs[0];
-    if (!page.layout || (Array.isArray(page.layout) && page.layout.length === 0)) {
+    const layout = Array.isArray(page.layout) ? page.layout : [];
+    const hasNewsSlider = layout.some(
+      (block) => block && typeof block === "object" && block.blockType === "newsSlider",
+    );
+
+    if (!page.layout || layout.length === 0 || !hasNewsSlider) {
+      const nextLayout =
+        layout.length === 0
+          ? HOME_LAYOUT
+          : hasNewsSlider
+            ? layout
+            : [
+                layout[0],
+                HOME_LAYOUT[1],
+                ...layout.slice(1),
+              ];
+
       await payload.update({
         collection: "pages",
         id: page.id,
         data: {
-          layout: HOME_LAYOUT,
+          layout: nextLayout,
           status: "published",
           _status: "published",
         },
