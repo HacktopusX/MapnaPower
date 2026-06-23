@@ -1,0 +1,517 @@
+/* ── News page ── */
+
+.news-hero {
+  position: relative;
+  min-height: clamp(480px, 72vh, 720px);
+  color: #fff;
+  overflow: hidden;
+}
+
+.news-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.news-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    rgba(10, 22, 40, 0.92) 0%,
+    rgba(10, 22, 40, 0.78) 45%,
+    rgba(10, 22, 40, 0.55) 100%
+  );
+}
+
+
+.news-hero-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: clamp(32px, 5vw, 56px);
+  align-items: end;
+  min-height: clamp(480px, 72vh, 720px);
+  padding-block: clamp(96px, 12vh, 128px) clamp(48px, 6vh, 72px);
+}
+
+@media (min-width: 1024px) {
+  .news-hero-inner {
+    grid-template-columns: 1fr minmax(280px, 420px);
+    align-items: center;
+  }
+}
+
+.news-hero-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.news-hero-rule {
+  display: block;
+  width: 40px;
+  height: 1px;
+  margin-top: 14px;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.news-hero-title {
+  margin-top: 24px;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+
+.news-hero-subtitle {
+  max-width: 42ch;
+  margin-top: 20px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.news-hero-stats-label {
+  margin-bottom: 16px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.news-pulse-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 480px) {
+  .news-pulse-grid {
+    gap: 14px;
+  }
+}
+
+.news-pulse-stat {
+  padding: 16px 18px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-card);
+  backdrop-filter: blur(8px);
+}
+
+.news-pulse-stat-value {
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+}
+
+.news-pulse-stat-suffix {
+  margin-inline-start: 2px;
+  font-size: 0.65em;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.news-pulse-stat-label {
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.news-spotlight-grid {
+  display: grid;
+}
+
+@media (min-width: 1024px) {
+  .news-spotlight-grid {
+    grid-template-columns: 1.15fr 1fr;
+  }
+}
+
+.news-spotlight-media-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 22, 40, 0.35), transparent 50%);
+}
+
+.news-spotlight-category {
+  position: absolute;
+  inset-inline-start: 16px;
+  top: 16px;
+  padding: 6px 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--color-accent);
+  border-radius: var(--radius-ui);
+}
+
+.news-impact-metric {
+  padding-inline-start: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  border-inline-start: 3px solid var(--color-accent);
+}
+
+.news-sector-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-on-light);
+  background: #fff;
+  border: 1px solid rgba(10, 22, 40, 0.12);
+  border-radius: var(--radius-pill);
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.news-sector-pill:hover {
+  border-color: rgba(200, 16, 46, 0.35);
+}
+
+.news-sector-pill.is-active {
+  color: #fff;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.news-sector-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding-inline: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+  background: rgba(10, 22, 40, 0.08);
+}
+
+.news-sector-pill.is-active .news-sector-count {
+  color: var(--color-accent);
+  background: #fff;
+}
+
+.news-feed-layout {
+  display: grid;
+  gap: 40px;
+}
+
+@media (min-width: 1280px) {
+  .news-feed-layout {
+    grid-template-columns: 1fr 300px;
+    align-items: start;
+  }
+}
+
+.news-feed-grid {
+  animation: news-feed-fade 0.25s ease;
+}
+
+@keyframes news-feed-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news-feed-grid {
+    animation: none;
+  }
+}
+
+.news-evidence-tag {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 12px;
+  padding: 5px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--color-accent);
+  border-radius: var(--radius-ui);
+}
+
+.news-impact-strip {
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-bg-dark);
+  background: rgba(200, 16, 46, 0.08);
+  border-inline-start: 3px solid var(--color-accent);
+}
+
+.news-ir-sidebar {
+  display: none;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (min-width: 1280px) {
+  .news-ir-sidebar {
+    display: flex;
+    position: sticky;
+    top: 96px;
+  }
+}
+
+.news-ir-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-on-light);
+  transition: color 0.2s ease;
+}
+
+.news-ir-link:hover {
+  color: var(--color-accent);
+}
+
+.news-ir-rank {
+  flex-shrink: 0;
+  width: 24px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: rgba(200, 16, 46, 0.35);
+}
+
+.news-ir-story-link {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--color-text-on-light);
+  transition: color 0.2s ease;
+}
+
+.news-ir-story-link:hover {
+  color: var(--color-accent);
+}
+
+.news-map {
+  display: grid;
+  gap: 12px;
+}
+
+.news-map svg,
+.news-map .iran-map__svg {
+  min-height: 120px;
+}
+
+.news-map-legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+}
+
+.news-map-link {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  transition: color 0.2s ease;
+}
+
+.news-map-link:hover {
+  color: var(--color-accent);
+}
+
+.news-milestone-track {
+  position: relative;
+  display: flex;
+  gap: 24px;
+  padding-block: 24px 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.news-milestone-axis {
+  position: absolute;
+  top: 52px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(200, 16, 46, 0.35) 8%,
+    rgba(200, 16, 46, 0.35) 92%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+.news-milestone-node {
+  position: relative;
+  flex: 0 0 min(280px, 75vw);
+  scroll-snap-align: start;
+  padding-top: 8px;
+}
+
+.news-milestone-year {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+}
+
+.news-milestone-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 16px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--color-accent);
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(200, 16, 46, 0.25);
+}
+
+.news-milestone-card {
+  padding: 18px;
+  background: #fff;
+  border: 1px solid rgba(10, 22, 40, 0.1);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.news-ticker-new {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 8px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--color-accent);
+  border-radius: var(--radius-ui);
+}
+
+.news-article-hero {
+  min-height: clamp(360px, 50vh, 520px);
+}
+
+.news-article-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 22, 40, 0.88) 0%,
+    rgba(10, 22, 40, 0.45) 55%,
+    rgba(10, 22, 40, 0.25) 100%
+  );
+}
+
+.news-article-hero-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(360px, 50vh, 520px);
+  padding-block: clamp(48px, 8vh, 80px);
+}
+
+.news-article-category {
+  align-self: flex-start;
+  padding: 6px 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--color-accent);
+  border-radius: var(--radius-ui);
+}
+
+.news-article-title {
+  max-width: 16ch;
+  margin-top: 16px;
+  font-size: clamp(1.75rem, 4.5vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 768px) {
+  .news-article-title {
+    max-width: 22ch;
+  }
+}
+
+.news-article-layout {
+  display: grid;
+  gap: 40px;
+}
+
+@media (min-width: 1024px) {
+  .news-article-layout {
+    grid-template-columns: 1fr 280px;
+    gap: 56px;
+  }
+}
+
+.news-article-lead {
+  margin-bottom: 28px;
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--color-bg-dark);
+}
+
+.news-article-paragraph {
+  margin-bottom: 20px;
+  max-width: 680px;
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--color-text-muted);
+}
+
+.news-key-facts {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid rgba(10, 22, 40, 0.1);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 1024px) {
+  .news-key-facts {
+    position: sticky;
+    top: 96px;
+  }
+}

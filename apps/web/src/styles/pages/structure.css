@@ -1,0 +1,28 @@
+/* Structure page — single org chart image */
+.structure-diagram-figure {
+  margin: 0;
+}
+
+.structure-diagram-image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 14 / 9;
+  background: #fff;
+  border: 1px solid rgba(10, 22, 40, 0.1);
+  box-shadow: 0 1px 0 rgba(10, 22, 40, 0.04);
+}
+
+@media (min-width: 768px) {
+  .structure-diagram-image-wrap {
+    aspect-ratio: 16 / 10;
+    min-height: 420px;
+  }
+}
+
+.structure-diagram-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 16px;
+  text-align: center;
+}

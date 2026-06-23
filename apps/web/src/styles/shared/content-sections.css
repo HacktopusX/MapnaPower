@@ -1,0 +1,95 @@
+/* Shared content section patterns (about, awards, structure, R&D) */
+.about-section--after-hero {
+  padding-top: clamp(88px, 12vw, 128px);
+}
+
+.about-two-col {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1024px) {
+  .about-two-col--intro {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about-two-col--intro .about-body-col {
+    order: 1;
+  }
+
+  .about-two-col--intro .about-headline-col {
+    order: 2;
+  }
+
+  .about-two-col:not(.about-two-col--intro) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.about-section-title {
+  max-width: 640px;
+}
+
+.about-section-title h1,
+.about-headline-col h1 {
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+.about-section-title :is(h2, h3),
+.about-headline-col h2,
+.rd-slide-heading {
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+
+.about-title-bar {
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin-top: 16px;
+  background: var(--color-accent);
+}
+
+.about-subsection-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.about-subsection-hatch {
+  flex: 1;
+  height: 12px;
+  min-width: 40px;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 3px,
+    rgba(136, 136, 136, 0.35) 3px,
+    rgba(136, 136, 136, 0.35) 4px
+  );
+  mask-image: linear-gradient(to right, black 60%, transparent);
+}
+
+
+.about-honors-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.about-honors-list li {
+  position: relative;
+  padding-inline-start: 1.25rem;
+}
+
+.about-honors-list li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+}

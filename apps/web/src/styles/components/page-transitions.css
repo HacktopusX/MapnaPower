@@ -1,0 +1,94 @@
+/* ── Page transitions (text only, GPU-friendly) ── */
+
+@keyframes page-text-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.page-transition {
+  --page-text-duration: 0.8s;
+  --page-text-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Headings + lead copy only — avoids animating every list cell / link */
+.page-transition :where(h1, h2, h3, h4, h5, h6, blockquote) {
+  animation: page-text-enter var(--page-text-duration) var(--page-text-ease) both;
+}
+
+.page-transition :where(p:nth-of-type(-n + 4)) {
+  animation: page-text-enter var(--page-text-duration) var(--page-text-ease) both;
+}
+
+.page-transition :where(ul, ol) {
+  animation: page-text-enter var(--page-text-duration) var(--page-text-ease) both;
+}
+
+.page-transition :where(h1) {
+  animation-delay: 0.06s;
+}
+
+.page-transition :where(h2) {
+  animation-delay: 0.14s;
+}
+
+.page-transition :where(h3) {
+  animation-delay: 0.22s;
+}
+
+.page-transition :where(h4, h5, h6) {
+  animation-delay: 0.3s;
+}
+
+.page-transition :where(p:nth-of-type(1)) {
+  animation-delay: 0.18s;
+}
+
+.page-transition :where(p:nth-of-type(2)) {
+  animation-delay: 0.28s;
+}
+
+.page-transition :where(p:nth-of-type(3)) {
+  animation-delay: 0.38s;
+}
+
+.page-transition :where(p:nth-of-type(4)) {
+  animation-delay: 0.48s;
+}
+
+.page-transition :where(blockquote) {
+  animation-delay: 0.26s;
+}
+
+.page-transition :where(ul, ol) {
+  animation-delay: 0.34s;
+}
+
+.page-transition :is(
+  img,
+  picture,
+  video,
+  canvas,
+  svg,
+  [class*="-media"],
+  [class*="-image"],
+  [class*="hero-cover"]
+) {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition :where(h1, h2, h3, h4, h5, h6, blockquote),
+  .page-transition :where(p:nth-of-type(-n + 4)),
+  .page-transition :where(ul, ol) {
+    animation: none;
+  }
+}

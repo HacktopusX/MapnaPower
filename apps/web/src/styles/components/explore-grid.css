@@ -1,0 +1,24 @@
+/* Explore grid — industrial line-art backdrop */
+.explore-bg-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 400' fill='none' stroke='rgba(255,255,255,0.06)' stroke-width='1.5'%3E%3Cpath d='M100 20 L100 120 M100 120 L70 200 M100 120 L130 200 M70 200 L50 280 M130 200 L150 280 M50 280 L40 360 M150 280 L160 360'/%3E%3Ccircle cx='100' cy='15' r='8'/%3E%3C/svg%3E");
+  background-size: 280px 560px;
+  background-repeat: repeat;
+  opacity: 0.6;
+}
+
+.explore-grid .explore-tile {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.explore-badge {
+  display: block;
+  padding: 6px 28px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fff;
+  background: var(--color-accent);
+  transform: translate(28%, -28%) rotate(45deg);
+  transform-origin: center;
+  box-shadow: var(--shadow-sm);
+}

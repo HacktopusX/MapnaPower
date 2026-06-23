@@ -1,0 +1,75 @@
+/* Awards page — academic intro divider */
+.awards-academic-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--color-accent) 0%,
+    var(--color-accent) 56px,
+    rgba(10, 22, 40, 0.12) 56px,
+    rgba(10, 22, 40, 0.12) 100%
+  );
+}
+
+/* Awards gallery — 4 × 2 grid */
+.awards-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .awards-gallery-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+  }
+}
+
+.awards-gallery-item {
+  min-width: 0;
+}
+
+.awards-gallery-figure {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+}
+
+.awards-gallery-image-wrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #fff;
+  border: 1px solid rgba(10, 22, 40, 0.1);
+  box-shadow: 0 1px 0 rgba(10, 22, 40, 0.04);
+}
+
+.awards-gallery-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 12px;
+}
+
+.awards-gallery-index {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.awards-gallery-title {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-bg-dark);
+}
+
+.awards-gallery-subtitle {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
