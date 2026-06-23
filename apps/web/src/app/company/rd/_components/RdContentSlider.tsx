@@ -192,7 +192,7 @@ export function RdContentSlider() {
           <div className="about-section-title mb-12">
             <h2
               id="rd-slider-title"
-              className="font-display text-[clamp(1.5rem,3vw,2rem)] font-extrabold uppercase tracking-tight text-white"
+              className="font-display text-[clamp(1.5rem,3vw,2rem)] font-extrabold uppercase text-white"
             >
               Innovation timeline
             </h2>
@@ -206,7 +206,7 @@ export function RdContentSlider() {
                 className="rd-slide-card grid gap-8 rounded-card border border-white/12 bg-white/95 p-6 shadow-lg md:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(220px,320px)]"
               >
                 <div>
-                  <h3 className="mb-6 font-display text-[clamp(1.25rem,2.5vw,1.75rem)] font-extrabold uppercase tracking-tight text-bg-dark">
+                  <h3 className="mb-6 font-display text-[clamp(1.25rem,2.5vw,1.75rem)] font-extrabold uppercase text-bg-dark">
                     {slide.title}
                   </h3>
                   <RdSlideBody slide={slide} />
@@ -268,7 +268,7 @@ export function RdContentSlider() {
               <div className="about-section-title">
                 <h2
                   id="rd-slider-title"
-                  className="font-display text-[clamp(1.5rem,3vw,2rem)] font-extrabold uppercase tracking-tight text-white"
+                  className="font-display text-[clamp(1.5rem,3vw,2rem)] font-extrabold uppercase text-white"
                 >
                   Innovation timeline
                 </h2>
@@ -334,7 +334,7 @@ export function RdContentSlider() {
                   <div className="rd-slide-copy scrollbar-mapna flex min-h-0 flex-col overflow-y-auto rounded-card border border-white/12 bg-white/95 p-6 shadow-lg backdrop-blur-md md:p-8">
                     <h3
                       id={`rd-slide-title-${slide.id}`}
-                      className="rd-slide-heading mb-6 shrink-0 font-display text-[clamp(1.25rem,2.5vw,1.75rem)] font-extrabold uppercase tracking-tight text-bg-dark"
+                      className="rd-slide-heading mb-6 shrink-0 font-display text-[clamp(1.25rem,2.5vw,1.75rem)] font-extrabold uppercase text-bg-dark"
                     >
                       {slide.title}
                     </h3>
@@ -360,7 +360,7 @@ export function RdContentSlider() {
                         <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-white/80">
                           Fig. {index + 1}
                         </span>
-                        <span className="mt-1 block font-display text-sm font-bold uppercase tracking-tight text-white">
+                        <span className="mt-1 block font-display text-sm font-bold uppercase text-white">
                           {slide.title}
                         </span>
                       </figcaption>

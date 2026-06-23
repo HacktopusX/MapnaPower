@@ -1,14 +1,18 @@
 import Image from "next/image";
 
 import { NewsPulseStats } from "./NewsPulseStats";
-import { NEWS_HERO, PORTFOLIO_PULSE, newsImageUrl } from "@/lib/newsContent";
+import { NEWS_HERO, PORTFOLIO_PULSE } from "@/lib/newsContent";
 
-export function NewsHeroSection() {
+type NewsHeroSectionProps = {
+  heroImageUrl: string;
+};
+
+export function NewsHeroSection({ heroImageUrl }: NewsHeroSectionProps) {
   return (
     <section className="news-hero" aria-labelledby="news-hero-title">
       <div className="news-hero-media" aria-hidden="true">
         <Image
-          src={newsImageUrl(NEWS_HERO.backgroundSeed, 1920, 1080)}
+          src={heroImageUrl}
           alt=""
           fill
           priority

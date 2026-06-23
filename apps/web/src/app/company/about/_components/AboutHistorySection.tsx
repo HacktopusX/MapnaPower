@@ -2,11 +2,11 @@ import { ABOUT_HISTORY } from "@/lib/aboutContent";
 
 export function AboutHistorySection() {
   return (
-    <section className="about-section bg-white pb-16 md:pb-24">
+    <section className="about-section bg-white py-16 md:py-24">
       <div className="container-content">
         <div className="about-two-col gap-12 lg:gap-20">
           <div className="about-headline-col">
-            <h2 className="font-display text-[clamp(2rem,5vw,3.25rem)] font-extrabold uppercase tracking-tight text-bg-dark">
+            <h2 className="font-display text-[clamp(2rem,5vw,3.25rem)] font-extrabold uppercase text-bg-dark">
               {ABOUT_HISTORY.title}
             </h2>
             <p className="mt-4 text-lg font-semibold uppercase tracking-wide text-bg-dark/90">

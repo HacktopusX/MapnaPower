@@ -1,6 +1,7 @@
 import { unstable_noStore as noStore } from "next/cache";
 
 import type { CmsMedia, CmsNavItem, CmsNavLink, CmsNavigation, CmsNavPageRef } from "./cms-types";
+import { cmsFetch } from "./cms-fetch";
 import { resolveMediaUrl } from "./cms-media";
 import { DEFAULT_NAV_ITEMS, type FeaturedItem, type MegaMenuColumn, type NavItem, type NavLink } from "./navConfig";
 import { resolvePagePath } from "./pagePath";
@@ -137,7 +138,7 @@ export function transformNavigation(navigation: CmsNavigation | null | undefined
 async function fetchNavigationFromCms(): Promise<CmsNavigation | null> {
   const params = new URLSearchParams({ depth: "2" });
 
-  const res = await fetch(`${PAYLOAD_URL}/api/globals/navigation?${params}`, {
+  const res = await cmsFetch(`${PAYLOAD_URL}/api/globals/navigation?${params}`, {
     cache: "no-store",
   });
 

@@ -18,7 +18,7 @@ export function RdIntroSection() {
             <div className="about-section-title mb-8">
               <h1
                 id="rd-intro-title"
-                className="font-display text-[clamp(1.75rem,4vw,2.75rem)] font-extrabold uppercase tracking-tight text-bg-dark"
+                className="font-display text-[clamp(1.75rem,4vw,2.75rem)] font-extrabold uppercase text-bg-dark"
               >
                 {RD_INTRO.title}
               </h1>

@@ -9,7 +9,7 @@ export function AboutIntroSection() {
             <p className="text-[15px] leading-[1.85] text-text-muted">{ABOUT_INTRO.body}</p>
           </div>
           <div className="about-headline-col">
-            <h2 className="font-display text-[clamp(1.75rem,4vw,2.75rem)] font-extrabold uppercase leading-[1.1] tracking-tight text-bg-dark">
+            <h2 className="font-display text-[clamp(1.75rem,4vw,2.75rem)] font-extrabold uppercase text-bg-dark">
               {ABOUT_INTRO.headline}
             </h2>
             <p className="mt-6 text-lg font-semibold uppercase tracking-wide text-bg-dark/90">

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Eyebrow } from "@mapna/ui";
 
+import { HeroIranMap } from "./HeroIranMap";
 import { HERO_POWERPLANT_IMAGE } from "@/lib/images";
 
 const DEFAULTS = {
@@ -30,38 +31,38 @@ export function HeroSection({
   imageUrl = DEFAULTS.imageUrl,
 }: HeroSectionProps = {}) {
   return (
-    <section className="relative h-screen min-h-[600px] w-full overflow-hidden">
+    <section className="hero-section relative h-screen min-h-[600px] w-full overflow-hidden">
       <div className="hero-cover-media" aria-hidden="true">
         <Image
           src={imageUrl}
           alt="Industrial power plant facility at dusk"
           fill
           priority
-          className="object-cover"
+          className="hero-cover-image object-cover"
           sizes="100vw"
         />
       </div>
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(135deg, rgba(10,22,40,0.85) 40%, transparent 100%)",
-        }}
-        aria-hidden="true"
-      />
+      <div className="hero-overlay" aria-hidden="true" />
 
-      <div className="absolute bottom-0 start-0 max-w-xl p-10 md:p-20">
-        <Eyebrow className="mb-4 tracking-[0.2em]">{eyebrow}</Eyebrow>
-        <h1 className="font-display text-[clamp(48px,8vw,96px)] font-extrabold leading-[1.05] text-white">
-          {headline}
-        </h1>
-        <p className="mt-6 max-w-[560px] text-lg leading-relaxed text-white/75">{body}</p>
-        <a href={ctaHref} className="btn-primary mt-8">
-          {ctaLabel}
-          <span className="arrow" aria-hidden="true">
-            →
-          </span>
-        </a>
+      <div className="hero-layout">
+        <div className="hero-copy">
+          <Eyebrow className="mb-4 tracking-[0.2em]">{eyebrow}</Eyebrow>
+          <h1 className="font-display text-[clamp(48px,8vw,96px)] font-extrabold leading-[1.05] text-white">
+            {headline}
+          </h1>
+          <p className="mt-6 max-w-[560px] text-lg leading-relaxed text-white/75">{body}</p>
+          <a href={ctaHref} className="btn-primary mt-8">
+            {ctaLabel}
+            <span className="arrow" aria-hidden="true">
+              →
+            </span>
+          </a>
+        </div>
+
+        <div className="hero-map-panel">
+          <p className="hero-map-label">Power generation footprint</p>
+          <HeroIranMap />
+        </div>
       </div>
 
       <div

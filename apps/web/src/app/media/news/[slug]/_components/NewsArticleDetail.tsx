@@ -15,13 +15,15 @@ import { NEWS_AUTHOR } from "@/lib/seo";
 
 type NewsArticleDetailProps = {
   slug: string;
+  heroImageUrl?: string;
 };
 
-export function NewsArticleDetail({ slug }: NewsArticleDetailProps) {
+export function NewsArticleDetail({ slug, heroImageUrl }: NewsArticleDetailProps) {
   const article = getArticleBySlug(slug);
   if (!article) notFound();
 
   const related = getRelatedArticles(article);
+  const headerImageUrl = heroImageUrl ?? newsImageUrl(article.imageSeed, 1920, 720);
 
   return (
     <>
@@ -29,7 +31,7 @@ export function NewsArticleDetail({ slug }: NewsArticleDetailProps) {
       <article className="news-article">
         <header className="news-article-hero relative">
           <Image
-            src={newsImageUrl(article.imageSeed, 1920, 720)}
+            src={headerImageUrl}
             alt={article.title}
             fill
             priority

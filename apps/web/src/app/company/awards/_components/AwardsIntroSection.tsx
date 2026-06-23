@@ -12,7 +12,7 @@ export function AwardsIntroSection() {
         <div className="about-section-title mb-8">
           <h1
             id="awards-intro-title"
-            className="font-display text-[clamp(1.75rem,4vw,2.75rem)] font-extrabold uppercase tracking-tight text-bg-dark"
+            className="font-display text-[clamp(1.75rem,4vw,2.75rem)] font-extrabold uppercase text-bg-dark"
           >
             {AWARDS_INTRO.title}
           </h1>

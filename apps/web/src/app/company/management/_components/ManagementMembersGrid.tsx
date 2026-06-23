@@ -12,7 +12,7 @@ export function ManagementMembersGrid() {
           <div className="about-section-title">
             <h2
               id="board-members-title"
-              className="font-display text-[clamp(1.75rem,4vw,2.5rem)] font-extrabold uppercase tracking-tight text-text-primary"
+              className="font-display text-[clamp(1.75rem,4vw,2.5rem)] font-extrabold uppercase text-text-primary"
             >
               Board Members
             </h2>
@@ -41,7 +41,7 @@ export function ManagementMembersGrid() {
               <div className="management-panel-copy">
                 <h3
                   id={`board-member-${member.id}`}
-                  className="management-panel-name font-display font-extrabold uppercase tracking-tight"
+                  className="management-panel-name font-display font-extrabold uppercase"
                 >
                   {member.name}
                 </h3>

@@ -67,7 +67,6 @@ export interface Config {
   };
   blocks: {
     hero: HeroBlock;
-    newsSlider: NewsSliderBlock;
     fieldsOfActivity: FieldsOfActivityBlock;
     exploreGrid: ExploreGridBlock;
     stats: StatsBlock;
@@ -178,26 +177,6 @@ export interface Media {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "NewsSliderBlock".
- */
-export interface NewsSliderBlock {
-  /**
-   * Picsum placeholder seed for the section background image.
-   */
-  backgroundSeed?: string | null;
-  items?:
-    | {
-        title: string;
-        imageSeed?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'newsSlider';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -323,9 +302,7 @@ export interface Page {
   /**
    * Page sections in display order. Used by the public site block renderer.
    */
-  layout?:
-    | (HeroBlock | NewsSliderBlock | FieldsOfActivityBlock | ExploreGridBlock | StatsBlock | LeadershipQuoteBlock)[]
-    | null;
+  layout?: (HeroBlock | FieldsOfActivityBlock | ExploreGridBlock | StatsBlock | LeadershipQuoteBlock)[] | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -516,7 +493,6 @@ export interface PagesSelect<T extends boolean = true> {
     | T
     | {
         hero?: T | HeroBlockSelect<T>;
-        newsSlider?: T | NewsSliderBlockSelect<T>;
         fieldsOfActivity?: T | FieldsOfActivityBlockSelect<T>;
         exploreGrid?: T | ExploreGridBlockSelect<T>;
         stats?: T | StatsBlockSelect<T>;
@@ -538,22 +514,6 @@ export interface HeroBlockSelect<T extends boolean = true> {
   ctaUrl?: T;
   background?: T;
   imageSeed?: T;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "NewsSliderBlock_select".
- */
-export interface NewsSliderBlockSelect<T extends boolean = true> {
-  backgroundSeed?: T;
-  items?:
-    | T
-    | {
-        title?: T;
-        imageSeed?: T;
-        id?: T;
-      };
   id?: T;
   blockName?: T;
 }

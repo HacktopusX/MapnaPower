@@ -10,7 +10,7 @@ export function AwardsGallerySection() {
         <div className="about-section-title mb-12 md:mb-16">
           <h2
             id="awards-gallery-title"
-            className="font-display text-[clamp(1.5rem,3vw,2rem)] font-extrabold uppercase tracking-tight text-bg-dark"
+            className="font-display text-[clamp(1.5rem,3vw,2rem)] font-extrabold uppercase text-bg-dark"
           >
             Award gallery
           </h2>

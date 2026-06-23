@@ -1,4 +1,7 @@
 import { JsonLd } from "@/components/seo/JsonLd";
+import { buildNewsImageBySlug, resolveNewsFeaturedImageUrl } from "@/lib/cms-media";
+import { getFeaturedArticle, newsImageUrl } from "@/lib/newsContent";
+import { getPublishedNewsArticles } from "@/lib/payload";
 import {
   buildPageGraphSchema,
   buildPageMetadata,
@@ -26,13 +29,24 @@ const pageSchema = buildPageGraphSchema(TITLE, DESCRIPTION, PATH, [
   MEDIA_BREADCRUMB,
 ]);
 
-export default function NewsPage() {
+export default async function NewsPage() {
+  const cmsNews = await getPublishedNewsArticles();
+  const featuredArticle = getFeaturedArticle();
+  const featuredCms = cmsNews.find((article) => article.slug === featuredArticle.slug);
+  const featuredImageUrl = featuredCms
+    ? resolveNewsFeaturedImageUrl(featuredCms, 1200, 800)
+    : newsImageUrl(featuredArticle.imageSeed, 1200, 800);
+  const heroImageUrl = featuredCms
+    ? resolveNewsFeaturedImageUrl(featuredCms, 1920, 1080)
+    : newsImageUrl(featuredArticle.imageSeed, 1920, 1080);
+  const feedImageBySlug = buildNewsImageBySlug(cmsNews, 640, 360);
+
   return (
     <>
       <JsonLd data={pageSchema} />
-      <NewsHeroSection />
-      <NewsFeaturedSpotlight />
-      <NewsFeedSection />
+      <NewsHeroSection heroImageUrl={heroImageUrl} />
+      <NewsFeaturedSpotlight imageUrl={featuredImageUrl} />
+      <NewsFeedSection imageBySlug={feedImageBySlug} />
       <NewsMilestoneTimeline />
       <NewsLatestTicker />
     </>

@@ -3,7 +3,6 @@ import { ExploreGrid } from "../ExploreGrid";
 import { FieldsOfActivity } from "../FieldsOfActivity";
 import { HeroSection } from "../HeroSection";
 import { LeadershipQuote } from "../LeadershipQuote";
-import { NewsGlassSlider } from "../NewsGlassSlider";
 import { StatsBar } from "../StatsBar";
 import { picsumUrl, resolveMediaUrl } from "@/lib/cms-media";
 import { HERO_POWERPLANT_IMAGE } from "@/lib/images";
@@ -29,20 +28,6 @@ export function RenderBlocks({ blocks }: RenderBlocksProps) {
                 ctaLabel={block.ctaLabel ?? undefined}
                 ctaHref={block.ctaUrl ?? undefined}
                 imageUrl={resolveMediaUrl(block.background) ?? HERO_POWERPLANT_IMAGE}
-              />
-            );
-
-          case "newsSlider":
-            return (
-              <NewsGlassSlider
-                key={key}
-                backgroundUrl={picsumUrl(block.backgroundSeed ?? "powerplant", 1920, 900)}
-                items={(block.items ?? [])
-                  .filter((item) => item.title)
-                  .map((item) => ({
-                    title: item.title!,
-                    imageUrl: picsumUrl(item.imageSeed ?? "engineering", 400, 300),
-                  }))}
               />
             );
 

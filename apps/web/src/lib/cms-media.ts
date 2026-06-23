@@ -1,4 +1,5 @@
-import type { CmsMedia } from "./cms-types";
+import type { CmsMedia, CmsNews } from "./cms-types";
+import { picsumUrl } from "./images";
 
 const PAYLOAD_URL = process.env.NEXT_PUBLIC_PAYLOAD_URL ?? "http://localhost:3001";
 
@@ -10,6 +11,24 @@ export function resolveMediaUrl(
   if (!url) return undefined;
   if (url.startsWith("http")) return url;
   return `${PAYLOAD_URL.replace(/\/$/, "")}${url.startsWith("/") ? url : `/${url}`}`;
+}
+
+export function resolveNewsFeaturedImageUrl(
+  article: Pick<CmsNews, "slug" | "featuredImage">,
+  width: number,
+  height: number,
+): string {
+  return resolveMediaUrl(article.featuredImage) ?? picsumUrl(article.slug, width, height);
+}
+
+export function buildNewsImageBySlug(
+  articles: CmsNews[],
+  width: number,
+  height: number,
+): Record<string, string> {
+  return Object.fromEntries(
+    articles.map((article) => [article.slug, resolveNewsFeaturedImageUrl(article, width, height)]),
+  );
 }
 
 export { picsumUrl } from "./images";

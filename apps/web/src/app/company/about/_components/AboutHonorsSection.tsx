@@ -6,7 +6,7 @@ export function AboutHonorsSection() {
     <section className="about-honors bg-bg-light py-16 md:py-24">
       <div className="container-content relative z-10">
         <div className="about-section-title mb-8">
-          <h2 className="font-display text-[clamp(1.75rem,4vw,2.5rem)] font-extrabold uppercase tracking-tight text-accent">
+          <h2 className="font-display text-[clamp(1.75rem,4vw,2.5rem)] font-extrabold uppercase text-accent">
             {ABOUT_HONORS.title}
           </h2>
           <span className="about-title-bar" aria-hidden="true" />

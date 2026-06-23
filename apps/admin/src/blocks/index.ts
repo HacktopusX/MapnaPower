@@ -4,12 +4,10 @@ import { ExploreGridBlock } from "./ExploreGridBlock";
 import { FieldsOfActivityBlock } from "./FieldsOfActivityBlock";
 import { HeroBlock } from "./HeroBlock";
 import { LeadershipQuoteBlock } from "./LeadershipQuoteBlock";
-import { NewsSliderBlock } from "./NewsSliderBlock";
 import { StatsBlock } from "./StatsBlock";
 
 export const pageBlocks: Block[] = [
   HeroBlock,
-  NewsSliderBlock,
   FieldsOfActivityBlock,
   ExploreGridBlock,
   StatsBlock,
@@ -18,7 +16,6 @@ export const pageBlocks: Block[] = [
 
 export {
   HeroBlock,
-  NewsSliderBlock,
   FieldsOfActivityBlock,
   ExploreGridBlock,
   StatsBlock,

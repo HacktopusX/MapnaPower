@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 
 import { JsonLd } from "@/components/seo/JsonLd";
-import { getArticleBySlug, NEWS_ARTICLES } from "@/lib/newsContent";
+import { resolveNewsFeaturedImageUrl } from "@/lib/cms-media";
+import { getArticleBySlug, newsImageUrl, NEWS_ARTICLES } from "@/lib/newsContent";
+import { getNewsArticleBySlug } from "@/lib/payload";
 import { buildArticleGraphSchema, buildPageMetadata, NEWS_AUTHOR } from "@/lib/seo";
 import { NewsArticleDetail } from "./_components/NewsArticleDetail";
 
@@ -40,12 +42,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function NewsArticlePage({ params }: PageProps) {
   const { slug } = await params;
   const article = getArticleBySlug(slug);
+  const cmsArticle = await getNewsArticleBySlug(slug);
   const articleSchema = article ? buildArticleGraphSchema(article) : null;
+  const heroImageUrl = cmsArticle
+    ? resolveNewsFeaturedImageUrl(cmsArticle, 1920, 720)
+    : article
+      ? newsImageUrl(article.imageSeed, 1920, 720)
+      : undefined;
 
   return (
     <>
       {articleSchema ? <JsonLd data={articleSchema} /> : null}
-      <NewsArticleDetail slug={slug} />
+      <NewsArticleDetail slug={slug} heroImageUrl={heroImageUrl} />
     </>
   );
 }

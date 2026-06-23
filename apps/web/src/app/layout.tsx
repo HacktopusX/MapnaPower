@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { UmamiAnalytics } from "@/components/UmamiAnalytics";
+import { NewsSearchProvider } from "@/components/search/NewsSearchProvider";
 import { LocaleProvider } from "@/providers/LocaleProvider";
 import {
   buildSiteGraphSchema,
@@ -42,14 +43,16 @@ export default function RootLayout({
       <body className="bg-bg-dark text-text-primary">
         <JsonLd data={siteSchema} />
         <LocaleProvider>
-          <UmamiAnalytics />
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[2000] focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-white"
-          >
-            Skip to content
-          </a>
-          {children}
+          <NewsSearchProvider>
+            <UmamiAnalytics />
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[2000] focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-white"
+            >
+              Skip to content
+            </a>
+            {children}
+          </NewsSearchProvider>
         </LocaleProvider>
       </body>
     </html>

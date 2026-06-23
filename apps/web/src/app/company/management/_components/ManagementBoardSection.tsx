@@ -17,7 +17,7 @@ export function ManagementBoardSection() {
         <div className="about-section-title mb-8">
           <h1
             id="management-intro-title"
-            className="font-display text-[clamp(1.75rem,4vw,2.75rem)] font-extrabold uppercase tracking-tight text-bg-dark"
+            className="font-display text-[clamp(1.75rem,4vw,2.75rem)] font-extrabold uppercase text-bg-dark"
           >
             {MANAGEMENT_INTRO.title}
           </h1>
@@ -62,7 +62,7 @@ export function ManagementBoardSection() {
                   />
                 </svg>
               </div>
-              <h3 className="mb-3 font-display text-lg font-extrabold uppercase tracking-tight text-bg-dark">
+              <h3 className="mb-3 font-display text-lg font-extrabold uppercase text-bg-dark">
                 {downloadCv.label}
               </h3>
               <p className="mb-8 text-[14px] leading-[1.75] text-text-muted">

@@ -16,12 +16,6 @@ export type PageLayoutBlock =
       imageSeed?: string | null;
     }
   | {
-      blockType: "newsSlider";
-      id?: string | null;
-      backgroundSeed?: string | null;
-      items?: { title?: string | null; imageSeed?: string | null }[] | null;
-    }
-  | {
       blockType: "fieldsOfActivity";
       id?: string | null;
       intro?: string | null;

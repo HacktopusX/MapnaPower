@@ -5,10 +5,9 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
-import { resolveMediaUrl } from "@/lib/cms-media";
+import { resolveNewsFeaturedImageUrl } from "@/lib/cms-media";
 import type { CmsNews } from "@/lib/cms-types";
 import { formatNewsDate } from "@/lib/newsContent";
-import { picsumUrl } from "@/lib/images";
 
 const DOCK_COLLAPSED_KEY = "mapna-breaking-news-dock-collapsed";
 
@@ -78,18 +77,22 @@ function ChevronIcon({ direction }: { direction: "up" | "down" | "left" | "right
   );
 }
 
+function shortenToastTag(tag: string): string {
+  return tag.toLowerCase() === "breaking news" ? "Breaking" : tag;
+}
+
 function BreakingNewsCard({ article }: { article: CmsNews }) {
   const href = `/media/news/${article.slug}`;
   const tag = article.toastTag?.trim() || "Breaking News";
-  const imageUrl =
-    resolveMediaUrl(article.featuredImage) ?? picsumUrl(article.slug, 120, 90);
+  const tagDisplay = shortenToastTag(tag);
+  const imageUrl = resolveNewsFeaturedImageUrl(article, 120, 90);
   const publishedLabel = formatPublishedDate(article.publishedAt);
 
   return (
     <div className="breaking-news-toast-inner">
       <div className="breaking-news-toast-media">
         <Image src={imageUrl} alt="" fill className="object-cover" sizes="96px" />
-        <span className="breaking-news-toast-tag">{tag}</span>
+        <span className="breaking-news-toast-tag">{tagDisplay}</span>
       </div>
 
       <div className="breaking-news-toast-body">
@@ -156,8 +159,7 @@ export function BreakingNewsDock({ articles }: BreakingNewsDockProps) {
   if (!mounted || count === 0 || !active) return null;
 
   const tabLabel = active.toastTag?.trim() || "Breaking News";
-  const displayLabel =
-    isMobileDock && tabLabel.toLowerCase() === "breaking news" ? "News" : tabLabel;
+  const displayLabel = shortenToastTag(tabLabel);
 
   return createPortal(
     <div className={`breaking-news-dock${collapsed ? " breaking-news-dock--collapsed" : ""}`}>

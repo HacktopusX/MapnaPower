@@ -19,15 +19,29 @@ import {
 
 type FilterId = "all" | NewsSector;
 
-function EvidenceCard({ article, index }: { article: (typeof NEWS_ARTICLES)[number]; index: number }) {
+type NewsFeedSectionProps = {
+  imageBySlug: Record<string, string>;
+};
+
+function EvidenceCard({
+  article,
+  index,
+  imageBySlug,
+}: {
+  article: (typeof NEWS_ARTICLES)[number];
+  index: number;
+  imageBySlug: Record<string, string>;
+}) {
   const href = `/media/news/${article.slug}`;
+  const imageUrl =
+    imageBySlug[article.slug] ?? newsImageUrl(article.imageSeed, 640, 360);
 
   return (
     <ScrollReveal delay={index * 60}>
       <article className="news-evidence-card group overflow-hidden rounded-card bg-white shadow-sm transition-shadow duration-200 hover:shadow-lg">
         <div className="relative aspect-video overflow-hidden">
           <Image
-            src={newsImageUrl(article.imageSeed, 640, 360)}
+            src={imageUrl}
             alt=""
             fill
             className="object-cover transition-transform duration-400 group-hover:scale-[1.04]"
@@ -61,7 +75,7 @@ function EvidenceCard({ article, index }: { article: (typeof NEWS_ARTICLES)[numb
   );
 }
 
-export function NewsFeedSection() {
+export function NewsFeedSection({ imageBySlug }: NewsFeedSectionProps) {
   const [activeSector, setActiveSector] = useState<FilterId>("all");
   const counts = useMemo(() => getSectorCounts(), []);
   const articles = useMemo(() => getArticlesBySector(activeSector), [activeSector]);
@@ -109,7 +123,12 @@ export function NewsFeedSection() {
               className="news-feed-grid grid grid-cols-1 gap-7 md:grid-cols-2 xl:grid-cols-2"
             >
               {articles.map((article, index) => (
-                <EvidenceCard key={article.slug} article={article} index={index} />
+                <EvidenceCard
+                  key={article.slug}
+                  article={article}
+                  index={index}
+                  imageBySlug={imageBySlug}
+                />
               ))}
             </div>
 

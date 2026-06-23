@@ -8,7 +8,7 @@ export function AboutPioneerSection() {
     <section className="about-pioneer bg-white py-16 md:py-24">
       <div className="container-content relative z-10">
         <div className="about-section-title mb-14 md:mb-20">
-          <h2 className="font-display text-[clamp(1.75rem,4vw,2.5rem)] font-extrabold uppercase tracking-tight text-accent">
+          <h2 className="font-display text-[clamp(1.75rem,4vw,2.5rem)] font-extrabold uppercase text-accent">
             {ABOUT_PIONEER.title}
           </h2>
           <span className="about-title-bar" aria-hidden="true" />

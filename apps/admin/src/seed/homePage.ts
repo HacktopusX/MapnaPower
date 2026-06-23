@@ -11,34 +11,6 @@ const HOME_LAYOUT = [
     imageSeed: "powerplant",
   },
   {
-    blockType: "newsSlider" as const,
-    backgroundSeed: "powerplant",
-    items: [
-      {
-        title:
-          "IRI Railways' CEO Highlights Joint Cooperation with MAPNA Group During Visit to MAPNA Locomotive Factory",
-        imageSeed: "railway",
-      },
-      {
-        title: "MAPNA Group Receives FAC for Steam Unit of Khorramabad CCPP",
-        imageSeed: "powerplant",
-      },
-      {
-        title:
-          "Commissioning of Sanitary and Advanced Treatment Sections of Esfahan Steel Co. Wastewater Treatment Plant",
-        imageSeed: "infrastructure",
-      },
-      {
-        title: "Khalil Behbahani Appointed as New CEO of MAPNA Group",
-        imageSeed: "engineering",
-      },
-      {
-        title: "MAPNA Group Inaugurates 2-Megawatt EV Charging Station in Eastern Tehran",
-        imageSeed: "turbine",
-      },
-    ],
-  },
-  {
     blockType: "fieldsOfActivity" as const,
     intro:
       "MAPNA plays a leading role in various industrial fields by utilizing its unparalleled engineering potential.",
@@ -99,6 +71,12 @@ const HOME_LAYOUT = [
   },
 ];
 
+function withoutNewsSlider(layout: unknown[]) {
+  return layout.filter(
+    (block) => !(block && typeof block === "object" && "blockType" in block && block.blockType === "newsSlider"),
+  );
+}
+
 export async function seedHomePage(payload: Payload): Promise<void> {
   const existing = await payload.find({
     collection: "pages",
@@ -110,22 +88,10 @@ export async function seedHomePage(payload: Payload): Promise<void> {
   if (existing.docs.length > 0) {
     const page = existing.docs[0];
     const layout = Array.isArray(page.layout) ? page.layout : [];
-    const hasNewsSlider = layout.some(
-      (block) => block && typeof block === "object" && block.blockType === "newsSlider",
-    );
+    const cleanedLayout = withoutNewsSlider(layout);
+    const nextLayout = cleanedLayout.length > 0 ? cleanedLayout : HOME_LAYOUT;
 
-    if (!page.layout || layout.length === 0 || !hasNewsSlider) {
-      const nextLayout =
-        layout.length === 0
-          ? HOME_LAYOUT
-          : hasNewsSlider
-            ? layout
-            : [
-                layout[0],
-                HOME_LAYOUT[1],
-                ...layout.slice(1),
-              ];
-
+    if (cleanedLayout.length !== layout.length || layout.length === 0) {
       await payload.update({
         collection: "pages",
         id: page.id,

@@ -2,6 +2,7 @@ import { unstable_noStore as noStore } from "next/cache";
 import { draftMode } from "next/headers";
 
 import type { CmsNews, CmsPage } from "./cms-types";
+import { cmsFetch } from "./cms-fetch";
 
 const PAYLOAD_URL = process.env.PAYLOAD_URL ?? "http://localhost:3001";
 const PAYLOAD_SECRET = process.env.PAYLOAD_SECRET;
@@ -17,7 +18,7 @@ async function fetchPublishedHomePage(): Promise<CmsPage | null> {
     limit: "1",
   });
 
-  const res = await fetch(`${PAYLOAD_URL}/api/pages?${params}`, {
+  const res = await cmsFetch(`${PAYLOAD_URL}/api/pages?${params}`, {
     cache: "no-store",
   });
 
@@ -41,7 +42,7 @@ async function fetchDraftHomePage(): Promise<CmsPage | null> {
     secret: PAYLOAD_SECRET,
   });
 
-  const res = await fetch(`${PAYLOAD_URL}/api/preview/page?${params}`, {
+  const res = await cmsFetch(`${PAYLOAD_URL}/api/preview/page?${params}`, {
     cache: "no-store",
   });
 
@@ -83,7 +84,7 @@ export async function getBreakingNewsToasts(): Promise<CmsNews[]> {
   });
 
   try {
-    const res = await fetch(`${PAYLOAD_URL}/api/news?${params}`, {
+    const res = await cmsFetch(`${PAYLOAD_URL}/api/news?${params}`, {
       cache: "no-store",
     });
 
@@ -96,6 +97,62 @@ export async function getBreakingNewsToasts(): Promise<CmsNews[]> {
     return [];
   } catch (error) {
     console.warn("[cms] Breaking news toast fetch error:", error);
+    return [];
+  }
+}
+
+export async function getNewsArticleBySlug(slug: string): Promise<CmsNews | null> {
+  noStore();
+
+  const params = new URLSearchParams({
+    "where[slug][equals]": slug,
+    "where[status][equals]": "published",
+    depth: "1",
+    limit: "1",
+  });
+
+  try {
+    const res = await cmsFetch(`${PAYLOAD_URL}/api/news?${params}`, {
+      cache: "no-store",
+    });
+
+    if (!res.ok) {
+      console.warn(`[cms] Failed to load news article: ${res.status} ${res.statusText}`);
+      return null;
+    }
+
+    const json = (await res.json()) as { docs?: CmsNews[] };
+    return json.docs?.[0] ?? null;
+  } catch (error) {
+    console.warn("[cms] News article fetch error:", error);
+    return null;
+  }
+}
+
+export async function getPublishedNewsArticles(): Promise<CmsNews[]> {
+  noStore();
+
+  const params = new URLSearchParams({
+    "where[status][equals]": "published",
+    sort: "-publishedAt",
+    depth: "1",
+    limit: "100",
+  });
+
+  try {
+    const res = await cmsFetch(`${PAYLOAD_URL}/api/news?${params}`, {
+      cache: "no-store",
+    });
+
+    if (!res.ok) {
+      console.warn(`[cms] Failed to load news articles: ${res.status} ${res.statusText}`);
+      return [];
+    }
+
+    const json = (await res.json()) as { docs?: CmsNews[] };
+    return json.docs ?? [];
+  } catch (error) {
+    console.warn("[cms] News articles fetch error:", error);
     return [];
   }
 }

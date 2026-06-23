@@ -1,30 +1,17 @@
 import Link from "next/link";
 
+import { IranMap } from "@/components/maps/IranMap";
 import {
   IR_SIDEBAR,
   NEWS_LOCATIONS,
   formatNewsDate,
   getTopQuarterStories,
 } from "@/lib/newsContent";
-import { IRAN_MAP_PATH, IRAN_MAP_VIEWBOX } from "@/lib/iranMap";
 
 function NewsMap() {
   return (
     <div className="news-map" aria-hidden="true">
-      <svg viewBox={IRAN_MAP_VIEWBOX} className="h-full w-full" preserveAspectRatio="xMidYMid meet">
-        <path
-          d={IRAN_MAP_PATH}
-          fill="rgba(10,22,40,0.06)"
-          stroke="rgba(10,22,40,0.15)"
-          strokeWidth="0.5"
-        />
-        {NEWS_LOCATIONS.map((loc) => (
-          <g key={loc.id}>
-            <circle cx={loc.x} cy={loc.y} r="2.2" fill="var(--color-accent)" />
-            <circle cx={loc.x} cy={loc.y} r="4" fill="none" stroke="var(--color-accent)" strokeOpacity="0.35" strokeWidth="0.5" />
-          </g>
-        ))}
-      </svg>
+      <IranMap points={[...NEWS_LOCATIONS]} variant="light" />
       <ul className="news-map-legend">
         {NEWS_LOCATIONS.map((loc) => (
           <li key={loc.id}>
