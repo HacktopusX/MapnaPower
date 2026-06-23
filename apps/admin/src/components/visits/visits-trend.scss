@@ -1,0 +1,19 @@
+.visits-trend {
+  display: inline-block;
+  margin-inline-start: 0.35rem;
+  font-size: 0.95em;
+  font-weight: 700;
+  line-height: 1;
+
+  &--up {
+    color: #0d7a4a;
+  }
+
+  &--down {
+    color: #b42318;
+  }
+
+  &--flat {
+    color: var(--theme-elevation-500, #6b7280);
+  }
+}

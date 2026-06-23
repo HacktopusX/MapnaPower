@@ -116,3 +116,16 @@ export type CmsNavItem =
 export type CmsNavigation = {
   items?: CmsNavItem[] | null;
 };
+
+export type CmsNews = {
+  id: string;
+  title: string;
+  slug: string;
+  category: string;
+  publishedAt?: string | null;
+  excerpt?: string | null;
+  breakingNewsOnToast?: boolean | null;
+  toastTag?: string | null;
+  featuredImage?: CmsMedia | string | null;
+  status?: string | null;
+};

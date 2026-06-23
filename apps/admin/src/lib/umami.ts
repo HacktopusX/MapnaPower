@@ -259,3 +259,50 @@ export function isUmamiConfigured(): boolean {
   const { apiUrl, websiteId, username, password } = getUmamiConfig();
   return Boolean(apiUrl && websiteId && username && password);
 }
+
+/** Pageview counts per path from Umami metrics (batch-friendly). */
+export async function getPathVisitsMap(
+  paths: string[],
+  hours = 24,
+  hoursAgoEnd = 0,
+): Promise<Map<string, number>> {
+  const uniquePaths = [...new Set(paths.filter(Boolean))];
+  const map = new Map<string, number>();
+
+  for (const path of uniquePaths) {
+    map.set(path, 0);
+  }
+
+  if (!isUmamiConfigured() || uniquePaths.length === 0) {
+    return map;
+  }
+
+  const wanted = new Set(uniquePaths);
+  const endAt = Date.now() - hoursAgoEnd * 60 * 60 * 1000;
+  const startAt = endAt - hours * 60 * 60 * 1000;
+  const data = await umamiGet<UmamiMetricItem[]>("/metrics", {
+    startAt: String(startAt),
+    endAt: String(endAt),
+    type: "path",
+    limit: String(Math.max(uniquePaths.length, 100)),
+  });
+
+  for (const item of data ?? []) {
+    if (wanted.has(item.x)) {
+      map.set(item.x, item.y);
+    }
+  }
+
+  return map;
+}
+
+export async function getPathVisits(
+  path: string,
+  hours = 24,
+  hoursAgoEnd = 0,
+): Promise<number | null> {
+  if (!isUmamiConfigured()) return null;
+
+  const map = await getPathVisitsMap([path], hours, hoursAgoEnd);
+  return map.get(path) ?? 0;
+}

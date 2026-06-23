@@ -1,12 +1,12 @@
 import { unstable_noStore as noStore } from "next/cache";
 import { draftMode } from "next/headers";
 
-import type { CmsPage } from "./cms-types";
+import type { CmsNews, CmsPage } from "./cms-types";
 
 const PAYLOAD_URL = process.env.PAYLOAD_URL ?? "http://localhost:3001";
 const PAYLOAD_SECRET = process.env.PAYLOAD_SECRET;
 
-export type { CmsMedia, CmsPage } from "./cms-types";
+export type { CmsMedia, CmsNews, CmsPage } from "./cms-types";
 export { picsumUrl } from "./images";
 export { resolveMediaUrl } from "./cms-media";
 
@@ -66,5 +66,36 @@ export async function getHomePage(): Promise<CmsPage | null> {
   } catch (error) {
     console.warn("[cms] Homepage fetch error:", error);
     return null;
+  }
+}
+
+export const MAX_BREAKING_NEWS_ON_TOAST = 3;
+
+export async function getBreakingNewsToasts(): Promise<CmsNews[]> {
+  noStore();
+
+  const params = new URLSearchParams({
+    "where[breakingNewsOnToast][equals]": "true",
+    "where[status][equals]": "published",
+    sort: "-publishedAt",
+    depth: "1",
+    limit: String(MAX_BREAKING_NEWS_ON_TOAST),
+  });
+
+  try {
+    const res = await fetch(`${PAYLOAD_URL}/api/news?${params}`, {
+      cache: "no-store",
+    });
+
+    if (res.ok) {
+      const json = (await res.json()) as { docs?: CmsNews[] };
+      return json.docs ?? [];
+    }
+
+    console.warn(`[cms] Failed to load breaking news toast: ${res.status} ${res.statusText}`);
+    return [];
+  } catch (error) {
+    console.warn("[cms] Breaking news toast fetch error:", error);
+    return [];
   }
 }

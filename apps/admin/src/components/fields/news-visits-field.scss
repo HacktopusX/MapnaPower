@@ -1,0 +1,25 @@
+.news-visits-field {
+  margin-bottom: var(--base);
+
+  &__value {
+    display: flex;
+    align-items: baseline;
+    gap: 0.15rem;
+    margin: 0.35rem 0 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--theme-elevation-800);
+  }
+
+  &__meta {
+    margin: 0.35rem 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--theme-elevation-500);
+  }
+
+  .visits-trend {
+    font-size: 1.15rem;
+  }
+}

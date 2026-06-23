@@ -13,7 +13,9 @@
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
     "seed:navigation": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/runNavigationSeed.ts",
-    "seed:navigation:force": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/runNavigationSeed.ts -- --force"
+    "seed:navigation:force": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/runNavigationSeed.ts -- --force",
+    "seed:news": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/runNewsSeed.ts",
+    "seed:news:force": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/runNewsSeed.ts -- --force"
   },
   "dependencies": {
     "@payloadcms/db-mongodb": "^3.85.0",

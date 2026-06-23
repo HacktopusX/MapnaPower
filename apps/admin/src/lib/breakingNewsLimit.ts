@@ -1,0 +1,1 @@
+export const MAX_BREAKING_NEWS_ON_TOAST = 3;

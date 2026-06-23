@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { ArrowLink } from "@mapna/ui";
 
+import { NewsArticleAnalytics } from "@/components/NewsArticleAnalytics";
 import {
   formatNewsDate,
   getArticleBySlug,
@@ -24,6 +25,7 @@ export function NewsArticleDetail({ slug }: NewsArticleDetailProps) {
 
   return (
     <>
+      <NewsArticleAnalytics slug={article.slug} category={article.category} />
       <article className="news-article">
         <header className="news-article-hero relative">
           <Image

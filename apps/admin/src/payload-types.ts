@@ -359,6 +359,14 @@ export interface News {
   } | null;
   status?: ('draft' | 'published') | null;
   /**
+   * Show on the homepage dock (max 3). Toggle from the News list or here. Status must be Published.
+   */
+  breakingNewsOnToast?: boolean | null;
+  /**
+   * Label on the homepage dock badge (e.g. Breaking News, Alert).
+   */
+  toastTag?: string | null;
+  /**
    * SEO hook — deferred in MVP
    */
   metaTitle?: string | null;
@@ -626,6 +634,8 @@ export interface NewsSelect<T extends boolean = true> {
   excerpt?: T;
   body?: T;
   status?: T;
+  breakingNewsOnToast?: T;
+  toastTag?: T;
   metaTitle?: T;
   metaDescription?: T;
   updatedAt?: T;

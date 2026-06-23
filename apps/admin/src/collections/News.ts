@@ -1,11 +1,30 @@
 import type { CollectionConfig } from "payload";
 
+import { limitBreakingNewsOnToast } from "../hooks/limitBreakingNewsOnToast";
+import { MAX_BREAKING_NEWS_ON_TOAST } from "../lib/breakingNewsLimit";
+
 export const News: CollectionConfig = {
   slug: "news",
   admin: {
     useAsTitle: "title",
     group: "Content",
     defaultColumns: ["title", "category", "publishedAt", "status"],
+    components: {
+      views: {
+        list: {
+          Component: "@/components/views/NewsDashboardView",
+        },
+      },
+    },
+  },
+  access: {
+    read: ({ req }) => {
+      if (req.user) return true;
+      return { status: { equals: "published" } };
+    },
+  },
+  hooks: {
+    beforeChange: [limitBreakingNewsOnToast],
   },
   fields: [
     {
@@ -54,6 +73,33 @@ export const News: CollectionConfig = {
         { label: "Draft", value: "draft" },
         { label: "Published", value: "published" },
       ],
+    },
+    {
+      name: "visitsPast24Hours",
+      type: "ui",
+      admin: {
+        position: "sidebar",
+        components: {
+          Field: "@/components/fields/NewsVisitsPast24HoursField",
+        },
+      },
+    },
+    {
+      name: "breakingNewsOnToast",
+      type: "checkbox",
+      defaultValue: false,
+      admin: {
+        description: `Show on the homepage dock (max ${MAX_BREAKING_NEWS_ON_TOAST}). Toggle from the News list or here. Status must be Published.`,
+      },
+    },
+    {
+      name: "toastTag",
+      type: "text",
+      defaultValue: "Breaking News",
+      admin: {
+        description: "Label on the homepage dock badge (e.g. Breaking News, Alert).",
+        condition: (_, siblingData) => Boolean(siblingData?.breakingNewsOnToast),
+      },
     },
     {
       name: "metaTitle",

@@ -14,6 +14,7 @@ import { defaultDashboardLayout } from "./dashboard/defaultLayout";
 import { Navigation } from "./globals/Navigation";
 import { seedHomePage } from "./seed/homePage";
 import { seedNavigation } from "./seed/navigation";
+import { seedNews } from "./seed/news";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -103,6 +104,7 @@ export default buildConfig({
   onInit: async (payload) => {
     await seedHomePage(payload);
     await seedNavigation(payload);
+    await seedNews(payload);
   },
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: {
