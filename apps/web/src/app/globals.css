@@ -256,6 +256,15 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+.site-header-island--menu-open {
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header-island--menu-open .site-header-bar {
+  flex-shrink: 0;
+}
+
 .site-header-spacer {
   flex-shrink: 0;
 }
@@ -344,28 +353,16 @@
 }
 
 .mega-menu-panel {
-  position: absolute;
-  inset-inline: 0;
-  top: 100%;
-  background: rgba(12, 24, 44, 0.78);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  box-shadow:
-    0 20px 48px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   animation: mega-menu-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes mega-menu-in {
   from {
     opacity: 0;
-    transform: translateY(-10px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 

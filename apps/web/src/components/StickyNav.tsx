@@ -239,6 +239,11 @@ function NavIsland({ isDesktop }: NavIslandProps) {
     }
   });
 
+  const activeMegaItem = NAV_ITEMS.find(
+    (item): item is Extract<NavItem, { type: "mega" }> =>
+      item.type === "mega" && item.id === activeMenu,
+  );
+
   const islandStyle: MotionStyle = {
     width,
     height: islandHeight,
@@ -249,6 +254,23 @@ function NavIsland({ isDesktop }: NavIslandProps) {
     boxShadow,
     background,
   };
+
+  const megaMenuOpen = Boolean(activeMegaItem);
+
+  const islandMotionStyle: MotionStyle = megaMenuOpen
+    ? {
+        width,
+        minHeight: islandHeight,
+        height: "auto",
+        borderRadius,
+        paddingInline: paddingX,
+        backdropFilter,
+        WebkitBackdropFilter: backdropFilter,
+        boxShadow,
+        background,
+        overflow: "hidden",
+      }
+    : islandStyle;
 
   const closeMenus = useCallback(() => {
     setActiveMenu(null);
@@ -294,11 +316,6 @@ function NavIsland({ isDesktop }: NavIslandProps) {
     setActiveMenu((current) => (current === id ? null : id));
   };
 
-  const activeMegaItem = NAV_ITEMS.find(
-    (item): item is Extract<NavItem, { type: "mega" }> =>
-      item.type === "mega" && item.id === activeMenu,
-  );
-
   return (
     <>
       <motion.header
@@ -307,8 +324,8 @@ function NavIsland({ isDesktop }: NavIslandProps) {
         style={{ top }}
       >
         <motion.div
-          className="site-header-island pointer-events-auto relative will-change-[width,height,transform,border-radius]"
-          style={islandStyle}
+          className={`site-header-island pointer-events-auto relative will-change-[width,height,transform,border-radius]${megaMenuOpen ? " site-header-island--menu-open" : ""}`}
+          style={islandMotionStyle}
           onMouseEnter={() => setIslandHover(true)}
           onMouseLeave={() => {
             setIslandHover(false);
@@ -322,7 +339,10 @@ function NavIsland({ isDesktop }: NavIslandProps) {
             }
           }}
         >
-          <div className="site-header-bar">
+          <motion.div
+            className="site-header-bar"
+            style={{ height: megaMenuOpen ? islandHeight : "100%" }}
+          >
             <motion.div
               className="mx-auto flex h-full w-full min-w-0 items-center gap-6"
               style={{
@@ -467,7 +487,7 @@ function NavIsland({ isDesktop }: NavIslandProps) {
                 </button>
               )}
             </motion.div>
-          </div>
+          </motion.div>
 
           {activeMegaItem && (
             <MegaMenuPanel
