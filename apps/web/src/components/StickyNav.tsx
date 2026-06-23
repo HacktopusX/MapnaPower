@@ -74,7 +74,7 @@ function NavIsland({ isDesktop }: NavIslandProps) {
 
   const islandHeight = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) => {
     const full = 4.5;
-    const compact = isDesktop ? 2.75 : 2.5;
+    const compact = isDesktop ? 3.125 : 2.875;
     const expanded = isDesktop ? 4 : 3;
     if (scroll < 1) return lerpRem(full, compact, scroll);
     return lerpRem(compact, expanded, hover);
@@ -83,7 +83,7 @@ function NavIsland({ isDesktop }: NavIslandProps) {
   const top = useTransform(easedMorph, [0, 1], ["0rem", "1rem"]);
 
   const width = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) => {
-    const compact = isDesktop ? 8.5 : 10.5;
+    const compact = isDesktop ? 9.75 : 11.75;
 
     if (scroll < 1) {
       return `clamp(${compact}rem, calc(100vw * ${1 - scroll}), 100vw)`;
@@ -111,7 +111,7 @@ function NavIsland({ isDesktop }: NavIslandProps) {
   });
 
   const paddingX = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) => {
-    const compact = 0.625;
+    const compact = 0.75;
     const expanded = 0.875;
     if (scroll < 1) return lerpRem(0, compact, scroll);
     return lerpRem(compact, expanded, hover);
@@ -157,7 +157,7 @@ function NavIsland({ isDesktop }: NavIslandProps) {
 
   const logoHeight = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) => {
     const full = 2.5;
-    const compact = 1.125;
+    const compact = 1.25;
     if (scroll < 0.98) return `${full}rem`;
     if (scroll < 1) return lerpRem(full, compact, (scroll - 0.98) / 0.02);
     return lerpRem(compact, full, hover);
@@ -184,7 +184,7 @@ function NavIsland({ isDesktop }: NavIslandProps) {
     return isDesktop ? "center" : "flex-start";
   });
   const innerPadding = useTransform(isCompactLogo, (compact: boolean) =>
-    compact ? "0.5rem" : "1.5rem",
+    compact ? "0.625rem" : "1.5rem",
   );
   const innerMaxWidth = useTransform(isCompactLogo, (compact: boolean) =>
     compact ? "100%" : "80rem",

@@ -41,7 +41,7 @@ export function NewsLatestTicker() {
           </div>
 
           <div className="glass-panel mx-auto max-w-[1400px] p-6 md:p-10">
-            <div className="news-track flex gap-5 overflow-x-auto pb-2 md:gap-6" role="list">
+            <div className="news-track scrollbar-hidden flex gap-5 overflow-x-auto pb-2 md:gap-6" role="list">
               {items.map((item, index) => {
                 const article = NEWS_ARTICLES.find((a) => item.href.endsWith(a.slug));
                 const recent = article ? isRecentArticle(article.publishedAt) : false;

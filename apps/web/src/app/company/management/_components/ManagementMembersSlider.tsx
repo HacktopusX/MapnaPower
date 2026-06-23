@@ -352,7 +352,7 @@ export function ManagementMembersSlider() {
           >
             <p className="management-board-roster-label">Board roster</p>
 
-            <div ref={rosterListRef} className="management-board-roster-list">
+            <div ref={rosterListRef} className="management-board-roster-list scrollbar-mapna">
               {BOARD_MEMBERS.map((member, index) => {
                 const isActive = index === activeIndex;
 

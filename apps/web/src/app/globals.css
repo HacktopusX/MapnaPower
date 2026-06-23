@@ -45,12 +45,6 @@
 
 .news-track {
   scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.news-track::-webkit-scrollbar {
-  display: none;
 }
 
 .news-card {
@@ -101,7 +95,6 @@
   overflow-y: auto;
   padding-right: 0.25rem;
   scroll-snap-type: y proximity;
-  scrollbar-width: thin;
 }
 
 .management-board-main {
@@ -1180,11 +1173,6 @@
   min-height: 0;
 }
 
-.rd-slide-copy {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(10, 22, 40, 0.25) transparent;
-}
-
 .rd-tech-table thead th {
   padding: 12px 20px;
   font-size: 11px;
@@ -1595,11 +1583,6 @@
   padding-block: 24px 8px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.news-milestone-track::-webkit-scrollbar {
-  display: none;
 }
 
 .news-milestone-axis {

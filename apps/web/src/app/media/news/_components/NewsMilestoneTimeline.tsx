@@ -78,7 +78,7 @@ export function NewsMilestoneTimeline() {
 
         <div
           ref={trackRef}
-          className="news-milestone-track"
+          className="news-milestone-track scrollbar-hidden"
           role="list"
           onScroll={updateScrollState}
         >

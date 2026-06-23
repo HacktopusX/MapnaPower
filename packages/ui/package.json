@@ -6,7 +6,8 @@
   "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
-    "./globals.css": "./src/globals.css"
+    "./globals.css": "./src/globals.css",
+    "./scrollbar.css": "./src/scrollbar.css"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

@@ -62,7 +62,7 @@ export function NewsGlassSlider({
         <ScrollReveal>
           <div className="glass-panel mx-auto max-w-[1400px] p-6 md:p-10">
             <div
-              className="news-track flex gap-5 overflow-x-auto pb-2 md:gap-6"
+              className="news-track scrollbar-hidden flex gap-5 overflow-x-auto pb-2 md:gap-6"
               role="list"
             >
               {items.map((item, index) => (

@@ -1,0 +1,199 @@
+/*
+ * MAPNA scrollbar — visible glossy chrome + global + utility classes.
+ * Firefox: scrollbar-width / scrollbar-color (solid fallbacks)
+ * WebKit: ::-webkit-scrollbar* (gradients + shine)
+ */
+
+:root {
+  --scrollbar-size: 11px;
+  --scrollbar-track: rgba(10, 22, 40, 0.08);
+  --scrollbar-track-dark: rgba(255, 255, 255, 0.06);
+  --scrollbar-thumb: rgba(10, 22, 40, 0.72);
+  --scrollbar-thumb-hover: rgba(10, 22, 40, 0.88);
+  --scrollbar-thumb-active: var(--color-accent, #c8102e);
+  --scrollbar-thumb-dark: rgba(255, 255, 255, 0.42);
+  --scrollbar-thumb-dark-hover: rgba(255, 255, 255, 0.58);
+  --scrollbar-thumb-accent: rgba(200, 16, 46, 0.82);
+  --scrollbar-thumb-accent-hover: rgba(200, 16, 46, 0.95);
+  --scrollbar-shine-light: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.12) 28%,
+    rgba(10, 22, 40, 0.82) 52%,
+    rgba(10, 22, 40, 0.95) 100%
+  );
+  --scrollbar-shine-dark: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.35) 30%,
+    rgba(180, 190, 205, 0.45) 55%,
+    rgba(120, 130, 145, 0.55) 100%
+  );
+  --scrollbar-shine-accent: linear-gradient(
+    180deg,
+    rgba(255, 180, 190, 0.95) 0%,
+    rgba(232, 25, 58, 0.95) 45%,
+    rgba(154, 12, 36, 0.98) 100%
+  );
+  --scrollbar-glow: 0 0 8px rgba(200, 16, 46, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  --scrollbar-glow-hover: 0 0 12px rgba(200, 16, 46, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  --scrollbar-glow-dark: 0 0 10px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.scrollbar-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+/* Page + light scroll surfaces */
+html,
+.scrollbar-mapna {
+  scrollbar-width: auto;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+html::-webkit-scrollbar,
+.scrollbar-mapna::-webkit-scrollbar {
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
+}
+
+html::-webkit-scrollbar-track,
+.scrollbar-mapna::-webkit-scrollbar-track {
+  margin-block: 6px;
+  background: var(--scrollbar-track);
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(10, 22, 40, 0.06);
+}
+
+html::-webkit-scrollbar-thumb,
+.scrollbar-mapna::-webkit-scrollbar-thumb {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: var(--scrollbar-shine-light);
+  box-shadow: var(--scrollbar-glow);
+}
+
+html::-webkit-scrollbar-thumb:hover,
+.scrollbar-mapna::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(255, 255, 255, 0.18) 28%,
+    rgba(10, 22, 40, 0.9) 52%,
+    rgba(10, 22, 40, 1) 100%
+  );
+  box-shadow: var(--scrollbar-glow-hover);
+}
+
+html::-webkit-scrollbar-thumb:active,
+.scrollbar-mapna::-webkit-scrollbar-thumb:active {
+  border-color: rgba(255, 200, 210, 0.45);
+  background: var(--scrollbar-shine-accent);
+  box-shadow: 0 0 14px rgba(200, 16, 46, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* Dark scroll surfaces */
+.mobile-nav-drawer,
+.scrollbar-mapna-dark {
+  scrollbar-width: auto;
+  scrollbar-color: var(--scrollbar-thumb-dark) var(--scrollbar-track-dark);
+}
+
+.mobile-nav-drawer::-webkit-scrollbar,
+.scrollbar-mapna-dark::-webkit-scrollbar {
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
+}
+
+.mobile-nav-drawer::-webkit-scrollbar-track,
+.scrollbar-mapna-dark::-webkit-scrollbar-track {
+  margin-block: 6px;
+  background: var(--scrollbar-track-dark);
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.mobile-nav-drawer::-webkit-scrollbar-thumb,
+.scrollbar-mapna-dark::-webkit-scrollbar-thumb {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: var(--scrollbar-shine-dark);
+  box-shadow: var(--scrollbar-glow-dark);
+}
+
+.mobile-nav-drawer::-webkit-scrollbar-thumb:hover,
+.scrollbar-mapna-dark::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 255, 0.5) 30%,
+    rgba(210, 218, 230, 0.55) 55%,
+    rgba(160, 170, 185, 0.65) 100%
+  );
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.mobile-nav-drawer::-webkit-scrollbar-thumb:active,
+.scrollbar-mapna-dark::-webkit-scrollbar-thumb:active {
+  border-color: rgba(255, 180, 190, 0.5);
+  background: var(--scrollbar-shine-accent);
+  box-shadow: 0 0 14px rgba(200, 16, 46, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* Accent emphasis */
+.scrollbar-mapna-accent {
+  scrollbar-width: auto;
+  scrollbar-color: var(--scrollbar-thumb-accent) var(--scrollbar-track);
+}
+
+.scrollbar-mapna-accent::-webkit-scrollbar {
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
+}
+
+.scrollbar-mapna-accent::-webkit-scrollbar-track {
+  margin-block: 6px;
+  background: var(--scrollbar-track);
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(200, 16, 46, 0.12);
+}
+
+.scrollbar-mapna-accent::-webkit-scrollbar-thumb {
+  border: 1px solid rgba(255, 200, 210, 0.45);
+  border-radius: 999px;
+  background: var(--scrollbar-shine-accent);
+  box-shadow: 0 0 10px rgba(200, 16, 46, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.scrollbar-mapna-accent::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 210, 218, 1) 0%,
+    rgba(232, 25, 58, 1) 45%,
+    rgba(154, 12, 36, 1) 100%
+  );
+  box-shadow: 0 0 14px rgba(200, 16, 46, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.scrollbar-mapna-accent::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 160, 175, 1) 0%,
+    rgba(200, 16, 46, 1) 50%,
+    rgba(120, 8, 28, 1) 100%
+  );
+  box-shadow: 0 0 16px rgba(200, 16, 46, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+html::-webkit-scrollbar-corner,
+.scrollbar-mapna::-webkit-scrollbar-corner,
+.mobile-nav-drawer::-webkit-scrollbar-corner,
+.scrollbar-mapna-dark::-webkit-scrollbar-corner,
+.scrollbar-mapna-accent::-webkit-scrollbar-corner {
+  background: transparent;
+}

@@ -331,7 +331,7 @@ export function RdContentSlider() {
                 aria-hidden={index !== activeIndex}
               >
                 <div className="rd-slide-card grid h-full gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(200px,280px)] lg:items-stretch lg:gap-8">
-                  <div className="rd-slide-copy flex min-h-0 flex-col overflow-y-auto rounded-card border border-white/12 bg-white/95 p-6 shadow-card backdrop-blur-md md:p-8">
+                  <div className="rd-slide-copy scrollbar-mapna flex min-h-0 flex-col overflow-y-auto rounded-card border border-white/12 bg-white/95 p-6 shadow-card backdrop-blur-md md:p-8">
                     <h3
                       id={`rd-slide-title-${slide.id}`}
                       className="rd-slide-heading mb-6 shrink-0 font-display text-[clamp(1.25rem,2.5vw,1.75rem)] font-extrabold uppercase tracking-tight text-bg-dark"

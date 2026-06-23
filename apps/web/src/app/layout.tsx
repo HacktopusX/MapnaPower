@@ -10,6 +10,7 @@ import {
   SITE_TAGLINE,
 } from "@/lib/seo";
 import "@mapna/ui/globals.css";
+import "@mapna/ui/scrollbar.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
