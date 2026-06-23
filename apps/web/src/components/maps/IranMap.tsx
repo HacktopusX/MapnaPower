@@ -45,10 +45,26 @@ function HeroMarker({
 }) {
   return (
     <g className={`iran-map__marker${isActive ? " is-active" : ""}`}>
-      <circle cx={point.x} cy={point.y} r="2.6" className="iran-map__ring" />
-      <circle className="iran-map__dot" cx={point.x} cy={point.y} r="1.5" />
+      <circle
+        cx={point.x}
+        cy={point.y}
+        r="2.6"
+        className="iran-map__ring"
+        style={{ animationDelay: `${markerPulseDelay(point)}s` }}
+      />
+      <circle
+        className="iran-map__dot"
+        cx={point.x}
+        cy={point.y}
+        r="1.5"
+        style={{ animationDelay: `${markerPulseDelay(point) + 0.12}s` }}
+      />
     </g>
   );
+}
+
+function markerPulseDelay(point: IranMapPoint) {
+  return ((point.x * 17 + point.y * 13) % 120) / 100;
 }
 
 export function IranMap({
