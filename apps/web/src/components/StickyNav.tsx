@@ -36,6 +36,16 @@ function lerpRem(from: number, to: number, t: number) {
   return `${from + (to - from) * clamp01(t)}rem`;
 }
 
+function resolveShowChrome(scroll: number, hover: number) {
+  if (scroll < 0.85) return 1;
+  if (scroll < 1) return clamp01(1 - (scroll - 0.85) / 0.15);
+  return clamp01(hover);
+}
+
+function isCompactLogoState(scroll: number, hover: number) {
+  return scroll >= 0.98 && hover < 0.98;
+}
+
 const ISLAND_EASE = [0.16, 1, 0.3, 1] as const;
 const ISLAND_HOVER_MS = 0.28;
 
@@ -163,22 +173,26 @@ function NavIsland({ isDesktop }: NavIslandProps) {
     return lerpRem(compact, full, hover);
   });
 
-  const showChrome = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) => {
-    if (scroll < 0.85) return 1;
-    if (scroll < 1) return clamp01(1 - (scroll - 0.85) / 0.15);
-    return clamp01(hover);
-  });
-  const chromeHidden = useTransform(showChrome, (value: number) => value <= 0.08);
-  const isCompactLogo = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) => {
-    if (scroll < 0.98) return false;
-    return hover < 0.98;
-  });
-  const chromePointerEvents = useTransform(showChrome, (value: number) =>
-    value > 0.35 ? "auto" : "none",
+  const showChrome = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) =>
+    resolveShowChrome(scroll, hover),
   );
-  const navFlex = useTransform(showChrome, (value: number) =>
-    value > 0.2 ? "1 1 0%" : "0 0 auto",
+  const isCompactLogo = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) =>
+    isCompactLogoState(scroll, hover),
   );
+  const chromeHidden = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) => {
+    const show = resolveShowChrome(scroll, hover);
+    return show <= 0.08 || isCompactLogoState(scroll, hover);
+  });
+  const chromePointerEvents = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) => {
+    const show = resolveShowChrome(scroll, hover);
+    if (isCompactLogoState(scroll, hover)) return "none";
+    return show > 0.35 ? "auto" : "none";
+  });
+  const navFlex = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) => {
+    const show = resolveShowChrome(scroll, hover);
+    if (isCompactLogoState(scroll, hover)) return "0 0 auto";
+    return show > 0.2 ? "1 1 0%" : "0 0 auto";
+  });
   const barJustify = useTransform(isCompactLogo, (compact: boolean) => {
     if (!compact) return "flex-start";
     return isDesktop ? "center" : "flex-start";
