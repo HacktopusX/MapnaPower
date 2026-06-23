@@ -1,7 +1,9 @@
 "use client";
 
 import {
+  animate,
   motion,
+  useMotionValue,
   useMotionValueEvent,
   useScroll,
   useTransform,
@@ -30,6 +32,13 @@ function easeInOutCubic(t: number) {
   return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 }
 
+function lerpRem(from: number, to: number, t: number) {
+  return `${from + (to - from) * clamp01(t)}rem`;
+}
+
+const ISLAND_EASE = [0.16, 1, 0.3, 1] as const;
+const ISLAND_HOVER_MS = 0.28;
+
 function useMediaQuery(query: string) {
   const [matches, setMatches] = useState(false);
 
@@ -57,43 +66,164 @@ function NavIsland({ isDesktop }: NavIslandProps) {
 
   const { scrollY } = useScroll();
 
+  const hoverProgress = useMotionValue(0);
+  const hoverAnimRef = useRef<ReturnType<typeof animate> | null>(null);
+
   const morph = useTransform(scrollY, [0, SCROLL_END], [0, 1]);
   const easedMorph = useTransform(morph, (t) => easeInOutCubic(t));
 
-  const islandHeight = useTransform(
-    easedMorph,
-    [0, 1],
-    isDesktop ? ["4.5rem", "4rem"] : ["4.5rem", "3rem"],
-  );
+  const islandHeight = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) => {
+    const full = 4.5;
+    const compact = isDesktop ? 2.75 : 2.5;
+    const expanded = isDesktop ? 4 : 3;
+    if (scroll < 1) return lerpRem(full, compact, scroll);
+    return lerpRem(compact, expanded, hover);
+  });
+
   const top = useTransform(easedMorph, [0, 1], ["0rem", "1rem"]);
-  const width = useTransform(
-    easedMorph,
-    [0, 1],
-    isDesktop ? ["100vw", "min(100% - 2rem, 72rem)"] : ["100vw", "14rem"],
-  );
-  const borderRadius = useTransform(
-    easedMorph,
-    [0, 1],
-    isDesktop ? ["0rem", "1.25rem"] : ["0rem", "9999px"],
-  );
-  const paddingX = useTransform(easedMorph, [0, 1], ["0rem", "0.875rem"]);
-  const backdropBlur = useTransform(easedMorph, [0, 1], ["20px", "24px"]);
-  const shadowOpacity = useTransform(easedMorph, [0, 1], [0.15, 0.35]);
+
+  const width = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) => {
+    const compact = isDesktop ? 8.5 : 10.5;
+
+    if (scroll < 1) {
+      return `clamp(${compact}rem, calc(100vw * ${1 - scroll}), 100vw)`;
+    }
+
+    if (isDesktop) {
+      if (hover <= 0) return `${compact}rem`;
+      if (hover >= 1) return "min(calc(100vw - 2rem), 72rem)";
+      return `max(${compact}rem, calc(${compact}rem + (min(calc(100vw - 2rem), 72rem) - ${compact}rem) * ${hover}))`;
+    }
+
+    return lerpRem(compact, 14, hover);
+  });
+
+  const borderRadius = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) => {
+    if (scroll < 1) {
+      if (scroll <= 0) return "0rem";
+      return `${scroll * 9999}px`;
+    }
+
+    if (!isDesktop) return "9999px";
+
+    const radiusPx = 9999 + hover * (20 - 9999);
+    return `${radiusPx}px`;
+  });
+
+  const paddingX = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) => {
+    const compact = 0.625;
+    const expanded = 0.875;
+    if (scroll < 1) return lerpRem(0, compact, scroll);
+    return lerpRem(compact, expanded, hover);
+  });
+
+  const backdropBlur = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) => {
+    const full = 20;
+    const compact = 22;
+    const expanded = 24;
+    if (scroll < 1) return `${full + (compact - full) * scroll}px`;
+    return `${compact + (expanded - compact) * hover}px`;
+  });
+
+  const shadowOpacity = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) => {
+    const full = 0.15;
+    const compact = 0.28;
+    const expanded = 0.35;
+    if (scroll < 1) return full + (compact - full) * scroll;
+    return compact + (expanded - compact) * hover;
+  });
+
   const boxShadow = useTransform(shadowOpacity, (o: number) =>
     `0 8px 32px rgba(0, 0, 0, ${o}), 0 0 0 1px rgba(255, 255, 255, ${o * 0.25})`,
   );
   const backdropFilter = useTransform(backdropBlur, (b: string) => `blur(${b}) saturate(160%)`);
-  const background = useTransform(
-    easedMorph,
-    [0, 1],
-    ["rgba(10, 22, 40, 0.55)", "rgba(10, 22, 40, 0.82)"],
-  );
+
+  const background = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) => {
+    const full = 0.55;
+    const compact = 0.78;
+    const expanded = 0.82;
+    if (scroll < 1) {
+      const alpha = full + (compact - full) * scroll;
+      return `rgba(10, 22, 40, ${alpha})`;
+    }
+    const alpha = compact + (expanded - compact) * hover;
+    return `rgba(10, 22, 40, ${alpha})`;
+  });
+
   const spacerHeight = useTransform(
     [islandHeight, top],
     ([height, offsetTop]) => `calc(${height} + ${offsetTop})`,
   );
-  const logoScale = useTransform(easedMorph, [0, 1], [1, 0.82]);
-  const mapnaLabelOpacity = useTransform(easedMorph, [0.45, 0.9], [0, 1]);
+
+  const logoHeight = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) => {
+    const full = 2.5;
+    const compact = 1.125;
+    if (scroll < 0.98) return `${full}rem`;
+    if (scroll < 1) return lerpRem(full, compact, (scroll - 0.98) / 0.02);
+    return lerpRem(compact, full, hover);
+  });
+
+  const showChrome = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) => {
+    if (scroll < 0.85) return 1;
+    if (scroll < 1) return clamp01(1 - (scroll - 0.85) / 0.15);
+    return clamp01(hover);
+  });
+  const chromeHidden = useTransform(showChrome, (value: number) => value <= 0.08);
+  const isCompactLogo = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) => {
+    if (scroll < 0.98) return false;
+    return hover < 0.98;
+  });
+  const chromePointerEvents = useTransform(showChrome, (value: number) =>
+    value > 0.35 ? "auto" : "none",
+  );
+  const navFlex = useTransform(showChrome, (value: number) =>
+    value > 0.2 ? "1 1 0%" : "0 0 auto",
+  );
+  const barJustify = useTransform(isCompactLogo, (compact: boolean) => {
+    if (!compact) return "flex-start";
+    return isDesktop ? "center" : "flex-start";
+  });
+  const innerPadding = useTransform(isCompactLogo, (compact: boolean) =>
+    compact ? "0.5rem" : "1.5rem",
+  );
+  const innerMaxWidth = useTransform(isCompactLogo, (compact: boolean) =>
+    compact ? "100%" : "80rem",
+  );
+  const chromePosition = useTransform(chromeHidden, (hidden: boolean) =>
+    hidden ? "absolute" : "relative",
+  );
+  const chromeSize = useTransform(chromeHidden, (hidden: boolean) => (hidden ? 0 : "auto"));
+  const logoSlotWidth = useTransform(isCompactLogo, (compact: boolean) =>
+    compact ? "100%" : "auto",
+  );
+
+  const mapnaLabelOpacity = useTransform([easedMorph, hoverProgress], ([scroll, hover]: number[]) => {
+    if (isDesktop) return 0;
+    if (scroll < 0.98) return 0;
+    return clamp01(hover);
+  });
+
+  const setIslandHover = useCallback(
+    (hovered: boolean) => {
+      hoverAnimRef.current?.stop();
+      if (!hovered && easedMorph.get() < 0.98) {
+        hoverProgress.set(0);
+        return;
+      }
+      hoverAnimRef.current = animate(hoverProgress, hovered ? 1 : 0, {
+        duration: ISLAND_HOVER_MS,
+        ease: ISLAND_EASE,
+      });
+    },
+    [easedMorph, hoverProgress],
+  );
+
+  useMotionValueEvent(easedMorph, "change", (value) => {
+    if (value < 0.98) {
+      hoverAnimRef.current?.stop();
+      hoverProgress.set(0);
+    }
+  });
 
   const islandStyle: MotionStyle = {
     width,
@@ -165,21 +295,57 @@ function NavIsland({ isDesktop }: NavIslandProps) {
         <motion.div
           className="site-header-island pointer-events-auto relative will-change-[width,height,transform,border-radius]"
           style={islandStyle}
+          onMouseEnter={() => setIslandHover(true)}
+          onMouseLeave={() => {
+            setIslandHover(false);
+            closeMenus();
+          }}
+          onFocusCapture={() => setIslandHover(true)}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+              setIslandHover(false);
+              closeMenus();
+            }
+          }}
         >
           <div className="site-header-bar">
-            <div className="container-content flex h-full items-center gap-6">
+            <motion.div
+              className="mx-auto flex h-full w-full min-w-0 items-center gap-6"
+              style={{
+                justifyContent: barJustify,
+                paddingInline: innerPadding,
+                maxWidth: innerMaxWidth,
+              }}
+            >
               <motion.a
                 href="/"
-                className="shrink-0"
+                className="flex min-w-0 shrink-0 items-center"
                 aria-label="MAPNA Group home"
-                style={isDesktop ? undefined : { scale: logoScale }}
+                style={{ width: logoSlotWidth as MotionStyle["width"] }}
               >
-                <MapnaLogo priority className={isDesktop ? undefined : "origin-left"} />
+                <motion.div
+                  className="flex max-w-full items-center justify-center overflow-hidden"
+                  style={{ height: logoHeight }}
+                >
+                  <MapnaLogo
+                    priority
+                    className="!h-full !max-h-full w-auto max-w-full object-contain object-center"
+                  />
+                </motion.div>
               </motion.a>
 
-              <nav
-                className="hidden min-w-0 flex-1 justify-center lg:flex"
+              <motion.nav
+                className="hidden min-w-0 justify-center lg:flex"
                 aria-label="Main navigation"
+                style={{
+                  opacity: showChrome,
+                  pointerEvents: chromePointerEvents,
+                  flex: navFlex,
+                  position: chromePosition,
+                  width: chromeSize,
+                  height: chromeSize,
+                  overflow: "hidden",
+                }}
               >
                 <ul className="flex items-center gap-7 xl:gap-9">
                   {NAV_ITEMS.map((item) => {
@@ -218,7 +384,7 @@ function NavIsland({ isDesktop }: NavIslandProps) {
                     );
                   })}
                 </ul>
-              </nav>
+              </motion.nav>
 
               {!isDesktop && (
                 <motion.span
@@ -230,10 +396,18 @@ function NavIsland({ isDesktop }: NavIslandProps) {
                 </motion.span>
               )}
 
-              <div className="ms-auto flex shrink-0 items-center gap-2 sm:gap-3 md:gap-4">
-                <div className="hidden lg:flex">
-                  <LocaleToggle locale={locale} onLocaleChange={setLocale} />
-                </div>
+              <motion.div
+                className="ms-auto hidden shrink-0 items-center gap-2 sm:gap-3 md:gap-4 lg:flex"
+                style={{
+                  opacity: showChrome,
+                  pointerEvents: chromePointerEvents,
+                  position: chromePosition,
+                  width: chromeSize,
+                  height: chromeSize,
+                  overflow: "hidden",
+                }}
+              >
+                <LocaleToggle locale={locale} onLocaleChange={setLocale} />
 
                 <button
                   type="button"
@@ -253,32 +427,32 @@ function NavIsland({ isDesktop }: NavIslandProps) {
                     <path d="m21 21-4.35-4.35" />
                   </svg>
                 </button>
+              </motion.div>
 
-                {!isDesktop && (
-                  <button
-                    type="button"
-                    className="site-nav-menu-toggle flex lg:hidden"
-                    aria-label="Open menu"
-                    aria-expanded={menuOpen}
-                    aria-controls="mobile-nav-drawer"
-                    onClick={() => setMenuOpen(true)}
+              {!isDesktop && (
+                <button
+                  type="button"
+                  className="site-nav-menu-toggle ms-auto flex lg:hidden"
+                  aria-label="Open menu"
+                  aria-expanded={menuOpen}
+                  aria-controls="mobile-nav-drawer"
+                  onClick={() => setMenuOpen(true)}
+                >
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    aria-hidden="true"
                   >
-                    <svg
-                      width="20"
-                      height="20"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M4 7h16M4 12h16M4 17h16" />
-                    </svg>
-                  </button>
-                )}
-              </div>
-            </div>
+                    <path d="M4 7h16M4 12h16M4 17h16" />
+                  </svg>
+                </button>
+              )}
+            </motion.div>
           </div>
 
           {activeMegaItem && (
