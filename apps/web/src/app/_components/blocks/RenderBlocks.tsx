@@ -6,6 +6,7 @@ import { LeadershipQuote } from "../LeadershipQuote";
 import { NewsGlassSlider } from "../NewsGlassSlider";
 import { StatsBar } from "../StatsBar";
 import { picsumUrl, resolveMediaUrl } from "@/lib/cms-media";
+import { HERO_POWERPLANT_IMAGE } from "@/lib/images";
 
 type RenderBlocksProps = {
   blocks: PageLayoutBlock[];
@@ -27,10 +28,7 @@ export function RenderBlocks({ blocks }: RenderBlocksProps) {
                 body={block.body ?? undefined}
                 ctaLabel={block.ctaLabel ?? undefined}
                 ctaHref={block.ctaUrl ?? undefined}
-                imageUrl={
-                  resolveMediaUrl(block.background) ??
-                  picsumUrl(block.imageSeed ?? "powerplant", 1920, 1080)
-                }
+                imageUrl={resolveMediaUrl(block.background) ?? HERO_POWERPLANT_IMAGE}
               />
             );
 

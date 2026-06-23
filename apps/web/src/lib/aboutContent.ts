@@ -1,10 +1,12 @@
+import { ABOUT_HERO_POWERPLANT_IMAGE } from "@/lib/images";
+
 export const ABOUT_HERO = {
   eyebrow: "About MAPNA Group",
   title: ["Get to", "Know", "MAPNA"],
   intro:
     "At MAPNA Group, we are a leading and diversified industrial group consisting of our parent company and 70 specialized subsidiaries.",
   cta: { label: "Subsidiaries", href: "/subsidiaries" },
-  backgroundImage: "https://picsum.photos/seed/powerplant/1920/1080",
+  backgroundImage: ABOUT_HERO_POWERPLANT_IMAGE,
   barImage: "https://picsum.photos/seed/globe-award/480/320",
 } as const;
 

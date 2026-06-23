@@ -6,7 +6,6 @@ export function AboutPioneerSection() {
 
   return (
     <section className="about-pioneer bg-white py-16 md:py-24">
-      <div className="about-pioneer-watermark" aria-hidden="true" />
       <div className="container-content relative z-10">
         <div className="about-section-title mb-14 md:mb-20">
           <h2 className="font-display text-[clamp(1.75rem,4vw,2.5rem)] font-extrabold uppercase tracking-tight text-accent">

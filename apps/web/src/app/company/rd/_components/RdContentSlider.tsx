@@ -203,7 +203,7 @@ export function RdContentSlider() {
             {RD_SLIDES.map((slide) => (
               <article
                 key={slide.id}
-                className="rd-slide-card grid gap-8 rounded-card border border-white/12 bg-white/95 p-6 shadow-card md:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(220px,320px)]"
+                className="rd-slide-card grid gap-8 rounded-card border border-white/12 bg-white/95 p-6 shadow-lg md:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(220px,320px)]"
               >
                 <div>
                   <h3 className="mb-6 font-display text-[clamp(1.25rem,2.5vw,1.75rem)] font-extrabold uppercase tracking-tight text-bg-dark">
@@ -331,7 +331,7 @@ export function RdContentSlider() {
                 aria-hidden={index !== activeIndex}
               >
                 <div className="rd-slide-card grid h-full gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(200px,280px)] lg:items-stretch lg:gap-8">
-                  <div className="rd-slide-copy scrollbar-mapna flex min-h-0 flex-col overflow-y-auto rounded-card border border-white/12 bg-white/95 p-6 shadow-card backdrop-blur-md md:p-8">
+                  <div className="rd-slide-copy scrollbar-mapna flex min-h-0 flex-col overflow-y-auto rounded-card border border-white/12 bg-white/95 p-6 shadow-lg backdrop-blur-md md:p-8">
                     <h3
                       id={`rd-slide-title-${slide.id}`}
                       className="rd-slide-heading mb-6 shrink-0 font-display text-[clamp(1.25rem,2.5vw,1.75rem)] font-extrabold uppercase tracking-tight text-bg-dark"
@@ -343,7 +343,7 @@ export function RdContentSlider() {
                     </div>
                   </div>
 
-                  <figure className="rd-slide-figure hidden shrink-0 overflow-hidden rounded-card border border-white/15 shadow-card lg:block">
+                  <figure className="rd-slide-figure hidden shrink-0 overflow-hidden rounded-card border border-white/15 shadow-lg lg:block">
                     <div className="relative h-full min-h-[280px]">
                       <Image
                         src={rdImageUrl(slide.imageSeed, 640, 800)}

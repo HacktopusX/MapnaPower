@@ -4,7 +4,6 @@ import { ContentBulletList } from "@/components/shared/ContentBulletList";
 export function AboutHonorsSection() {
   return (
     <section className="about-honors bg-bg-light py-16 md:py-24">
-      <div className="about-honors-watermark" aria-hidden="true" />
       <div className="container-content relative z-10">
         <div className="about-section-title mb-8">
           <h2 className="font-display text-[clamp(1.75rem,4vw,2.5rem)] font-extrabold uppercase tracking-tight text-accent">

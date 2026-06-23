@@ -42,7 +42,7 @@ export function ManagementBoardSection() {
           </div>
 
           <aside className="lg:pt-2">
-            <div className="management-cv-card rounded-card border border-bg-dark/10 bg-bg-light p-8 shadow-card">
+            <div className="management-cv-card rounded-card border border-bg-dark/10 bg-bg-light p-8 shadow-lg">
               <div
                 className="mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-accent/10 text-accent"
                 aria-hidden="true"
@@ -71,7 +71,7 @@ export function ManagementBoardSection() {
               <a
                 href={downloadCv.href}
                 download={downloadCv.fileName}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-card bg-accent px-6 py-3.5 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-accent/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-card bg-accent px-6 py-3.5 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"

@@ -7,6 +7,7 @@ const mapnaPreset = {
         "bg-dark": "#0A1628",
         "bg-light": "#F5F5F5",
         accent: "#C8102E",
+        "accent-hover": "#A50D26",
         "text-primary": "#FFFFFF",
         "text-on-light": "#1A1A1A",
         "text-muted": "#888888",
@@ -27,7 +28,9 @@ const mapnaPreset = {
         gutter: "32px",
       },
       borderRadius: {
-        card: "8px",
+        ui: "8px",
+        card: "12px",
+        pill: "9999px",
       },
       screens: {
         sm: "480px",
@@ -39,8 +42,9 @@ const mapnaPreset = {
         DEFAULT: "200ms",
       },
       boxShadow: {
+        sm: "0 4px 16px rgba(10, 22, 40, 0.08)",
+        lg: "0 12px 40px rgba(10, 22, 40, 0.14)",
         nav: "0 2px 20px rgba(0,0,0,0.4)",
-        card: "0 12px 32px rgba(200,16,46,0.15)",
       },
       animation: {
         "bounce-chevron": "bounce-chevron 2s ease-in-out infinite",

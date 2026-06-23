@@ -5,7 +5,7 @@ import { ABOUT_HERO } from "@/lib/aboutContent";
 export function AboutHero() {
   return (
     <section className="about-hero" aria-labelledby="about-hero-title">
-      <div className="about-hero-media" aria-hidden="true">
+      <div className="about-hero-media hero-cover-media" aria-hidden="true">
         <Image
           src={ABOUT_HERO.backgroundImage}
           alt=""
@@ -15,7 +15,6 @@ export function AboutHero() {
           sizes="100vw"
         />
         <div className="about-hero-overlay" />
-        <div className="about-hero-stripes" />
       </div>
 
       <div className="about-hero-stage">

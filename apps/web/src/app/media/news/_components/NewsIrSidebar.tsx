@@ -43,7 +43,7 @@ export function NewsIrSidebar() {
 
   return (
     <aside className="news-ir-sidebar" aria-label="Investor relations and top stories">
-      <div className="news-ir-block rounded-card border border-bg-dark/10 bg-white p-6 shadow-card">
+      <div className="news-ir-block rounded-card border border-bg-dark/10 bg-white p-6 shadow-lg">
         <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-accent">
           {IR_SIDEBAR.title}
         </h3>
@@ -58,7 +58,7 @@ export function NewsIrSidebar() {
         </ul>
       </div>
 
-      <div className="news-ir-block rounded-card border border-bg-dark/10 bg-white p-6 shadow-card">
+      <div className="news-ir-block rounded-card border border-bg-dark/10 bg-white p-6 shadow-lg">
         <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-bg-dark">
           {IR_SIDEBAR.topStoriesLabel}
         </h3>
@@ -79,7 +79,7 @@ export function NewsIrSidebar() {
         </ol>
       </div>
 
-      <div className="news-ir-block rounded-card border border-bg-dark/10 bg-white p-6 shadow-card">
+      <div className="news-ir-block rounded-card border border-bg-dark/10 bg-white p-6 shadow-lg">
         <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-bg-dark">
           Recent coverage map
         </h3>

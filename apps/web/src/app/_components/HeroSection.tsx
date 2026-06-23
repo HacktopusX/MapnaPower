@@ -1,13 +1,15 @@
 import Image from "next/image";
 import { Eyebrow } from "@mapna/ui";
 
+import { HERO_POWERPLANT_IMAGE } from "@/lib/images";
+
 const DEFAULTS = {
   eyebrow: "ENGINEERING PROGRESS",
   headline: "Empowering Tomorrow",
   body: "As an innovative and solution-oriented company, we are dedicated to enhancing the quality of life and fostering a better world through cutting-edge technologies and advanced engineering solutions.",
   ctaLabel: "Explore Our Work",
   ctaHref: "#fields",
-  imageUrl: "https://picsum.photos/seed/powerplant/1920/1080",
+  imageUrl: HERO_POWERPLANT_IMAGE,
 };
 
 export type HeroSectionProps = {
@@ -29,15 +31,16 @@ export function HeroSection({
 }: HeroSectionProps = {}) {
   return (
     <section className="relative h-screen min-h-[600px] w-full overflow-hidden">
-      {/* TODO: replace with real asset */}
-      <Image
-        src={imageUrl}
-        alt="Industrial power plant facility at dusk"
-        fill
-        priority
-        className="object-cover"
-        sizes="100vw"
-      />
+      <div className="hero-cover-media" aria-hidden="true">
+        <Image
+          src={imageUrl}
+          alt="Industrial power plant facility at dusk"
+          fill
+          priority
+          className="object-cover"
+          sizes="100vw"
+        />
+      </div>
       <div
         className="absolute inset-0"
         style={{

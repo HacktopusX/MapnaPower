@@ -25,7 +25,7 @@ export function NewsFeaturedSpotlight() {
           <span className="about-title-bar" aria-hidden="true" />
         </div>
 
-        <div className="news-spotlight-grid overflow-hidden rounded-card border border-bg-dark/10 bg-white shadow-card">
+        <div className="news-spotlight-grid overflow-hidden rounded-card border border-bg-dark/10 bg-white shadow-lg">
           <div className="news-spotlight-media relative min-h-[280px] md:min-h-[420px]">
             <Image
               src={newsImageUrl(article.imageSeed, 1200, 800)}

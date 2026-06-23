@@ -13,11 +13,20 @@
     --color-bg-dark: #0a1628;
     --color-bg-light: #f5f5f5;
     --color-accent: #c8102e;
+    --color-accent-hover: #a50d26;
+    --color-accent-muted: rgba(200, 16, 46, 0.08);
     --color-text-primary: #ffffff;
     --color-text-on-light: #1a1a1a;
     --color-text-muted: #888888;
     --color-nav-bg: rgba(10, 22, 40, 0.85);
     --color-divider: rgba(255, 255, 255, 0.12);
+
+    --radius-ui: 8px;
+    --radius-card: 12px;
+    --radius-pill: 9999px;
+
+    --shadow-sm: 0 4px 16px rgba(10, 22, 40, 0.08);
+    --shadow-lg: 0 12px 40px rgba(10, 22, 40, 0.14);
     --bp-sm: 480px;
     --bp-md: 768px;
     --bp-lg: 1024px;
@@ -86,11 +95,17 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center gap-2 rounded bg-accent px-8 py-3.5 text-[15px] font-semibold text-white transition-all duration-150 hover:-translate-y-0.5 hover:brightness-110;
+    @apply inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[15px] font-semibold text-white transition-all duration-150 hover:-translate-y-0.5;
+    border-radius: var(--radius-ui);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-accent-hover);
   }
 
   .btn-outline {
-    @apply inline-flex items-center gap-2 rounded border-2 border-accent bg-transparent px-8 py-3 text-[15px] font-semibold text-accent transition-all duration-200 hover:bg-accent hover:text-white;
+    @apply inline-flex items-center gap-2 border-2 border-accent bg-transparent px-8 py-3 text-[15px] font-semibold text-accent transition-all duration-200 hover:bg-accent hover:text-white;
+    border-radius: var(--radius-ui);
   }
 }
 
@@ -105,28 +120,8 @@ section.surface-light {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background-color: #ececee;
-  background-image: linear-gradient(
-    180deg,
-    #fafafa 0%,
-    #f7f7f8 38%,
-    #e4e5e8 46%,
-    #ebebed 54%,
-    #f2f2f4 62%,
-    #f8f8f9 100%
-  );
-}
-
-section.bg-bg-light {
-  background-image: linear-gradient(
-    180deg,
-    #f8f8f8 0%,
-    #f3f3f4 38%,
-    #e2e3e6 46%,
-    #ededf0 54%,
-    #f3f3f5 62%,
-    #f7f7f8 100%
-  );
+  background-color: #f3f3f4;
+  background-image: linear-gradient(180deg, #fafafa 0%, #f3f3f4 55%, #ececee 100%);
 }
 
 section.bg-white::before,
@@ -136,43 +131,13 @@ section.surface-light::before {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background:
-    linear-gradient(
-      172deg,
-      transparent 42%,
-      rgba(10, 22, 40, 0.055) 47.5%,
-      rgba(10, 22, 40, 0.11) 50%,
-      rgba(10, 22, 40, 0.05) 52.5%,
-      transparent 58%
-    ),
-    repeating-linear-gradient(
-      90deg,
-      transparent 0,
-      transparent 72px,
-      rgba(10, 22, 40, 0.022) 72px,
-      rgba(10, 22, 40, 0.022) 73px
-    ),
-    repeating-linear-gradient(
-      0deg,
-      transparent 0,
-      transparent 72px,
-      rgba(10, 22, 40, 0.018) 72px,
-      rgba(10, 22, 40, 0.018) 75px
-    );
-  pointer-events: none;
-}
-
-section.bg-white::after,
-section.bg-bg-light::after,
-section.surface-light::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  opacity: 0.28;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 220px 220px;
-  mix-blend-mode: multiply;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 72px,
+    rgba(10, 22, 40, 0.02) 72px,
+    rgba(10, 22, 40, 0.02) 73px
+  );
   pointer-events: none;
 }
 
@@ -187,38 +152,9 @@ section.surface-light > * {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background-color: #f6f6f7;
+  background-color: #f8f8f9;
   background-image: linear-gradient(180deg, #fcfcfc 0%, #f0f0f2 100%);
-}
-
-.surface-light-inset::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  opacity: 0.22;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-}
-
-.surface-light-inset::after {
-  content: "";
-  position: absolute;
-  inset-block: 0;
-  inset-inline-end: 0;
-  z-index: 0;
-  width: 38%;
-  background: repeating-linear-gradient(
-    -28deg,
-    transparent 0,
-    transparent 14px,
-    rgba(10, 22, 40, 0.035) 14px,
-    rgba(10, 22, 40, 0.035) 15px
-  );
-  mask-image: linear-gradient(to left, black 20%, transparent 100%);
-  pointer-events: none;
+  box-shadow: var(--shadow-lg);
 }
 
 .surface-light-inset > * {

@@ -16,7 +16,6 @@ export function NewsHeroSection() {
           sizes="100vw"
         />
         <div className="news-hero-overlay" />
-        <div className="news-hero-grid-lines" />
       </div>
 
       <div className="container-content news-hero-inner">

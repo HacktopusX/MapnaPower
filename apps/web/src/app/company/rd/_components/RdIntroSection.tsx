@@ -28,7 +28,7 @@ export function RdIntroSection() {
             <p className="max-w-3xl text-[15px] leading-[1.85] text-text-muted">{RD_INTRO.intro}</p>
           </div>
 
-          <figure className="rd-intro-figure overflow-hidden rounded-card border border-bg-dark/10 shadow-card">
+          <figure className="rd-intro-figure overflow-hidden rounded-card border border-bg-dark/10 shadow-lg">
             <div className="relative aspect-[4/3]">
               <Image
                 src={rdImageUrl(RD_INTRO.heroImageSeed, 840, 630)}
