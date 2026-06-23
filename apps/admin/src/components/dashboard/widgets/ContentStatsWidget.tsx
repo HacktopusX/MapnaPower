@@ -19,7 +19,7 @@ function StatItem({ label, value }: StatItemProps) {
 export default async function ContentStatsWidget({ req }: WidgetServerProps) {
   const { payload } = req;
 
-  const [publishedPages, draftPages, newsCount, mediaCount] = await Promise.all([
+  const [publishedPages, draftPages, newsCount, publicationsCount, mediaCount] = await Promise.all([
     payload.count({
       collection: "pages",
       where: { status: { equals: "published" } },
@@ -29,6 +29,7 @@ export default async function ContentStatsWidget({ req }: WidgetServerProps) {
       where: { status: { equals: "draft" } },
     }),
     payload.count({ collection: "news" }),
+    payload.count({ collection: "publications" }),
     payload.count({ collection: "media" }),
   ]);
 
@@ -38,6 +39,7 @@ export default async function ContentStatsWidget({ req }: WidgetServerProps) {
         <StatItem label="Published Pages" value={publishedPages.totalDocs} />
         <StatItem label="Draft Pages" value={draftPages.totalDocs} />
         <StatItem label="News Articles" value={newsCount.totalDocs} />
+        <StatItem label="Publications" value={publicationsCount.totalDocs} />
         <StatItem label="Media Assets" value={mediaCount.totalDocs} />
       </div>
     </MapnaWidgetCard>

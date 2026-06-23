@@ -14,6 +14,10 @@ export default async function QuickActionsWidget({ req }: WidgetServerProps) {
       label: "New Page",
     },
     {
+      href: formatAdminURL({ adminRoute, path: "/collections/publications/create" }),
+      label: "New Publication",
+    },
+    {
       href: formatAdminURL({ adminRoute, path: "/collections/media/create" }),
       label: "Upload Media",
     },

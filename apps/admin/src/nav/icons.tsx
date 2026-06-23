@@ -52,6 +52,15 @@ function NewsIcon() {
   );
 }
 
+function PublicationsIcon() {
+  return (
+    <svg {...iconProps}>
+      <path d="M6 4h9l3 3v13H6z" />
+      <path d="M15 4v3h3M8 12h8M8 15h5M8 18h6" />
+    </svg>
+  );
+}
+
 function MediaIcon() {
   return (
     <svg {...iconProps}>
@@ -105,6 +114,7 @@ const ICONS: Record<string, () => ReactNode> = {
   navigation: NavigationIcon,
   pages: PagesIcon,
   news: NewsIcon,
+  publications: PublicationsIcon,
   media: MediaIcon,
   users: UsersIcon,
   analytics: AnalyticsIcon,

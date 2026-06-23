@@ -3,7 +3,7 @@ import type { WidgetServerProps } from "payload";
 import { MapnaWidgetCard } from "@/components/dashboard/MapnaWidgetCard";
 
 type RecentItem = {
-  collection: "pages" | "news";
+  collection: "pages" | "news" | "publications";
   href: string;
   id: string;
   status: string;
@@ -19,7 +19,7 @@ function formatStatus(status: string | null | undefined): string {
 export default async function RecentContentWidget({ req }: WidgetServerProps) {
   const { payload } = req;
 
-  const [pages, news] = await Promise.all([
+  const [pages, news, publications] = await Promise.all([
     payload.find({
       collection: "pages",
       depth: 0,
@@ -28,6 +28,12 @@ export default async function RecentContentWidget({ req }: WidgetServerProps) {
     }),
     payload.find({
       collection: "news",
+      depth: 0,
+      limit: 5,
+      sort: "-updatedAt",
+    }),
+    payload.find({
+      collection: "publications",
       depth: 0,
       limit: 5,
       sort: "-updatedAt",
@@ -46,6 +52,14 @@ export default async function RecentContentWidget({ req }: WidgetServerProps) {
     ...news.docs.map((doc) => ({
       collection: "news" as const,
       href: `/admin/collections/news/${doc.id}`,
+      id: doc.id,
+      status: formatStatus(doc.status),
+      title: doc.title,
+      updatedAt: doc.updatedAt,
+    })),
+    ...publications.docs.map((doc) => ({
+      collection: "publications" as const,
+      href: `/admin/collections/publications/${doc.id}`,
       id: doc.id,
       status: formatStatus(doc.status),
       title: doc.title,

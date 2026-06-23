@@ -1,5 +1,7 @@
 import type { CollectionConfig } from "payload";
 
+import { ensureSingleFeaturedPublication } from "../hooks/ensureSingleFeaturedPublication";
+
 export const PUBLICATION_CATEGORIES = [
   { label: "Technology", value: "technology" },
   { label: "Engineering", value: "engineering" },
@@ -14,12 +16,22 @@ export const Publications: CollectionConfig = {
     useAsTitle: "title",
     group: "Content",
     defaultColumns: ["title", "category", "publishedAt", "status", "featured"],
+    components: {
+      views: {
+        list: {
+          Component: "@/components/views/publications/PublicationsDashboardView",
+        },
+      },
+    },
   },
   access: {
     read: ({ req }) => {
       if (req.user) return true;
       return { status: { equals: "published" } };
     },
+  },
+  hooks: {
+    beforeChange: [ensureSingleFeaturedPublication],
   },
   fields: [
     {
