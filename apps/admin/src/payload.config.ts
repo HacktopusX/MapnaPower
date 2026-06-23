@@ -9,12 +9,14 @@ import { pageBlocks } from "./blocks";
 import { Media } from "./collections/Media";
 import { News } from "./collections/News";
 import { Pages } from "./collections/Pages";
+import { Publications } from "./collections/Publications";
 import { Users } from "./collections/Users";
 import { defaultDashboardLayout } from "./dashboard/defaultLayout";
 import { Navigation } from "./globals/Navigation";
 import { seedHomePage } from "./seed/homePage";
 import { seedNavigation } from "./seed/navigation";
 import { seedNews } from "./seed/news";
+import { seedPublications } from "./seed/publications";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -98,13 +100,14 @@ export default buildConfig({
     },
   },
   blocks: pageBlocks,
-  collections: [Users, Media, Pages, News],
+  collections: [Users, Media, Pages, News, Publications],
   globals: [Navigation],
   editor: lexicalEditor(),
   onInit: async (payload) => {
     await seedHomePage(payload);
     await seedNavigation(payload);
     await seedNews(payload);
+    await seedPublications(payload);
   },
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: {

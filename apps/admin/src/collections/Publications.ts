@@ -1,0 +1,124 @@
+import type { CollectionConfig } from "payload";
+
+export const PUBLICATION_CATEGORIES = [
+  { label: "Technology", value: "technology" },
+  { label: "Engineering", value: "engineering" },
+  { label: "Sustainability", value: "sustainability" },
+  { label: "Research & Development", value: "research" },
+  { label: "Corporate", value: "corporate" },
+] as const;
+
+export const Publications: CollectionConfig = {
+  slug: "publications",
+  admin: {
+    useAsTitle: "title",
+    group: "Content",
+    defaultColumns: ["title", "category", "publishedAt", "status", "featured"],
+  },
+  access: {
+    read: ({ req }) => {
+      if (req.user) return true;
+      return { status: { equals: "published" } };
+    },
+  },
+  fields: [
+    {
+      name: "title",
+      type: "text",
+      required: true,
+    },
+    {
+      name: "slug",
+      type: "text",
+      required: true,
+      unique: true,
+    },
+    {
+      name: "category",
+      type: "select",
+      required: true,
+      options: [...PUBLICATION_CATEGORIES],
+    },
+    {
+      name: "tags",
+      type: "array",
+      labels: { singular: "Tag", plural: "Tags" },
+      fields: [
+        {
+          name: "label",
+          type: "text",
+          required: true,
+        },
+      ],
+    },
+    {
+      name: "authorName",
+      type: "text",
+      defaultValue: "MAPNA Group",
+      admin: {
+        description: "Display name shown on the public site.",
+      },
+    },
+    {
+      name: "publishedAt",
+      type: "date",
+      admin: {
+        date: {
+          pickerAppearance: "dayAndTime",
+        },
+      },
+    },
+    {
+      name: "featuredImage",
+      type: "upload",
+      relationTo: "media",
+    },
+    {
+      name: "excerpt",
+      type: "textarea",
+    },
+    {
+      name: "body",
+      type: "richText",
+    },
+    {
+      name: "readMinutes",
+      type: "number",
+      min: 1,
+      admin: {
+        description: "Estimated reading time in minutes.",
+      },
+    },
+    {
+      name: "featured",
+      type: "checkbox",
+      defaultValue: false,
+      admin: {
+        description: "Highlight as the featured publication on the listing page.",
+      },
+    },
+    {
+      name: "status",
+      type: "select",
+      defaultValue: "draft",
+      options: [
+        { label: "Draft", value: "draft" },
+        { label: "Published", value: "published" },
+      ],
+    },
+    {
+      name: "metaTitle",
+      type: "text",
+      admin: {
+        description: "SEO hook — deferred in MVP",
+      },
+    },
+    {
+      name: "metaDescription",
+      type: "textarea",
+      admin: {
+        description: "SEO hook — deferred in MVP",
+      },
+    },
+  ],
+};

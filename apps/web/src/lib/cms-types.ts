@@ -123,3 +123,18 @@ export type CmsNews = {
   featuredImage?: CmsMedia | string | null;
   status?: string | null;
 };
+
+export type CmsPublication = {
+  id: string;
+  title: string;
+  slug: string;
+  category: string;
+  publishedAt?: string | null;
+  excerpt?: string | null;
+  authorName?: string | null;
+  readMinutes?: number | null;
+  featured?: boolean | null;
+  featuredImage?: CmsMedia | string | null;
+  tags?: { label?: string | null; id?: string | null }[] | null;
+  status?: string | null;
+};

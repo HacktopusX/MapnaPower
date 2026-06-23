@@ -1,13 +1,13 @@
 import { unstable_noStore as noStore } from "next/cache";
 import { draftMode } from "next/headers";
 
-import type { CmsNews, CmsPage } from "./cms-types";
+import type { CmsNews, CmsPage, CmsPublication } from "./cms-types";
 import { cmsFetch } from "./cms-fetch";
 
 const PAYLOAD_URL = process.env.PAYLOAD_URL ?? "http://localhost:3001";
 const PAYLOAD_SECRET = process.env.PAYLOAD_SECRET;
 
-export type { CmsMedia, CmsNews, CmsPage } from "./cms-types";
+export type { CmsMedia, CmsNews, CmsPage, CmsPublication } from "./cms-types";
 export { picsumUrl } from "./images";
 export { resolveMediaUrl } from "./cms-media";
 
@@ -154,5 +154,61 @@ export async function getPublishedNewsArticles(): Promise<CmsNews[]> {
   } catch (error) {
     console.warn("[cms] News articles fetch error:", error);
     return [];
+  }
+}
+
+export async function getPublishedPublications(): Promise<CmsPublication[]> {
+  noStore();
+
+  const params = new URLSearchParams({
+    "where[status][equals]": "published",
+    sort: "-publishedAt",
+    depth: "1",
+    limit: "100",
+  });
+
+  try {
+    const res = await cmsFetch(`${PAYLOAD_URL}/api/publications?${params}`, {
+      cache: "no-store",
+    });
+
+    if (!res.ok) {
+      console.warn(`[cms] Failed to load publications: ${res.status} ${res.statusText}`);
+      return [];
+    }
+
+    const json = (await res.json()) as { docs?: CmsPublication[] };
+    return json.docs ?? [];
+  } catch (error) {
+    console.warn("[cms] Publications fetch error:", error);
+    return [];
+  }
+}
+
+export async function getPublicationBySlug(slug: string): Promise<CmsPublication | null> {
+  noStore();
+
+  const params = new URLSearchParams({
+    "where[slug][equals]": slug,
+    "where[status][equals]": "published",
+    depth: "1",
+    limit: "1",
+  });
+
+  try {
+    const res = await cmsFetch(`${PAYLOAD_URL}/api/publications?${params}`, {
+      cache: "no-store",
+    });
+
+    if (!res.ok) {
+      console.warn(`[cms] Failed to load publication: ${res.status} ${res.statusText}`);
+      return null;
+    }
+
+    const json = (await res.json()) as { docs?: CmsPublication[] };
+    return json.docs?.[0] ?? null;
+  } catch (error) {
+    console.warn("[cms] Publication fetch error:", error);
+    return null;
   }
 }

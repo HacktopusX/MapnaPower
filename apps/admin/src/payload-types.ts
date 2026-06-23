@@ -77,6 +77,7 @@ export interface Config {
     media: Media;
     pages: Page;
     news: News;
+    publications: Publication;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -88,6 +89,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     news: NewsSelect<false> | NewsSelect<true>;
+    publications: PublicationsSelect<false> | PublicationsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -356,6 +358,63 @@ export interface News {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "publications".
+ */
+export interface Publication {
+  id: string;
+  title: string;
+  slug: string;
+  category: 'technology' | 'engineering' | 'sustainability' | 'research' | 'corporate';
+  tags?:
+    | {
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Display name shown on the public site.
+   */
+  authorName?: string | null;
+  publishedAt?: string | null;
+  featuredImage?: (string | null) | Media;
+  excerpt?: string | null;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Estimated reading time in minutes.
+   */
+  readMinutes?: number | null;
+  /**
+   * Highlight as the featured publication on the listing page.
+   */
+  featured?: boolean | null;
+  status?: ('draft' | 'published') | null;
+  /**
+   * SEO hook — deferred in MVP
+   */
+  metaTitle?: string | null;
+  /**
+   * SEO hook — deferred in MVP
+   */
+  metaDescription?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -393,6 +452,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'news';
         value: string | News;
+      } | null)
+    | ({
+        relationTo: 'publications';
+        value: string | Publication;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -596,6 +659,33 @@ export interface NewsSelect<T extends boolean = true> {
   status?: T;
   breakingNewsOnToast?: T;
   toastTag?: T;
+  metaTitle?: T;
+  metaDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "publications_select".
+ */
+export interface PublicationsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  category?: T;
+  tags?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  authorName?: T;
+  publishedAt?: T;
+  featuredImage?: T;
+  excerpt?: T;
+  body?: T;
+  readMinutes?: T;
+  featured?: T;
+  status?: T;
   metaTitle?: T;
   metaDescription?: T;
   updatedAt?: T;
