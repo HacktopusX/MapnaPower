@@ -21,12 +21,7 @@ export function AnalyticsPeriodTabs({ activeDays, basePath }: AnalyticsPeriodTab
 
         if (active) {
           return (
-            <span
-              key={days}
-              className={className}
-              role="tab"
-              aria-selected
-            >
+            <span key={days} className={className} role="tab" aria-selected>
               {days}d
             </span>
           );

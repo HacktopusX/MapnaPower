@@ -78,7 +78,7 @@ export default buildConfig({
           Component: "@/components/auth/MapnaLoginView",
         },
         analytics: {
-          Component: "@/components/views/AnalyticsDashboardView",
+          Component: "@/components/views/analytics/AnalyticsDashboardView",
           path: "/analytics",
           exact: true,
           meta: {

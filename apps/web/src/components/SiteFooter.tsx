@@ -1,5 +1,7 @@
 import { MapnaLogo } from "@mapna/ui";
 
+import { FooterReveal } from "@/components/footer/FooterReveal";
+
 const COMPANY_LINKS = [
   "About",
   "Leadership",
@@ -49,10 +51,12 @@ const SOCIAL_ICONS = [
 
 export function SiteFooter() {
   return (
-    <footer id="contact" className="bg-bg-dark pb-10 pt-20">
-      <div className="container-content">
+    <footer id="contact" className="site-footer pb-10 pt-20">
+      <div className="site-footer-top-glow" aria-hidden="true" />
+
+      <div className="container-content relative z-[1]">
         <div className="grid grid-cols-1 gap-12 text-center md:grid-cols-2 md:text-start lg:grid-cols-4">
-          <div className="flex flex-col items-center md:items-start">
+          <FooterReveal className="flex flex-col items-center md:items-start" delay={0}>
             <MapnaLogo />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-text-muted">
               Engineering Progress. Empowering Tomorrow.
@@ -62,16 +66,16 @@ export function SiteFooter() {
                 <a
                   key={social.label}
                   href={social.href}
-                  className="text-white transition-colors hover:text-accent"
+                  className="site-footer-social text-white transition-all duration-300 hover:text-accent"
                   aria-label={social.label}
                 >
                   {social.icon}
                 </a>
               ))}
             </div>
-          </div>
+          </FooterReveal>
 
-          <div>
+          <FooterReveal delay={0.1}>
             <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">
               Company
             </h3>
@@ -80,16 +84,16 @@ export function SiteFooter() {
                 <li key={link}>
                   <a
                     href="#"
-                    className="text-sm text-text-muted transition-colors hover:text-accent"
+                    className="site-footer-link text-sm text-text-muted transition-all duration-300 hover:text-accent"
                   >
                     {link}
                   </a>
                 </li>
               ))}
             </ul>
-          </div>
+          </FooterReveal>
 
-          <div>
+          <FooterReveal delay={0.2}>
             <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">
               Business Units
             </h3>
@@ -98,16 +102,16 @@ export function SiteFooter() {
                 <li key={link}>
                   <a
                     href="#"
-                    className="text-sm text-text-muted transition-colors hover:text-accent"
+                    className="site-footer-link text-sm text-text-muted transition-all duration-300 hover:text-accent"
                   >
                     {link}
                   </a>
                 </li>
               ))}
             </ul>
-          </div>
+          </FooterReveal>
 
-          <div>
+          <FooterReveal delay={0.3}>
             <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">
               Contact
             </h3>
@@ -116,7 +120,7 @@ export function SiteFooter() {
               <p className="text-sm text-text-muted">+98 21 XXXXXXXX</p>
               <a
                 href="mailto:info@mapnagroup.com"
-                className="block text-sm text-text-muted transition-colors hover:text-accent"
+                className="site-footer-link block text-sm text-text-muted transition-all duration-300 hover:text-accent"
               >
                 info@mapnagroup.com
               </a>
@@ -125,7 +129,7 @@ export function SiteFooter() {
               <li>
                 <a
                   href="#careers"
-                  className="text-sm text-text-muted transition-colors hover:text-accent"
+                  className="site-footer-link text-sm text-text-muted transition-all duration-300 hover:text-accent"
                 >
                   Careers
                 </a>
@@ -133,28 +137,30 @@ export function SiteFooter() {
               <li>
                 <a
                   href="#subsidiaries"
-                  className="text-sm text-text-muted transition-colors hover:text-accent"
+                  className="site-footer-link text-sm text-text-muted transition-all duration-300 hover:text-accent"
                 >
                   Subsidiaries
                 </a>
               </li>
             </ul>
-          </div>
+          </FooterReveal>
         </div>
 
         <hr className="my-10 border-divider" />
 
-        <div className="flex flex-col items-center justify-between gap-4 text-[13px] text-text-muted md:flex-row">
-          <p>© 2024 MAPNA Group. All rights reserved.</p>
-          <div className="flex gap-6">
-            <a href="#" className="transition-colors hover:text-accent">
-              Privacy Policy
-            </a>
-            <a href="#" className="transition-colors hover:text-accent">
-              Terms of Use
-            </a>
+        <FooterReveal delay={0.35}>
+          <div className="flex flex-col items-center justify-between gap-4 text-[13px] text-text-muted md:flex-row">
+            <p>© 2024 MAPNA Group. All rights reserved.</p>
+            <div className="flex gap-6">
+              <a href="#" className="site-footer-link transition-all duration-300 hover:text-accent">
+                Privacy Policy
+              </a>
+              <a href="#" className="site-footer-link transition-all duration-300 hover:text-accent">
+                Terms of Use
+              </a>
+            </div>
           </div>
-        </div>
+        </FooterReveal>
       </div>
     </footer>
   );

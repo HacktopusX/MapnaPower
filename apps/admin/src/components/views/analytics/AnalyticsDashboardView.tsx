@@ -9,76 +9,16 @@ import {
   ReferrerShareChart,
   TopMetricsBarChart,
   TrafficTrendChart,
-} from "@/components/views/AnalyticsCharts";
-import { AnalyticsPeriodTabs, type PeriodDays } from "@/components/views/AnalyticsPeriodTabs";
+} from "@/components/views/analytics/components/AnalyticsCharts";
+import { AnalyticsPeriodTabs } from "@/components/views/analytics/components/AnalyticsPeriodTabs";
+import { AnalyticsKpiGrid } from "@/components/views/analytics/components/AnalyticsKpiGrid";
+import { parsePeriodDays } from "@/components/views/analytics/parsePeriodDays";
 import { canAccessAnalytics } from "@/lib/analyticsAccess";
 import {
-  formatDuration,
-  formatUmamiChange,
-  formatUmamiNumber,
   getAnalyticsDashboardData,
   getUmamiDashboardUrl,
   isUmamiConfigured,
-  type UmamiFullStats,
 } from "@/lib/umami";
-
-function parsePeriodDays(value: unknown): PeriodDays {
-  const n = Number(value);
-  if (n === 30 || n === 90) return n;
-  return 7;
-}
-
-type KpiCardProps = {
-  label: string;
-  value: string;
-  meta: string;
-};
-
-function KpiCard({ label, value, meta }: KpiCardProps) {
-  return (
-    <MapnaWidgetCard title={label} className="mapna-analytics__kpi">
-      <p className="mapna-widget__stat-value">{value}</p>
-      <p className="mapna-widget__stat-meta">{meta}</p>
-    </MapnaWidgetCard>
-  );
-}
-
-function KpiGrid({ stats }: { stats: UmamiFullStats }) {
-  return (
-    <div className="mapna-analytics__grid">
-      <KpiCard
-        label="Page Views"
-        value={formatUmamiNumber(stats.pageviews)}
-        meta={formatUmamiChange(stats.pageviewsChangePct)}
-      />
-      <KpiCard
-        label="Unique Visitors"
-        value={formatUmamiNumber(stats.visitors)}
-        meta={formatUmamiChange(stats.visitorsChangePct)}
-      />
-      <KpiCard
-        label="Visits"
-        value={formatUmamiNumber(stats.visits)}
-        meta={formatUmamiChange(stats.visitsChangePct)}
-      />
-      <KpiCard
-        label="Bounce Rate"
-        value={stats.bounceRatePct !== null ? `${stats.bounceRatePct}%` : "—"}
-        meta="Sessions with single page view"
-      />
-      <KpiCard
-        label="Avg. Time on Site"
-        value={formatDuration(stats.avgTimeOnSiteSec)}
-        meta="Per visit"
-      />
-      <KpiCard
-        label="Total Time"
-        value={formatDuration(stats.totaltime)}
-        meta="All sessions combined"
-      />
-    </div>
-  );
-}
 
 export default async function AnalyticsDashboardView({
   initPageResult,
@@ -189,7 +129,7 @@ export default async function AnalyticsDashboardView({
             </p>
           ) : (
             <>
-              <KpiGrid stats={data.stats} />
+              <AnalyticsKpiGrid stats={data.stats} />
 
               <MapnaWidgetCard title="Traffic Trend" className="mapna-analytics__panel mapna-analytics__panel--wide">
                 <TrafficTrendChart data={data.daily} />

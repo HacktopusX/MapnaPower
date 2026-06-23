@@ -12,7 +12,7 @@ export const News: CollectionConfig = {
     components: {
       views: {
         list: {
-          Component: "@/components/views/NewsDashboardView",
+          Component: "@/components/views/news/NewsDashboardView",
         },
       },
     },

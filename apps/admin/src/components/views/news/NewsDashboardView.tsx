@@ -3,31 +3,15 @@ import { formatAdminURL } from "payload/shared";
 import type { ListViewServerProps } from "payload";
 
 import { MapnaWidgetCard } from "@/components/dashboard/MapnaWidgetCard";
-import { NewsArticleTable } from "@/components/views/NewsArticleTable";
+import { NewsActiveList } from "@/components/views/news/components/NewsActiveList";
+import { NewsArticleTable } from "@/components/views/news/components/NewsArticleTable";
+import { NewsKpiGrid } from "@/components/views/news/components/NewsKpiGrid";
 import { getNewsDashboardData } from "@/lib/getNewsDashboardData";
 import { canAccessNews } from "@/lib/newsAccess";
 
 import "./news-dashboard.scss";
 
-type KpiCardProps = {
-  label: string;
-  value: string;
-  meta: string;
-};
-
-function KpiCard({ label, value, meta }: KpiCardProps) {
-  return (
-    <MapnaWidgetCard title={label} className="mapna-news__kpi">
-      <p className="mapna-widget__stat-value">{value}</p>
-      <p className="mapna-widget__stat-meta">{meta}</p>
-    </MapnaWidgetCard>
-  );
-}
-
-export default async function NewsDashboardView({
-  payload,
-  user,
-}: ListViewServerProps) {
+export default async function NewsDashboardView({ payload, user }: ListViewServerProps) {
   const adminRoute = payload.config.routes.admin;
   const webUrl = process.env.NEXT_PUBLIC_WEB_URL ?? "http://localhost:3000";
   const createPath = formatAdminURL({ adminRoute, path: "/collections/news/create" });
@@ -76,46 +60,15 @@ export default async function NewsDashboardView({
           </div>
         </header>
 
-        <div className="mapna-news__grid">
-          <KpiCard
-            label="On homepage"
-            value={`${data.activeCount} / ${data.maxSlots}`}
-            meta="Live in the bottom-right dock"
-          />
-          <KpiCard
-            label="Slots open"
-            value={String(data.slotsRemaining)}
-            meta={data.slotsRemaining === 0 ? "Turn one off to add another" : "Available to assign"}
-          />
-          <KpiCard
-            label="Published"
-            value={String(data.publishedCount)}
-            meta={`${data.articles.length} total articles`}
-          />
-        </div>
+        <NewsKpiGrid
+          activeCount={data.activeCount}
+          maxSlots={data.maxSlots}
+          slotsRemaining={data.slotsRemaining}
+          publishedCount={data.publishedCount}
+          articles={data.articles}
+        />
 
-        {data.activeArticles.length > 0 ? (
-          <MapnaWidgetCard title="Currently on homepage" className="mapna-news__panel">
-            <ol className="mapna-news__active-list">
-              {data.activeArticles.map((article, index) => (
-                <li key={article.id} className="mapna-news__active-item">
-                  <span className="mapna-news__active-rank">{index + 1}</span>
-                  <div>
-                    <p className="mapna-news__active-title">{article.title}</p>
-                    <p className="mapna-news__active-meta">
-                      {article.toastTag?.trim() || "Breaking News"}
-                      {article.status !== "published" ? " · draft — not visible publicly" : ""}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </MapnaWidgetCard>
-        ) : (
-          <p className="mapna-news__empty">
-            No articles on the homepage dock. Toggle an article below to feature it.
-          </p>
-        )}
+        <NewsActiveList articles={data.activeArticles} />
 
         <MapnaWidgetCard title="All articles" className="mapna-news__panel mapna-news__panel--wide">
           <p className="mapna-news__table-hint">
