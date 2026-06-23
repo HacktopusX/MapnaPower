@@ -6,7 +6,7 @@ import {
 } from "@/lib/seo";
 import { ManagementBoardSection } from "./_components/ManagementBoardSection";
 import { ManagementExecutiveSection } from "./_components/ManagementExecutiveSection";
-import { ManagementMembersSlider } from "./_components/ManagementMembersSlider";
+import { ManagementMembersGrid } from "./_components/ManagementMembersGrid";
 
 const PATH = "/company/management";
 const TITLE = "Management Team";
@@ -30,7 +30,7 @@ export default function ManagementPage() {
     <>
       <JsonLd data={pageSchema} />
       <ManagementBoardSection />
-      <ManagementMembersSlider />
+      <ManagementMembersGrid />
       <ManagementExecutiveSection />
     </>
   );

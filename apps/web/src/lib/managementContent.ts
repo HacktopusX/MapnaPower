@@ -1,5 +1,3 @@
-import { picsumUrl } from "./images";
-
 export const MANAGEMENT_INTRO = {
   eyebrow: "Company",
   title: "MAPNA Group — Management Team",
@@ -53,20 +51,6 @@ export const BOARD_MEMBERS = [
     role: "Board Member",
     imageSeed: "board-member-2",
     bio: "Advises on manufacturing capacity, supply-chain resilience, and technology localization programs.",
-  },
-  {
-    id: "member-3",
-    name: "Dr. Sara Ahmadi",
-    role: "Board Member",
-    imageSeed: "board-member-3",
-    bio: "Focuses on financial governance, risk frameworks, and investor-relations transparency.",
-  },
-  {
-    id: "member-4",
-    name: "Eng. Reza Hosseini",
-    role: "Board Member",
-    imageSeed: "board-member-4",
-    bio: "Contributes operational insight on rail mobility, electrification, and cross-division coordination.",
   },
 ] as const;
 
@@ -141,6 +125,14 @@ export const WORKING_GROUP = {
   ],
 } as const;
 
+const BOARD_MEMBER_PORTRAIT_IDS: Record<string, number> = {
+  "board-chairman": 12,
+  "board-vice-chair": 33,
+  "board-member-1": 45,
+  "board-member-2": 68,
+};
+
 export function memberImageUrl(seed: string) {
-  return picsumUrl(seed, 400, 500);
+  const portraitId = BOARD_MEMBER_PORTRAIT_IDS[seed] ?? 1;
+  return `https://i.pravatar.cc/480?img=${portraitId}`;
 }
