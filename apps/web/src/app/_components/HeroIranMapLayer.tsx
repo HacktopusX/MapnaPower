@@ -1,7 +1,8 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useState } from "react";
+import Image from "next/image";
+import type { MutableRefObject } from "react";
 
 import { toIranMapPercent } from "@/lib/iranMap";
 import type { HeroPowerPlant } from "@/lib/heroPowerPlants";
@@ -9,6 +10,16 @@ import type { HeroPowerPlant } from "@/lib/heroPowerPlants";
 function PlantTooltip({ plant }: { plant: HeroPowerPlant }) {
   return (
     <div className="hero-map-tooltip" role="tooltip">
+      <div className="hero-map-tooltip__media">
+        <Image
+          src={plant.imageUrl}
+          alt=""
+          width={1448}
+          height={1086}
+          className="hero-map-tooltip__image"
+          sizes="(min-width: 1024px) 168px, 140px"
+        />
+      </div>
       <p className="hero-map-tooltip__name">{plant.name}</p>
       <p className="hero-map-tooltip__location">{plant.location}</p>
       <dl className="hero-map-tooltip__stats">
@@ -31,17 +42,34 @@ function PlantTooltip({ plant }: { plant: HeroPowerPlant }) {
 
 type HeroIranMapLayerProps = {
   points: HeroPowerPlant[];
+  activeId: string | null;
+  onActiveIdChange: (id: string | null) => void;
+  pauseCycleRef?: MutableRefObject<boolean>;
+  clearOnLeave?: boolean;
 };
 
-export function HeroIranMapLayer({ points }: HeroIranMapLayerProps) {
+export function HeroIranMapLayer({
+  points,
+  activeId,
+  onActiveIdChange,
+  pauseCycleRef,
+  clearOnLeave = true,
+}: HeroIranMapLayerProps) {
   const prefersReducedMotion = useReducedMotion();
-  const [activeId, setActiveId] = useState<string | null>(null);
   const activePoint = points.find((point) => point.id === activeId) ?? null;
   const tooltipBelow = activePoint ? activePoint.y < 20 : false;
 
   const tooltipTransition = prefersReducedMotion
     ? { duration: 0 }
     : { duration: 0.22, ease: [0.22, 1, 0.36, 1] as const };
+
+  const pauseCycle = () => {
+    if (pauseCycleRef) pauseCycleRef.current = true;
+  };
+
+  const resumeCycle = () => {
+    if (pauseCycleRef) pauseCycleRef.current = false;
+  };
 
   return (
     <>
@@ -56,10 +84,22 @@ export function HeroIranMapLayer({ points }: HeroIranMapLayerProps) {
               className={`iran-map-interactive__hit${activeId === point.id ? " is-active" : ""}`}
               style={position}
               aria-label={`${point.name}, ${point.capacityMw} megawatts`}
-              onMouseEnter={() => setActiveId(point.id)}
-              onMouseLeave={() => setActiveId(null)}
-              onFocus={() => setActiveId(point.id)}
-              onBlur={() => setActiveId(null)}
+              onMouseEnter={() => {
+                pauseCycle();
+                onActiveIdChange(point.id);
+              }}
+              onMouseLeave={() => {
+                resumeCycle();
+                if (clearOnLeave) onActiveIdChange(null);
+              }}
+              onFocus={() => {
+                pauseCycle();
+                onActiveIdChange(point.id);
+              }}
+              onBlur={() => {
+                resumeCycle();
+                if (clearOnLeave) onActiveIdChange(null);
+              }}
             />
           );
         })}

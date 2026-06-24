@@ -60,7 +60,7 @@ export function HeroSection({
         </div>
 
         <div className="hero-map-panel">
-          <HeroMapPanel />
+          <HeroMapPanel autoCycle />
         </div>
       </div>
 

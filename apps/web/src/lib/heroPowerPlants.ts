@@ -1,4 +1,5 @@
 import { projectGeoToIranMap } from "@/lib/iranMap";
+import { RD_FACILITY_IMAGES } from "@/lib/images";
 
 export type HeroPowerPlant = {
   id: string;
@@ -7,12 +8,13 @@ export type HeroPowerPlant = {
   capacityMw: number;
   type: string;
   commissioned: string;
+  imageUrl: string;
   x: number;
   y: number;
 };
 
 const PLANT_LOCATIONS: Array<
-  Omit<HeroPowerPlant, "x" | "y"> & { lat: number; lng: number }
+  Omit<HeroPowerPlant, "x" | "y" | "imageUrl"> & { lat: number; lng: number }
 > = [
   {
     id: "khorramabad-ccpp",
@@ -97,8 +99,9 @@ const PLANT_LOCATIONS: Array<
 ];
 
 export const HERO_POWER_PLANTS: HeroPowerPlant[] = PLANT_LOCATIONS.map(
-  ({ lat, lng, ...plant }) => ({
+  ({ lat, lng, ...plant }, index) => ({
     ...plant,
+    imageUrl: RD_FACILITY_IMAGES[index % RD_FACILITY_IMAGES.length],
     ...projectGeoToIranMap(lat, lng),
   }),
 );

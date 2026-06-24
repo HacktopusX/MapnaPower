@@ -10,6 +10,7 @@ export type IranMapMarkerStyle = "news" | "hero";
 
 export type IranMapProps = {
   points?: IranMapPoint[];
+  activePointId?: string | null;
   variant?: IranMapVariant;
   markerStyle?: IranMapMarkerStyle;
   className?: string;
@@ -35,13 +36,13 @@ function NewsMarker({ point }: { point: IranMapPoint }) {
   );
 }
 
-function HeroMarker({ point }: { point: IranMapPoint }) {
+function HeroMarker({ point, isActive }: { point: IranMapPoint; isActive?: boolean }) {
   return (
-    <g className="iran-map__marker">
+    <g className={`iran-map__marker${isActive ? " is-active" : ""}`}>
       <circle
         cx={point.x}
         cy={point.y}
-        r="2.6"
+        r={isActive ? "3.6" : "2.6"}
         className="iran-map__ring"
         style={{ animationDelay: `${markerPulseDelay(point)}s` }}
       />
@@ -49,7 +50,7 @@ function HeroMarker({ point }: { point: IranMapPoint }) {
         className="iran-map__dot"
         cx={point.x}
         cy={point.y}
-        r="1.5"
+        r={isActive ? "2.1" : "1.5"}
         style={{ animationDelay: `${markerPulseDelay(point) + 0.12}s` }}
       />
     </g>
@@ -62,6 +63,7 @@ function markerPulseDelay(point: IranMapPoint) {
 
 export function IranMap({
   points = [],
+  activePointId = null,
   variant = "light",
   markerStyle = "news",
   className = "",
@@ -100,7 +102,7 @@ export function IranMap({
 
         {points.map((point) =>
           markerStyle === "hero" ? (
-            <HeroMarker key={point.id} point={point} />
+            <HeroMarker key={point.id} point={point} isActive={point.id === activePointId} />
           ) : (
             <NewsMarker key={point.id} point={point} />
           ),
