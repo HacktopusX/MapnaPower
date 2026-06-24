@@ -1,7 +1,6 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import Image from "next/image";
 import type { MutableRefObject } from "react";
 
 import { toIranMapPercent } from "@/lib/iranMap";
@@ -10,16 +9,6 @@ import type { HeroPowerPlant } from "@/lib/heroPowerPlants";
 function PlantTooltip({ plant }: { plant: HeroPowerPlant }) {
   return (
     <div className="hero-map-tooltip" role="tooltip">
-      <div className="hero-map-tooltip__media">
-        <Image
-          src={plant.imageUrl}
-          alt=""
-          width={1448}
-          height={1086}
-          className="hero-map-tooltip__image"
-          sizes="(min-width: 1024px) 168px, 140px"
-        />
-      </div>
       <p className="hero-map-tooltip__name">{plant.name}</p>
       <p className="hero-map-tooltip__location">{plant.location}</p>
       <dl className="hero-map-tooltip__stats">
