@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildNewsImageBySlug, resolveNewsFeaturedImageUrl } from "@/lib/cms-media";
 import { getFeaturedArticle, newsImageUrl } from "@/lib/newsContent";
@@ -48,7 +50,9 @@ export default async function NewsPage() {
       <NewsFeaturedSpotlight imageUrl={featuredImageUrl} />
       <NewsFeedSection imageBySlug={feedImageBySlug} />
       <NewsMilestoneTimeline />
-      <NewsLatestTicker />
+      <Suspense fallback={null}>
+        <NewsLatestTicker />
+      </Suspense>
     </>
   );
 }

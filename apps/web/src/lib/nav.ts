@@ -1,7 +1,10 @@
-import { unstable_noStore as noStore } from "next/cache";
+import { cache } from "react";
+import { cacheLife, cacheTag } from "next/cache";
+
+import { CMS_TAGS } from "@mapna/config/cms-cache-tags";
 
 import type { CmsMedia, CmsNavItem, CmsNavLink, CmsNavigation, CmsNavPageRef } from "./cms-types";
-import { cmsFetch } from "./cms-fetch";
+import { cmsFetchOrNull } from "./cms-fetch";
 import { resolveMediaUrl } from "./cms-media";
 import { DEFAULT_NAV_ITEMS, type FeaturedItem, type MegaMenuColumn, type NavItem, type NavLink } from "./navConfig";
 import { resolvePagePath } from "./pagePath";
@@ -136,23 +139,25 @@ export function transformNavigation(navigation: CmsNavigation | null | undefined
 }
 
 async function fetchNavigationFromCms(): Promise<CmsNavigation | null> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CMS_TAGS.navigation);
+
   const params = new URLSearchParams({ depth: "2" });
 
-  const res = await cmsFetch(`${PAYLOAD_URL}/api/globals/navigation?${params}`, {
-    cache: "no-store",
-  });
+  const res = await cmsFetchOrNull(`${PAYLOAD_URL}/api/globals/navigation?${params}`);
 
-  if (!res.ok) {
-    console.warn(`[cms] Failed to load navigation: ${res.status} ${res.statusText}`);
+  if (!res?.ok) {
+    if (res) {
+      console.warn(`[cms] Failed to load navigation: ${res.status} ${res.statusText}`);
+    }
     return null;
   }
 
   return (await res.json()) as CmsNavigation;
 }
 
-export async function getNavigationItems(): Promise<NavItem[]> {
-  noStore();
-
+async function resolveNavigationItems(): Promise<NavItem[]> {
   try {
     const navigation = await fetchNavigationFromCms();
     return transformNavigation(navigation);
@@ -161,3 +166,5 @@ export async function getNavigationItems(): Promise<NavItem[]> {
     return DEFAULT_NAV_ITEMS;
   }
 }
+
+export const getNavigationItems = cache(resolveNavigationItems);

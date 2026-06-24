@@ -1,8 +1,11 @@
-import { unstable_noStore as noStore } from "next/cache";
+import { cache } from "react";
+import { cacheLife, cacheTag, unstable_noStore as noStore } from "next/cache";
 import { draftMode } from "next/headers";
 
+import { CMS_TAGS } from "@mapna/config/cms-cache-tags";
+
 import type { CmsNews, CmsPage, CmsPublication } from "./cms-types";
-import { cmsFetch } from "./cms-fetch";
+import { cmsFetch, cmsFetchOrNull } from "./cms-fetch";
 
 const PAYLOAD_URL = process.env.PAYLOAD_URL ?? "http://localhost:3001";
 const PAYLOAD_SECRET = process.env.PAYLOAD_SECRET;
@@ -12,18 +15,22 @@ export { picsumUrl } from "./images";
 export { resolveMediaUrl } from "./cms-media";
 
 async function fetchPublishedHomePage(): Promise<CmsPage | null> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CMS_TAGS.page("home"));
+
   const params = new URLSearchParams({
     "where[slug][equals]": "home",
     depth: "2",
     limit: "1",
   });
 
-  const res = await cmsFetch(`${PAYLOAD_URL}/api/pages?${params}`, {
-    cache: "no-store",
-  });
+  const res = await cmsFetchOrNull(`${PAYLOAD_URL}/api/pages?${params}`);
 
-  if (!res.ok) {
-    console.warn(`[cms] Failed to load homepage: ${res.status} ${res.statusText}`);
+  if (!res?.ok) {
+    if (res) {
+      console.warn(`[cms] Failed to load homepage: ${res.status} ${res.statusText}`);
+    }
     return null;
   }
 
@@ -32,6 +39,8 @@ async function fetchPublishedHomePage(): Promise<CmsPage | null> {
 }
 
 async function fetchDraftHomePage(): Promise<CmsPage | null> {
+  noStore();
+
   if (!PAYLOAD_SECRET) {
     console.warn("[cms] PAYLOAD_SECRET is not set — draft preview unavailable.");
     return null;
@@ -55,8 +64,7 @@ async function fetchDraftHomePage(): Promise<CmsPage | null> {
   return json.doc ?? null;
 }
 
-export async function getHomePage(): Promise<CmsPage | null> {
-  noStore();
+async function resolveHomePage(): Promise<CmsPage | null> {
   const { isEnabled } = await draftMode();
 
   try {
@@ -70,10 +78,14 @@ export async function getHomePage(): Promise<CmsPage | null> {
   }
 }
 
+export const getHomePage = cache(resolveHomePage);
+
 export const MAX_BREAKING_NEWS_ON_TOAST = 3;
 
-export async function getBreakingNewsToasts(): Promise<CmsNews[]> {
-  noStore();
+async function fetchBreakingNewsToasts(): Promise<CmsNews[]> {
+  "use cache";
+  cacheLife({ stale: 30, revalidate: 60, expire: 300 });
+  cacheTag(CMS_TAGS.newsBreaking);
 
   const params = new URLSearchParams({
     "where[breakingNewsOnToast][equals]": "true",
@@ -84,16 +96,16 @@ export async function getBreakingNewsToasts(): Promise<CmsNews[]> {
   });
 
   try {
-    const res = await cmsFetch(`${PAYLOAD_URL}/api/news?${params}`, {
-      cache: "no-store",
-    });
+    const res = await cmsFetchOrNull(`${PAYLOAD_URL}/api/news?${params}`);
 
-    if (res.ok) {
+    if (res?.ok) {
       const json = (await res.json()) as { docs?: CmsNews[] };
       return json.docs ?? [];
     }
 
-    console.warn(`[cms] Failed to load breaking news toast: ${res.status} ${res.statusText}`);
+    if (res) {
+      console.warn(`[cms] Failed to load breaking news toast: ${res.status} ${res.statusText}`);
+    }
     return [];
   } catch (error) {
     console.warn("[cms] Breaking news toast fetch error:", error);
@@ -101,8 +113,12 @@ export async function getBreakingNewsToasts(): Promise<CmsNews[]> {
   }
 }
 
-export async function getNewsArticleBySlug(slug: string): Promise<CmsNews | null> {
-  noStore();
+export const getBreakingNewsToasts = cache(fetchBreakingNewsToasts);
+
+async function fetchNewsArticleBySlug(slug: string): Promise<CmsNews | null> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(CMS_TAGS.news, CMS_TAGS.newsSlug(slug));
 
   const params = new URLSearchParams({
     "where[slug][equals]": slug,
@@ -112,12 +128,12 @@ export async function getNewsArticleBySlug(slug: string): Promise<CmsNews | null
   });
 
   try {
-    const res = await cmsFetch(`${PAYLOAD_URL}/api/news?${params}`, {
-      cache: "no-store",
-    });
+    const res = await cmsFetchOrNull(`${PAYLOAD_URL}/api/news?${params}`);
 
-    if (!res.ok) {
-      console.warn(`[cms] Failed to load news article: ${res.status} ${res.statusText}`);
+    if (!res?.ok) {
+      if (res) {
+        console.warn(`[cms] Failed to load news article: ${res.status} ${res.statusText}`);
+      }
       return null;
     }
 
@@ -129,8 +145,12 @@ export async function getNewsArticleBySlug(slug: string): Promise<CmsNews | null
   }
 }
 
-export async function getPublishedNewsArticles(): Promise<CmsNews[]> {
-  noStore();
+export const getNewsArticleBySlug = cache(fetchNewsArticleBySlug);
+
+async function fetchPublishedNewsArticles(): Promise<CmsNews[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(CMS_TAGS.newsList, CMS_TAGS.news);
 
   const params = new URLSearchParams({
     "where[status][equals]": "published",
@@ -140,12 +160,12 @@ export async function getPublishedNewsArticles(): Promise<CmsNews[]> {
   });
 
   try {
-    const res = await cmsFetch(`${PAYLOAD_URL}/api/news?${params}`, {
-      cache: "no-store",
-    });
+    const res = await cmsFetchOrNull(`${PAYLOAD_URL}/api/news?${params}`);
 
-    if (!res.ok) {
-      console.warn(`[cms] Failed to load news articles: ${res.status} ${res.statusText}`);
+    if (!res?.ok) {
+      if (res) {
+        console.warn(`[cms] Failed to load news articles: ${res.status} ${res.statusText}`);
+      }
       return [];
     }
 
@@ -157,8 +177,12 @@ export async function getPublishedNewsArticles(): Promise<CmsNews[]> {
   }
 }
 
-export async function getPublishedPublications(): Promise<CmsPublication[]> {
-  noStore();
+export const getPublishedNewsArticles = cache(fetchPublishedNewsArticles);
+
+async function fetchPublishedPublications(): Promise<CmsPublication[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CMS_TAGS.publicationsList, CMS_TAGS.publications);
 
   const params = new URLSearchParams({
     "where[status][equals]": "published",
@@ -168,12 +192,12 @@ export async function getPublishedPublications(): Promise<CmsPublication[]> {
   });
 
   try {
-    const res = await cmsFetch(`${PAYLOAD_URL}/api/publications?${params}`, {
-      cache: "no-store",
-    });
+    const res = await cmsFetchOrNull(`${PAYLOAD_URL}/api/publications?${params}`);
 
-    if (!res.ok) {
-      console.warn(`[cms] Failed to load publications: ${res.status} ${res.statusText}`);
+    if (!res?.ok) {
+      if (res) {
+        console.warn(`[cms] Failed to load publications: ${res.status} ${res.statusText}`);
+      }
       return [];
     }
 
@@ -185,8 +209,12 @@ export async function getPublishedPublications(): Promise<CmsPublication[]> {
   }
 }
 
-export async function getPublicationBySlug(slug: string): Promise<CmsPublication | null> {
-  noStore();
+export const getPublishedPublications = cache(fetchPublishedPublications);
+
+async function fetchPublicationBySlug(slug: string): Promise<CmsPublication | null> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CMS_TAGS.publications, CMS_TAGS.publicationSlug(slug));
 
   const params = new URLSearchParams({
     "where[slug][equals]": slug,
@@ -196,12 +224,12 @@ export async function getPublicationBySlug(slug: string): Promise<CmsPublication
   });
 
   try {
-    const res = await cmsFetch(`${PAYLOAD_URL}/api/publications?${params}`, {
-      cache: "no-store",
-    });
+    const res = await cmsFetchOrNull(`${PAYLOAD_URL}/api/publications?${params}`);
 
-    if (!res.ok) {
-      console.warn(`[cms] Failed to load publication: ${res.status} ${res.statusText}`);
+    if (!res?.ok) {
+      if (res) {
+        console.warn(`[cms] Failed to load publication: ${res.status} ${res.statusText}`);
+      }
       return null;
     }
 
@@ -212,3 +240,5 @@ export async function getPublicationBySlug(slug: string): Promise<CmsPublication
     return null;
   }
 }
+
+export const getPublicationBySlug = cache(fetchPublicationBySlug);

@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import { draftMode } from "next/headers";
 
-import { RenderBlocks } from "@/app/_components/blocks/RenderBlocks";
-import { StaticHomeFallback } from "@/app/_components/blocks/StaticHomeFallback";
-import { LivePreviewBlocks } from "@/app/_components/LivePreviewBlocks";
+import HomePageContent from "./_components/HomePageContent";
 import { getHomePage } from "@/lib/payload";
 import {
   buildPageMetadata,
@@ -11,8 +8,6 @@ import {
   SITE_NAME,
   SITE_TAGLINE,
 } from "@/lib/seo";
-
-export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getHomePage();
@@ -30,31 +25,6 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function HomePage() {
-  const { isEnabled: isPreview } = await draftMode();
-  const page = await getHomePage();
-  const layout = page?.layout?.filter(Boolean) ?? [];
-  const fromCms = layout.length > 0;
-
-  return (
-    <>
-      {isPreview && (
-        <div className="flex items-center justify-center gap-3 bg-bg-dark px-4 py-2 text-center text-xs text-white">
-          <span>Live preview — changes appear as you edit</span>
-          <a href="/api/draft/disable" className="font-semibold text-accent underline">
-            Exit preview
-          </a>
-        </div>
-      )}
-      {fromCms ? (
-        isPreview && page ? (
-          <LivePreviewBlocks initialData={page} />
-        ) : (
-          <RenderBlocks blocks={layout} />
-        )
-      ) : (
-        <StaticHomeFallback />
-      )}
-    </>
-  );
+export default function HomePage() {
+  return <HomePageContent />;
 }

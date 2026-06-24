@@ -1,6 +1,10 @@
 import type { CollectionConfig } from "payload";
 
 import { limitBreakingNewsOnToast } from "../hooks/limitBreakingNewsOnToast";
+import {
+  revalidateWebCacheOnNewsChange,
+  revalidateWebCacheOnNewsDelete,
+} from "../hooks/revalidateWebCache";
 import { MAX_BREAKING_NEWS_ON_TOAST } from "../lib/breakingNewsLimit";
 
 export const News: CollectionConfig = {
@@ -25,6 +29,8 @@ export const News: CollectionConfig = {
   },
   hooks: {
     beforeChange: [limitBreakingNewsOnToast],
+    afterChange: [revalidateWebCacheOnNewsChange],
+    afterDelete: [revalidateWebCacheOnNewsDelete],
   },
   fields: [
     {

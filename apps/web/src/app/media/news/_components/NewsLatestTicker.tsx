@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { connection } from "next/server";
 
 import { ScrollReveal } from "@mapna/ui";
 
@@ -10,7 +11,9 @@ import {
   NEWS_ARTICLES,
 } from "@/lib/newsContent";
 
-export function NewsLatestTicker() {
+export async function NewsLatestTicker() {
+  await connection();
+
   const backgroundUrl = newsImageUrl("powerplant", 1920, 900);
   const items = getLatestTickerItems();
 

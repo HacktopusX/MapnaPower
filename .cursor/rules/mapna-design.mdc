@@ -1,0 +1,213 @@
+---
+description: >
+  MAPNA Group UI design system — tokens, typography, layout, components, and
+  motion. Derived from the live implementation in packages/ui and apps/web.
+globs:
+  - "apps/web/**"
+  - "apps/admin/**"
+  - "packages/ui/**"
+  - "packages/config/**"
+alwaysApply: false
+---
+
+# MAPNA Group — Design System
+
+Premium industrial conglomerate aesthetic: dark navy surfaces, crimson accent, glassmorphism nav, industrial light-section textures, uppercase Montserrat display type.
+
+**Source of truth (update code + this rule together):**
+
+| Layer | Path |
+|-------|------|
+| CSS variables + utilities | `packages/ui/src/globals.css` |
+| Tailwind preset | `packages/config/tailwind/mapna-preset.ts` |
+| Public layout CSS | `apps/web/src/styles/**` |
+| Admin tokens | `apps/admin/src/app/(payload)/custom.scss` |
+| Shared components | `packages/ui/src/components/*` |
+
+Do not invent colors, fonts, or spacing outside this system.
+
+---
+
+## 1. Color Tokens
+
+```css
+--color-bg-dark:      #0A1628;   /* header, hero, footer, stat bands */
+--color-bg-light:     #F5F5F5;   /* alternating light sections */
+--color-accent:       #C8102E;   /* CTAs, eyebrows, hover, badges */
+--color-accent-hover: #A50D26;
+--color-accent-muted: rgba(200, 16, 46, 0.08);
+--color-text-primary: #FFFFFF;   /* on dark */
+--color-text-on-light:#1A1A1A;   /* on light */
+--color-text-muted:   #888888;   /* meta, dates, secondary */
+--color-nav-bg:       rgba(10, 22, 40, 0.85);
+--color-divider:      rgba(255, 255, 255, 0.12);
+```
+
+**Tailwind aliases:** `bg-bg-dark`, `bg-bg-light`, `text-accent`, `text-text-muted`, `border-divider`.
+
+**Surface rules:**
+- Dark sections: `bg-bg-dark` + `text-text-primary`
+- Light sections: `bg-white`, `bg-bg-light`, or `.surface-light` — auto-applies industrial gradient + vertical pinstripe overlay (see `globals.css`)
+- Inset panels on light: `.surface-light-inset`
+- Hero/footer overlays: `rgba(10, 22, 40, 0.72–0.92)` diagonal gradients
+
+---
+
+## 2. Typography
+
+| Role | Font | Usage |
+|------|------|-------|
+| Display | Montserrat 800 (`font-display`) | H1–H2, section titles — **uppercase**, tight tracking |
+| Body | Inter (`font-body`) | Paragraphs, UI chrome, nav |
+| Persian | Vazirmatn (`font-fa`) | `[dir="rtl"]` body text |
+
+**Scale (use `clamp` for responsive headings):**
+
+```tsx
+// Hero H1
+className="font-display text-[clamp(48px,8vw,96px)] font-extrabold leading-[1.05] text-white"
+
+// Section H2 (light bg)
+className="font-display text-[clamp(1.75rem,4vw,2.75rem)] font-extrabold uppercase text-bg-dark"
+
+// Body copy
+className="text-[15px] leading-[1.85] text-text-muted"
+
+// Meta / dates
+className="text-[13px] text-text-muted"
+```
+
+**Eyebrow** — use `<Eyebrow>` from `@mapna/ui` or `.eyebrow` class:
+`13px`, semibold, uppercase, `tracking-[0.12em]`, `text-accent`.
+
+On dark heroes, eyebrows may use wider tracking (`0.2em–0.24em`) and white at 85% opacity.
+
+---
+
+## 3. Layout & Spacing
+
+| Token | Value |
+|-------|-------|
+| Content max-width | `1280px` (`max-w-content`, `.container-content`) |
+| Quote max-width | `1100px` (`max-w-quote`) |
+| Section padding | `clamp(80px, 10vw, 120px)` (`.section-padding`, `py-section`) |
+| Horizontal gutter | `24px` mobile / `32px` desktop (`px-6`, `gutter`) |
+| Breakpoints | `480 / 768 / 1024 / 1280` (`sm md lg xl`) |
+
+**Containers:** wrap page content in `.container-content` (`mx-auto max-w-content px-6`).
+
+**Section rhythm:** alternate dark (`bg-bg-dark`) and light (`bg-bg-light` / `surface-light`) bands. First content section after full-bleed hero uses extra top padding (`clamp(88px, 12vw, 128px)`).
+
+**Two-column editorial:** `about-two-col` grid — 1 col mobile, 2 col at `lg`. Intro sections may reverse column order on desktop.
+
+---
+
+## 4. Radius, Shadow, Motion
+
+| Token | Value |
+|-------|-------|
+| UI radius | `8px` (`rounded-ui`, `--radius-ui`) |
+| Card radius | `12px` (`rounded-card`) |
+| Pill | `9999px` (`rounded-pill`) |
+| Shadow sm | `0 4px 16px rgba(10, 22, 40, 0.08)` |
+| Shadow lg | `0 12px 40px rgba(10, 22, 40, 0.14)` |
+| Default transition | `200ms` |
+| Reveal ease | `cubic-bezier(0.16, 1, 0.3, 1)` |
+
+**Motion patterns:**
+- Scroll reveal: `.reveal` + `.is-visible` (translate Y + opacity, 600ms)
+- Footer blocks: `FooterReveal` — blur + fade on enter
+- Nav island: morphs full-width → compact pill on scroll; hover expands on desktop
+- Hero scroll cue: `animate-bounce-chevron`
+- Respect `prefers-reduced-motion` — disable decorative animation
+
+**Focus:** `outline: 2px solid var(--color-accent); outline-offset: 3px`
+
+---
+
+## 5. Core Components
+
+### Buttons
+
+```tsx
+// Primary CTA — crimson fill, slight lift on hover
+<a className="btn-primary">Label <span className="arrow">→</span></a>
+
+// Outline — accent border, fills on hover
+<a className="btn-outline">Label</a>
+```
+
+Flip `.arrow` horizontally in RTL (`[dir="rtl"] .arrow { transform: scaleX(-1) }`).
+
+### Navigation (`StickyNav`)
+
+- Fixed dynamic island: glass `rgba(10, 22, 40, 0.55–0.82)`, `backdrop-filter: blur(20–24px) saturate(160%)`
+- Top accent border: `2px solid var(--color-accent)`
+- Links: `13px`, medium weight, `letter-spacing: 0.04em`, white → accent on hover/active
+- Mega menu + mobile drawer: same dark glass treatment
+- Reference: `apps/web/src/styles/layout/header.css`, `StickyNav.tsx`
+
+### Hero (full-bleed)
+
+- `h-screen min-h-[600px]`, cover image with slight blur/scale
+- Dual gradient overlay (diagonal navy + bottom fade)
+- Grid: copy left, optional map/panel right at `lg`
+- H1 + eyebrow + body (`text-white/75`) + `btn-primary`
+- Reference: `hero.css`, `HeroSection.tsx`
+
+### Footer (`SiteFooter`)
+
+- `bg-bg-dark`, rounded top corners (`12px`), radial accent glow at top edge
+- 4-column grid at `lg`; column headings uppercase `14px` bold
+- Links: `text-text-muted` → `hover:text-accent` with subtle lift
+- Reference: `footer.css`, `SiteFooter.tsx`
+
+### Content accents
+
+- **Title bar:** `56×4px` crimson block under headings (`.about-title-bar`)
+- **Subsection hatch:** diagonal stripe fade (`.about-subsection-hatch`)
+- **Explore grid:** dark section + line-art SVG pattern; tiles with `border: 1px solid rgba(255,255,255,0.12)`; corner badges rotated 45°
+- **Stats band:** large display numbers on `bg-bg-dark`
+
+### CMS blocks (homepage)
+
+Match existing block shapes when rendering Payload content:
+
+| Block | Pattern |
+|-------|---------|
+| `hero` | Full-bleed hero — eyebrow, headline, body, CTA, background media |
+| `fieldsOfActivity` | Card grid with image + label |
+| `exploreGrid` | Dark tiled grid with optional badge |
+| `stats` | Value + suffix + label on dark band |
+| `leadershipQuote` | Pull quote on light surface, photo optional |
+
+---
+
+## 6. Admin CMS
+
+Reuse MAPNA tokens — do not introduce a separate palette.
+
+- Dark sidebar (`--mapna-bg-dark`), light workspace (`--mapna-bg-light`)
+- Accent for primary actions and errors: `#C8102E`
+- Compact density; same radius/shadow tokens prefixed `--mapna-*`
+- Reference: `apps/admin/src/app/(payload)/custom.scss`
+
+---
+
+## 7. i18n & RTL
+
+- Locales: EN (LTR) and FA (RTL)
+- Use logical properties: `start`/`end`, not `left`/`right`
+- RTL body switches to Vazirmatn
+- Flip directional arrows and chevrons in RTL
+
+---
+
+## 8. Agent Rules
+
+- Import shared UI from `@mapna/ui` (`Eyebrow`, `MapnaLogo`, `cn`) before creating one-offs
+- Extend `mapna-preset` / `globals.css` for new tokens — never hard-code hex in components
+- New public pages: `StickyNav` + `container-content` sections + `SiteFooter`
+- New section CSS: add under `apps/web/src/styles/` and import from `globals.css`
+- CMS-rendered content must inherit MAPNA tokens and block patterns above
+- Ask before inventing marketing copy not present in CMS seed data

@@ -2,8 +2,10 @@
   "name": "@mapna/config",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
   "exports": {
-    "./tailwind": "./tailwind/mapna-preset.ts"
+    "./tailwind": "./tailwind/mapna-preset.ts",
+    "./cms-cache-tags": "./cms-cache-tags.ts"
   },
   "devDependencies": {
     "tailwindcss": "^3.4.17"

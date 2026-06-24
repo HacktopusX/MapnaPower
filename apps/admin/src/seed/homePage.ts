@@ -1,5 +1,9 @@
 import type { Payload } from "payload";
 
+import type { Page } from "../payload-types";
+
+type HomeLayoutBlock = NonNullable<Page["layout"]>[number];
+
 const HOME_LAYOUT = [
   {
     blockType: "hero" as const,
@@ -69,12 +73,13 @@ const HOME_LAYOUT = [
     title: "President, MAPNA Group",
     imageSeed: "portrait",
   },
-];
+] satisfies HomeLayoutBlock[];
 
-function withoutNewsSlider(layout: unknown[]) {
-  return layout.filter(
-    (block) => !(block && typeof block === "object" && "blockType" in block && block.blockType === "newsSlider"),
-  );
+function withoutNewsSlider(layout: HomeLayoutBlock[]): HomeLayoutBlock[] {
+  return layout.filter((block) => {
+    const blockType = (block as { blockType?: string }).blockType;
+    return blockType !== "newsSlider";
+  });
 }
 
 export async function seedHomePage(payload: Payload): Promise<void> {
@@ -87,7 +92,7 @@ export async function seedHomePage(payload: Payload): Promise<void> {
 
   if (existing.docs.length > 0) {
     const page = existing.docs[0];
-    const layout = Array.isArray(page.layout) ? page.layout : [];
+    const layout = (Array.isArray(page.layout) ? page.layout : []) as HomeLayoutBlock[];
     const cleanedLayout = withoutNewsSlider(layout);
     const nextLayout = cleanedLayout.length > 0 ? cleanedLayout : HOME_LAYOUT;
 

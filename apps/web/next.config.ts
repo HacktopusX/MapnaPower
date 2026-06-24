@@ -30,7 +30,13 @@ const frameAncestors = isDev
   ? `'self' ${payloadServerURL} http://localhost:3001 http://127.0.0.1:3001`
   : `'self' ${payloadServerURL}`;
 
+const cspHeader = {
+  key: "Content-Security-Policy",
+  value: `frame-ancestors ${frameAncestors}`,
+};
+
 const nextConfig: NextConfig = {
+  cacheComponents: true,
   transpilePackages: ["@mapna/ui"],
   webpack: (config) => {
     config.resolve.extensionAlias = {
@@ -42,15 +48,34 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/:path*",
+        source: "/_next/static/:path*",
         headers: [
+          cspHeader,
           {
-            key: "Content-Security-Policy",
-            value: `frame-ancestors ${frameAncestors}`,
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
           },
+        ],
+      },
+      {
+        source: "/api/draft/:path*",
+        headers: [
+          cspHeader,
           {
             key: "Cache-Control",
             value: "no-store, no-cache, must-revalidate",
+          },
+        ],
+      },
+      {
+        source: "/:path*",
+        headers: [
+          cspHeader,
+          {
+            key: "Cache-Control",
+            value: isDev
+              ? "no-store"
+              : "public, s-maxage=60, stale-while-revalidate=300",
           },
         ],
       },

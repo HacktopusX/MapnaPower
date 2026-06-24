@@ -17,6 +17,9 @@ importers:
 
   apps/admin:
     dependencies:
+      '@mapna/config':
+        specifier: workspace:*
+        version: link:../../packages/config
       '@payloadcms/db-mongodb':
         specifier: ^3.85.0
         version: 3.85.1(payload@3.85.0(graphql@16.14.0)(typescript@5.9.3))
@@ -75,6 +78,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@mapna/config':
+        specifier: workspace:*
+        version: link:../../packages/config
       '@mapna/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -97,9 +103,6 @@ importers:
         specifier: ^19.1.0
         version: 19.2.6(react@19.2.6)
     devDependencies:
-      '@mapna/config':
-        specifier: workspace:*
-        version: link:../../packages/config
       '@types/node':
         specifier: ^22.15.29
         version: 22.19.19

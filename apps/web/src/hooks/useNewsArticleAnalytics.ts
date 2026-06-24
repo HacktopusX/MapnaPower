@@ -12,7 +12,7 @@ type UseNewsArticleAnalyticsOptions = {
 
 export function useNewsArticleAnalytics({ slug, category }: UseNewsArticleAnalyticsOptions) {
   const viewTracked = useRef(false);
-  const startMs = useRef(Date.now());
+  const startMs = useRef(0);
   const maxScrollPct = useRef(0);
   const scrollMilestonesSent = useRef(new Set<number>());
   const engagementSent = useRef(false);
@@ -52,7 +52,7 @@ export function useNewsArticleAnalytics({ slug, category }: UseNewsArticleAnalyt
     };
 
     const sendEngagement = () => {
-      if (engagementSent.current) return;
+      if (engagementSent.current || startMs.current === 0) return;
 
       const dwellSec = Math.round((Date.now() - startMs.current) / 1000);
       if (dwellSec < MIN_DWELL_SEC) return;

@@ -1,6 +1,10 @@
 import type { CollectionConfig } from "payload";
 
 import { ensureSingleFeaturedPublication } from "../hooks/ensureSingleFeaturedPublication";
+import {
+  revalidateWebCacheOnPublicationChange,
+  revalidateWebCacheOnPublicationDelete,
+} from "../hooks/revalidateWebCache";
 
 export const PUBLICATION_CATEGORIES = [
   { label: "Technology", value: "technology" },
@@ -32,6 +36,8 @@ export const Publications: CollectionConfig = {
   },
   hooks: {
     beforeChange: [ensureSingleFeaturedPublication],
+    afterChange: [revalidateWebCacheOnPublicationChange],
+    afterDelete: [revalidateWebCacheOnPublicationDelete],
   },
   fields: [
     {

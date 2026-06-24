@@ -10,6 +10,7 @@ import {
   SITE_NAME,
   SITE_TAGLINE,
 } from "@/lib/seo";
+import { fontVariables } from "./fonts";
 import "@mapna/ui/globals.css";
 import "@mapna/ui/scrollbar.css";
 import "./globals.css";
@@ -39,7 +40,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" dir="ltr" suppressHydrationWarning>
+    <html lang="en" dir="ltr" className={fontVariables} suppressHydrationWarning>
       <body className="bg-bg-dark text-text-primary">
         <JsonLd data={siteSchema} />
         <LocaleProvider>

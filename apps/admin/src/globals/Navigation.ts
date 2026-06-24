@@ -1,6 +1,7 @@
 import type { GlobalConfig } from "payload";
 
 import { navLinkFields, topLevelLinkTargetFields } from "../fields/navLinkFields";
+import { revalidateWebCacheOnNavigationChange } from "../hooks/revalidateWebCacheOnNavigationChange";
 import { DEFAULT_NAVIGATION_ITEMS } from "../seed/defaultNavigation";
 
 const menuItemRowLabel = {
@@ -46,6 +47,9 @@ export const Navigation: GlobalConfig = {
   access: {
     read: () => true,
     update: ({ req }) => Boolean(req.user),
+  },
+  hooks: {
+    afterChange: [revalidateWebCacheOnNavigationChange],
   },
   fields: [
     {

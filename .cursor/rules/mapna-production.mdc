@@ -1,0 +1,109 @@
+---
+description: >
+  MAPNA CMS platform production scope — feature requirements, quality bar,
+  architecture principles, and agent instructions. Complements mapna-design.mdc.
+alwaysApply: true
+---
+
+# MAPNA CMS Platform — Production
+
+This project is a **MAPNA Group–themed content platform with an advanced admin CMS**,
+not a static marketing clone alone. Public pages follow `mapna-design.mdc`; admin and
+CMS surfaces reuse the same design tokens but optimize for density and workflow.
+
+All features ship **production-ready**: secure, tested, observable, and deployable.
+
+---
+
+## Feature Matrix
+
+| # | Feature | Status | Notes |
+|---|---------|--------|-------|
+| 1 | MAPNA public theme | **Required** | Follow `mapna-design.mdc` verbatim for public pages |
+| 2 | Advanced customizable admin CMS | **Required** | Dashboard widgets, role-based nav, configurable views |
+| 3 | Form builder + content creation | **Required** | Block-based forms; rich content editor |
+| 4 | Carousel / slide builder | **Required** | Reusable slide component; admin preview |
+| 5 | Video + image support | **Required** | Upload, optimize, alt text, poster frames for video |
+| 6 | SEO | **Required** | Meta tags, Open Graph, sitemap, structured data where applicable |
+| 7 | User management + granular access | **Required** | RBAC with resource-level permissions |
+| 8 | Auction pricing | **Required** | CMS-managed auctions: lots, bids, schedules, status |
+| 9 | Link shortening | **Required** | Short codes, redirects, click tracking |
+| 10 | Page view / engagement analytics | **Required** | Views, sessions, dwell time, top pages, referrers |
+
+---
+
+## Production Quality Bar
+
+- **Security**: Enforce RBAC on every API and admin route (default deny). No secrets in client bundles. Validate and sanitize all inputs.
+- **Reliability**: Graceful error handling, idempotent writes where applicable, audit trail on CMS entities and permission changes.
+- **Performance**: Server-side aggregation for analytics; optimized media; index searchable fields.
+- **Observability**: Structured logging for errors and critical business events; no PII in analytics events.
+- **Deployability**: Environment-based config; no `autoLogin` or dev-only shortcuts in production builds.
+
+---
+
+## Architecture Principles
+
+```
+Public site          Admin CMS              Shared services
+─────────────        ─────────────          ────────────────
+Themed pages    ←→   Content API       ←→   Auth / RBAC
+Form submissions     Media library          Analytics ingest
+Short-link redirects Form builder           Link resolver
+Auction listings     Slide/carousel editor  Auction engine
+```
+
+- **Monorepo layout**: `apps/web` (public), `apps/admin` (CMS), `packages/*` (shared UI, auth, db).
+- **API-first**: Admin and public consume the same backend; no admin-only business logic in the browser only.
+- **Extensible content model**: Pages, blocks, forms, slides, auctions, and short links are first-class entities.
+
+---
+
+## Key Specifications
+
+### SEO
+
+Implement `slug`, `metaTitle`, `metaDescription` on content entities. Render meta/OG tags on public pages. Generate sitemap. Add structured data where content type warrants it.
+
+### Permissions
+
+Roles (seed): `super_admin`, `editor`, `analyst`, `auction_manager`, `viewer`.
+
+| Resource | Actions |
+|----------|---------|
+| pages, news, slides | create, read, update, delete, publish |
+| forms | create, read, update, delete, view_submissions |
+| media | upload, read, delete |
+| users, roles | create, read, update, delete |
+| auctions | create, read, update, delete, manage_bids |
+| short_links | create, read, update, delete |
+| analytics | read, export |
+
+### Analytics
+
+Track on public site (privacy-conscious, no PII):
+
+- `page_view` — path, referrer, session id, locale
+- `engagement` — time on page, scroll depth
+
+Admin dashboard: total views, unique sessions, avg. time on page, top pages/referrers, daily chart, per short-link and auction breakdowns. Use daily rollups.
+
+---
+
+## Non-Goals
+
+- Multi-tenant / white-label hosting
+- Payment gateway integration for auctions (record bids only unless specified later)
+- Native mobile apps
+- Real-time collaborative editing
+
+---
+
+## Agent Instructions
+
+- Before adding UI, check `mapna-design.mdc` for public pages; admin uses compact layouts with **same color tokens**.
+- When a feature touches permissions, define the permission key and enforce server-side in the same PR.
+- Prefer reusable blocks/components over one-off pages.
+- Ship features complete — no "deferred" or placeholder-only implementations.
+- Ask before inventing copy, pricing rules, or auction legal flows not specified above.
+- Do not read or grep `node_modules`.

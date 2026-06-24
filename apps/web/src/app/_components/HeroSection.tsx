@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Eyebrow } from "@mapna/ui";
 
-import { HeroIranMap } from "./HeroIranMap";
+import { HeroMapPanel } from "./HeroMapPanel";
 import { HERO_POWERPLANT_IMAGE } from "@/lib/images";
 
 const DEFAULTS = {
@@ -60,8 +60,7 @@ export function HeroSection({
         </div>
 
         <div className="hero-map-panel">
-          <p className="hero-map-label">Power generation footprint</p>
-          <HeroIranMap />
+          <HeroMapPanel />
         </div>
       </div>
 

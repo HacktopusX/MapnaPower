@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import {
   createContext,
   useCallback,
@@ -10,7 +11,10 @@ import {
   type ReactNode,
 } from "react";
 
-import { NewsSearchPanel } from "./NewsSearchPanel";
+const NewsSearchPanel = dynamic(
+  () => import("./NewsSearchPanel").then((mod) => mod.NewsSearchPanel),
+  { ssr: false },
+);
 
 type NewsSearchContextValue = {
   isOpen: boolean;
@@ -48,7 +52,7 @@ export function NewsSearchProvider({ children }: { children: ReactNode }) {
   return (
     <NewsSearchContext.Provider value={value}>
       {children}
-      <NewsSearchPanel isOpen={isOpen} onClose={closeSearch} />
+      {isOpen ? <NewsSearchPanel isOpen={isOpen} onClose={closeSearch} /> : null}
     </NewsSearchContext.Provider>
   );
 }

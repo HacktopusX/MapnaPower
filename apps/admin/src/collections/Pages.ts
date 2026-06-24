@@ -1,6 +1,10 @@
 import type { CollectionConfig } from "payload";
 
 import { pageBlocks } from "../blocks";
+import {
+  revalidateWebCacheOnPageChange,
+  revalidateWebCacheOnPageDelete,
+} from "../hooks/revalidateWebCache";
 import { buildPagePreviewUrl } from "../lib/previewUrl";
 
 export const Pages: CollectionConfig = {
@@ -33,6 +37,10 @@ export const Pages: CollectionConfig = {
       if (req.user) return true;
       return { _status: { equals: "published" } };
     },
+  },
+  hooks: {
+    afterChange: [revalidateWebCacheOnPageChange],
+    afterDelete: [revalidateWebCacheOnPageDelete],
   },
   fields: [
     {
