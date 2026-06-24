@@ -1,11 +1,7 @@
 "use client";
 
-import { HeroMapPanel } from "@/app/_components/HeroMapPanel";
-import {
-  RD_FACILITY_PLANTS,
-  RD_GOTO_SLIDE_EVENT,
-  RD_SLIDES,
-} from "@/lib/content/company/rd";
+import { RdFacilityMap } from "./RdFacilityMap";
+import { RD_GOTO_SLIDE_EVENT, RD_SLIDES } from "@/lib/content/company/rd";
 
 function gotoFacilitySlide(index: number) {
   window.dispatchEvent(
@@ -43,11 +39,7 @@ export function RdMapSection() {
 
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(260px,340px)] lg:items-start">
           <div className="rd-map-panel rounded-card border border-bg-dark/10 bg-bg-dark p-4 shadow-lg md:p-6">
-            <HeroMapPanel
-              points={RD_FACILITY_PLANTS}
-              label="Facility footprint"
-              fillId="rd-iran-map-fill"
-            />
+            <RdFacilityMap />
           </div>
 
           <div className="rd-facility-index">

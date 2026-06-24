@@ -98,9 +98,8 @@ export function HeroIranMapLayer({
         {activePoint ? (
           <div
             key={activePoint.id}
-            className={`iran-map-interactive__tooltip-anchor${
-              tooltipBelow ? " iran-map-interactive__tooltip-anchor--below" : ""
-            }`}
+            className={`iran-map-interactive__tooltip-anchor${tooltipBelow ? " iran-map-interactive__tooltip-anchor--below" : ""
+              }`}
             style={toIranMapPercent(activePoint)}
           >
             <motion.div

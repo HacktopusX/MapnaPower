@@ -414,3 +414,77 @@
 .rd-slider-dot {
   line-height: 1;
 }
+
+/* RD map — image tooltips (RD page only) */
+.rd-map-tooltip-anchor {
+  min-width: 9rem;
+  max-width: 10.5rem;
+  width: min(10.5rem, 30vw);
+}
+
+.rd-map-tooltip {
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-card, 12px);
+  background: rgba(10, 22, 40, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.rd-map-tooltip__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-card, 12px) var(--radius-card, 12px) 0 0;
+}
+
+.rd-map-tooltip__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rd-map-tooltip__name {
+  margin: 0;
+  padding: 0.625rem 0.75rem 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.rd-map-tooltip__location {
+  margin: 0.2rem 0 0;
+  padding: 0 0.75rem 0.5rem;
+  font-size: 0.6875rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.rd-map-tooltip__stats {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0 0.75rem 0.625rem;
+}
+
+.rd-map-tooltip__stats div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.6875rem;
+}
+
+.rd-map-tooltip__stats dt {
+  color: rgba(255, 255, 255, 0.55);
+  font-weight: 500;
+}
+
+.rd-map-tooltip__stats dd {
+  margin: 0;
+  font-weight: 600;
+  color: #fff;
+  text-align: end;
+}

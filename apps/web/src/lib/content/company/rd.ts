@@ -209,6 +209,16 @@ export const RD_FACILITY_PLANTS: HeroPowerPlant[] = HERO_POWER_PLANTS.filter((pl
   RD_SLIDES.some((slide) => slide.mapPlantId === plant.id),
 );
 
+export type RdFacilityMapPlant = HeroPowerPlant & { imageUrl: string };
+
+export const RD_FACILITY_MAP_PLANTS: RdFacilityMapPlant[] = RD_FACILITY_PLANTS.map((plant) => {
+  const slide = RD_SLIDES.find((item) => item.mapPlantId === plant.id);
+  return {
+    ...plant,
+    imageUrl: slide?.image ?? HERO_POWERPLANT_IMAGE,
+  };
+});
+
 export function getRdSlideIndexByPlantId(plantId: string): number {
   return RD_SLIDES.findIndex((slide) => slide.mapPlantId === plantId);
 }
