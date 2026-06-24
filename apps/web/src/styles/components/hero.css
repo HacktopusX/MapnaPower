@@ -113,16 +113,6 @@
   animation: iran-map-ring-pulse 2.6s ease-in-out infinite;
 }
 
-.iran-map__marker.is-active .iran-map__dot {
-  fill: #fff;
-  animation: iran-map-dot-pulse-active 1.8s ease-in-out infinite;
-}
-
-.iran-map__marker.is-active .iran-map__ring {
-  stroke-opacity: 0.55;
-  animation: iran-map-ring-pulse-active 1.8s ease-in-out infinite;
-}
-
 @keyframes iran-map-dot-pulse {
   0%,
   100% {
@@ -144,30 +134,6 @@
   50% {
     transform: scale(1.28);
     stroke-opacity: 0.42;
-  }
-}
-
-@keyframes iran-map-dot-pulse-active {
-  0%,
-  100% {
-    transform: scale(0.96);
-  }
-
-  50% {
-    transform: scale(1.32);
-  }
-}
-
-@keyframes iran-map-ring-pulse-active {
-  0%,
-  100% {
-    transform: scale(0.9);
-    stroke-opacity: 0.45;
-  }
-
-  50% {
-    transform: scale(1.45);
-    stroke-opacity: 0.65;
   }
 }
 

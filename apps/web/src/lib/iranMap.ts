@@ -1,7 +1,6 @@
 /** Simplified Iran outline (Natural Earth 110m, Mercator fit to 100×72). */
 export const IRAN_MAP_VIEWBOX = "0 0 100 72";
 
-export const IRAN_MAP_WIDTH = 100;
 export const IRAN_MAP_HEIGHT = 72;
 
 export const IRAN_MAP_PATH =

@@ -12,7 +12,6 @@ export type IranMapProps = {
   points?: IranMapPoint[];
   variant?: IranMapVariant;
   markerStyle?: IranMapMarkerStyle;
-  activePointId?: string | null;
   className?: string;
   svgClassName?: string;
   ariaHidden?: boolean;
@@ -36,15 +35,9 @@ function NewsMarker({ point }: { point: IranMapPoint }) {
   );
 }
 
-function HeroMarker({
-  point,
-  isActive,
-}: {
-  point: IranMapPoint;
-  isActive: boolean;
-}) {
+function HeroMarker({ point }: { point: IranMapPoint }) {
   return (
-    <g className={`iran-map__marker${isActive ? " is-active" : ""}`}>
+    <g className="iran-map__marker">
       <circle
         cx={point.x}
         cy={point.y}
@@ -71,7 +64,6 @@ export function IranMap({
   points = [],
   variant = "light",
   markerStyle = "news",
-  activePointId = null,
   className = "",
   svgClassName = "",
   ariaHidden = true,
@@ -108,11 +100,7 @@ export function IranMap({
 
         {points.map((point) =>
           markerStyle === "hero" ? (
-            <HeroMarker
-              key={point.id}
-              point={point}
-              isActive={activePointId === point.id}
-            />
+            <HeroMarker key={point.id} point={point} />
           ) : (
             <NewsMarker key={point.id} point={point} />
           ),

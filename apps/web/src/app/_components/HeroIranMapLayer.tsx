@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 
-import { toIranMapPercent, type IranMapPoint } from "@/lib/iranMap";
+import { toIranMapPercent } from "@/lib/iranMap";
 import type { HeroPowerPlant } from "@/lib/heroPowerPlants";
 
 function PlantTooltip({ plant }: { plant: HeroPowerPlant }) {
