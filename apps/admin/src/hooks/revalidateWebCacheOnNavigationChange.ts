@@ -1,8 +1,10 @@
 import type { GlobalAfterChangeHook } from "payload";
 
-import { CMS_TAGS, queueRevalidateWebTags } from "../lib/revalidateWebCache";
+import { cmsTagsForAllLocales, CMS_TAGS } from "@mapna/config/cms-cache-tags";
+
+import { queueRevalidateWebTags } from "../lib/revalidateWebCache";
 
 export const revalidateWebCacheOnNavigationChange: GlobalAfterChangeHook = async ({ doc }) => {
-  queueRevalidateWebTags([CMS_TAGS.navigation]);
+  queueRevalidateWebTags(cmsTagsForAllLocales(CMS_TAGS.navigation()));
   return doc;
 };

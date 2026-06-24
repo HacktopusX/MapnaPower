@@ -3,7 +3,9 @@ import { cacheLife, cacheTag, unstable_noStore as noStore } from "next/cache";
 import { draftMode } from "next/headers";
 
 import { CMS_TAGS } from "@mapna/config/cms-cache-tags";
+import type { Locale } from "@mapna/config/i18n";
 
+import { cmsLocaleParams } from "./locale-params";
 import type { CmsNews, CmsPage, CmsPublication } from "./types";
 import { cmsFetch, cmsFetchOrNull } from "./fetch";
 
@@ -14,12 +16,12 @@ export type { CmsMedia, CmsNews, CmsPage, CmsPublication } from "./types";
 export { picsumUrl } from "../assets/images";
 export { resolveMediaUrl } from "./media";
 
-async function fetchPublishedHomePage(): Promise<CmsPage | null> {
+async function fetchPublishedHomePage(locale: Locale): Promise<CmsPage | null> {
   "use cache";
   cacheLife("hours");
-  cacheTag(CMS_TAGS.page("home"));
+  cacheTag(CMS_TAGS.page("home"), CMS_TAGS.page("home", locale));
 
-  const params = new URLSearchParams({
+  const params = cmsLocaleParams(locale, {
     "where[slug][equals]": "home",
     depth: "2",
     limit: "1",
@@ -38,7 +40,7 @@ async function fetchPublishedHomePage(): Promise<CmsPage | null> {
   return json.docs?.[0] ?? null;
 }
 
-async function fetchDraftHomePage(): Promise<CmsPage | null> {
+async function fetchDraftHomePage(locale: Locale): Promise<CmsPage | null> {
   noStore();
 
   if (!PAYLOAD_SECRET) {
@@ -49,6 +51,7 @@ async function fetchDraftHomePage(): Promise<CmsPage | null> {
   const params = new URLSearchParams({
     slug: "home",
     secret: PAYLOAD_SECRET,
+    locale,
   });
 
   const res = await cmsFetch(`${PAYLOAD_URL}/api/preview/page?${params}`, {
@@ -64,14 +67,14 @@ async function fetchDraftHomePage(): Promise<CmsPage | null> {
   return json.doc ?? null;
 }
 
-async function resolveHomePage(): Promise<CmsPage | null> {
+async function resolveHomePage(locale: Locale): Promise<CmsPage | null> {
   const { isEnabled } = await draftMode();
 
   try {
     if (isEnabled) {
-      return await fetchDraftHomePage();
+      return await fetchDraftHomePage(locale);
     }
-    return await fetchPublishedHomePage();
+    return await fetchPublishedHomePage(locale);
   } catch (error) {
     console.warn("[cms] Homepage fetch error:", error);
     return null;
@@ -82,12 +85,12 @@ export const getHomePage = cache(resolveHomePage);
 
 export const MAX_BREAKING_NEWS_ON_TOAST = 3;
 
-async function fetchBreakingNewsToasts(): Promise<CmsNews[]> {
+async function fetchBreakingNewsToasts(locale: Locale): Promise<CmsNews[]> {
   "use cache";
   cacheLife({ stale: 30, revalidate: 60, expire: 300 });
-  cacheTag(CMS_TAGS.newsBreaking);
+  cacheTag(CMS_TAGS.newsBreaking(), CMS_TAGS.newsBreaking(locale));
 
-  const params = new URLSearchParams({
+  const params = cmsLocaleParams(locale, {
     "where[breakingNewsOnToast][equals]": "true",
     "where[status][equals]": "published",
     sort: "-publishedAt",
@@ -115,12 +118,12 @@ async function fetchBreakingNewsToasts(): Promise<CmsNews[]> {
 
 export const getBreakingNewsToasts = cache(fetchBreakingNewsToasts);
 
-async function fetchNewsArticleBySlug(slug: string): Promise<CmsNews | null> {
+async function fetchNewsArticleBySlug(slug: string, locale: Locale): Promise<CmsNews | null> {
   "use cache";
   cacheLife("minutes");
-  cacheTag(CMS_TAGS.news, CMS_TAGS.newsSlug(slug));
+  cacheTag(CMS_TAGS.news(), CMS_TAGS.news(locale), CMS_TAGS.newsSlug(slug), CMS_TAGS.newsSlug(slug, locale));
 
-  const params = new URLSearchParams({
+  const params = cmsLocaleParams(locale, {
     "where[slug][equals]": slug,
     "where[status][equals]": "published",
     depth: "1",
@@ -147,12 +150,12 @@ async function fetchNewsArticleBySlug(slug: string): Promise<CmsNews | null> {
 
 export const getNewsArticleBySlug = cache(fetchNewsArticleBySlug);
 
-async function fetchPublishedNewsArticles(): Promise<CmsNews[]> {
+async function fetchPublishedNewsArticles(locale: Locale): Promise<CmsNews[]> {
   "use cache";
   cacheLife("minutes");
-  cacheTag(CMS_TAGS.newsList, CMS_TAGS.news);
+  cacheTag(CMS_TAGS.newsList(), CMS_TAGS.newsList(locale), CMS_TAGS.news(), CMS_TAGS.news(locale));
 
-  const params = new URLSearchParams({
+  const params = cmsLocaleParams(locale, {
     "where[status][equals]": "published",
     sort: "-publishedAt",
     depth: "1",
@@ -179,12 +182,17 @@ async function fetchPublishedNewsArticles(): Promise<CmsNews[]> {
 
 export const getPublishedNewsArticles = cache(fetchPublishedNewsArticles);
 
-async function fetchPublishedPublications(): Promise<CmsPublication[]> {
+async function fetchPublishedPublications(locale: Locale): Promise<CmsPublication[]> {
   "use cache";
   cacheLife("hours");
-  cacheTag(CMS_TAGS.publicationsList, CMS_TAGS.publications);
+  cacheTag(
+    CMS_TAGS.publicationsList(),
+    CMS_TAGS.publicationsList(locale),
+    CMS_TAGS.publications(),
+    CMS_TAGS.publications(locale),
+  );
 
-  const params = new URLSearchParams({
+  const params = cmsLocaleParams(locale, {
     "where[status][equals]": "published",
     sort: "-publishedAt",
     depth: "1",
@@ -211,12 +219,17 @@ async function fetchPublishedPublications(): Promise<CmsPublication[]> {
 
 export const getPublishedPublications = cache(fetchPublishedPublications);
 
-async function fetchPublicationBySlug(slug: string): Promise<CmsPublication | null> {
+async function fetchPublicationBySlug(slug: string, locale: Locale): Promise<CmsPublication | null> {
   "use cache";
   cacheLife("hours");
-  cacheTag(CMS_TAGS.publications, CMS_TAGS.publicationSlug(slug));
+  cacheTag(
+    CMS_TAGS.publications(),
+    CMS_TAGS.publications(locale),
+    CMS_TAGS.publicationSlug(slug),
+    CMS_TAGS.publicationSlug(slug, locale),
+  );
 
-  const params = new URLSearchParams({
+  const params = cmsLocaleParams(locale, {
     "where[slug][equals]": slug,
     "where[status][equals]": "published",
     depth: "1",

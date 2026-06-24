@@ -1,5 +1,14 @@
 import type { Metadata } from "next";
 
+import {
+  DEFAULT_LOCALE,
+  HREFLANG_BY_LOCALE,
+  LOCALES,
+  localizePath,
+  openGraphLocale,
+  type Locale,
+} from "@mapna/config/i18n";
+
 import type { NewsArticle } from "@/lib/content/media/news";
 import { newsImageUrl } from "@/lib/content/media/news";
 
@@ -23,6 +32,7 @@ type PageSeoInput = {
   title: string;
   description: string;
   path: string;
+  locale?: Locale;
   type?: "website" | "article";
   noIndex?: boolean;
   /** Bypass the root layout title template (e.g. homepage). */
@@ -38,6 +48,7 @@ export function buildPageMetadata({
   title,
   description,
   path,
+  locale = DEFAULT_LOCALE,
   type = "website",
   noIndex,
   absoluteTitle,
@@ -47,19 +58,23 @@ export function buildPageMetadata({
   section,
   tags,
 }: PageSeoInput): Metadata {
-  const canonical = absoluteUrl(path);
+  const canonicalPath = localizePath(path, locale);
+  const canonical = absoluteUrl(canonicalPath);
+  const languages = Object.fromEntries(
+    LOCALES.map((entry) => [HREFLANG_BY_LOCALE[entry], absoluteUrl(localizePath(path, entry))]),
+  );
 
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical },
+    alternates: { canonical, languages },
     openGraph: {
       title,
       description,
       url: canonical,
       siteName: SITE_NAME,
       type,
-      locale: "en_US",
+      locale: openGraphLocale(locale),
       ...(type === "article" && publishedTime
         ? {
             publishedTime,

@@ -47,6 +47,7 @@ export const Pages: CollectionConfig = {
       name: "title",
       type: "text",
       required: true,
+      localized: true,
     },
     {
       name: "slug",
@@ -60,6 +61,7 @@ export const Pages: CollectionConfig = {
     {
       name: "path",
       type: "text",
+      localized: true,
       admin: {
         description:
           "Public URL path (e.g. /company/about). Leave empty to use /{slug}; home uses /.",
@@ -78,6 +80,7 @@ export const Pages: CollectionConfig = {
     {
       name: "metaTitle",
       type: "text",
+      localized: true,
       admin: {
         description: "SEO hook — deferred in MVP",
       },
@@ -85,6 +88,7 @@ export const Pages: CollectionConfig = {
     {
       name: "metaDescription",
       type: "textarea",
+      localized: true,
       admin: {
         description: "SEO hook — deferred in MVP",
       },

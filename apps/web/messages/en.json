@@ -1,0 +1,167 @@
+{
+  "common": {
+    "skipToContent": "Skip to content",
+    "languageToggle": "Language toggle"
+  },
+  "nav": {
+    "chrome": {
+      "homeAria": "MAPNA Group home",
+      "mainNav": "Main navigation",
+      "searchAria": "Search news and articles",
+      "searchLabel": "Search news & articles",
+      "menuOpen": "Open menu",
+      "menuClose": "Close menu"
+    },
+    "items": {
+      "home": { "label": "Home" },
+      "contact": { "label": "Contact" },
+      "company": {
+        "label": "Company",
+        "sections": {
+          "getToKnow": "Get to Know MAPNA",
+          "research": "Research and Technology",
+          "society": "Society"
+        },
+        "links": {
+          "about": "About MAPNA",
+          "awards": "Awards & Honors",
+          "structure": "Organizational Structure",
+          "management": "Management Team",
+          "rd": "Research & Development",
+          "hse": "Health, Safety, Environment (HSE)",
+          "ethics": "Ethics, Values and Culture",
+          "social": "Social Responsibilities"
+        }
+      },
+      "businesses": {
+        "label": "Businesses",
+        "sections": {
+          "fields": "Fields of Activity",
+          "projects": "Projects",
+          "other": "Other",
+          "products": "Products"
+        },
+        "links": {
+          "powerWaterIndustry": "Power & Water Industry",
+          "oilGasIndustry": "Oil, Gas & Petrochemicals Industry",
+          "mobilityIndustry": "Mobility Industry",
+          "investmentMapna": "Investment in MAPNA",
+          "powerWater": "Power & Water",
+          "oilGas": "Oil, Gas & Petrochemicals",
+          "mobility": "Mobility",
+          "investment": "Investment",
+          "careers": "Careers",
+          "subsidiaries": "Subsidiaries"
+        },
+        "columns": {
+          "productsImageAlt": "Industrial turbine assembly at a MAPNA facility"
+        }
+      },
+      "media": {
+        "label": "Media",
+        "links": {
+          "news": "News",
+          "features": "Features",
+          "publications": "Publications"
+        },
+        "featured": {
+          "railwaysCeo": {
+            "title": "IR Railways CEO Highlights Joint Cooperation with MAPNA Group During Visit to MAPNA Locomotive Factory",
+            "imageAlt": "Meeting at MAPNA locomotive factory"
+          },
+          "khorramabad": {
+            "title": "MAPNA Group Receives FAC for Steam Unit of Khorramabad CCPP",
+            "imageAlt": "Khorramabad combined cycle power plant"
+          },
+          "sustainable": {
+            "title": "MAPNA's Model for Sustainable Development and Water Resource Management",
+            "imageAlt": "Water resource management infrastructure"
+          },
+          "mediaPresence": {
+            "title": "The End of 'Quiet' Approach: MAPNA's Transition to Proactive Media Presence",
+            "imageAlt": "Digital media and social platforms"
+          }
+        }
+      },
+      "shareholders": {
+        "label": "Shareholders",
+        "sections": {
+          "investorRelations": "Investor Relations",
+          "reports": "Reports",
+          "events": "Events"
+        },
+        "links": {
+          "stock": "Stock Information",
+          "reports": "Financial Reports",
+          "governance": "Corporate Governance",
+          "annualReports": "Annual Reports",
+          "quarterlyReports": "Quarterly Reports",
+          "presentations": "Investor Presentations",
+          "agm": "General Assembly",
+          "calendar": "Investor Calendar",
+          "contactIr": "Contact IR Team"
+        }
+      }
+    }
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "ENGINEERING PROGRESS",
+      "headline": "Empowering Tomorrow",
+      "body": "As an innovative and solution-oriented company, we are dedicated to enhancing the quality of life and fostering a better world through cutting-edge technologies and advanced engineering solutions.",
+      "ctaLabel": "Explore Our Work",
+      "imageAlt": "Industrial power plant facility at dusk",
+      "mapLabel": "Power generation footprint"
+    },
+    "fields": {
+      "title": "Fields of Activity",
+      "engineering": "Engineering",
+      "progress": "Progress",
+      "intro": "MAPNA plays a leading role in various industrial fields by utilizing its unparalleled engineering potential.",
+      "cards": [
+        { "label": "Power & Water", "href": "#power" },
+        { "label": "Oil, Gas & Petrochemicals", "href": "#oil-gas" },
+        { "label": "Mobility", "href": "#mobility" },
+        { "label": "Investment", "href": "#investment" }
+      ]
+    },
+    "explore": {
+      "tiles": [
+        {
+          "title": "Products",
+          "subtitle": "MAPNA's key products",
+          "href": "#products"
+        },
+        {
+          "title": "Projects",
+          "subtitle": "MAPNA's Achievements in Major Projects",
+          "href": "#projects",
+          "badge": "UPDATED"
+        },
+        {
+          "title": "Careers",
+          "subtitle": "Join the industry pioneers and contribute to the development of innovative projects.",
+          "href": "#careers"
+        },
+        {
+          "title": "Companies",
+          "subtitle": "Subsidiaries and Affiliates of MAPNA Group",
+          "href": "#subsidiaries"
+        }
+      ]
+    },
+    "stats": {
+      "items": [
+        { "value": 60000, "suffix": " MW", "label": "Electricity Generated" },
+        { "value": 30, "suffix": "+", "label": "Years of Operation" },
+        { "value": 15000, "suffix": "+", "label": "Team Members" },
+        { "value": 50, "suffix": "+", "label": "Projects in 20+ Countries" }
+      ]
+    },
+    "quote": {
+      "text": "Our mission is to develop projects that transcend time and geography, improving environmental, social, and economic conditions while paving the way for a sustainable future for generations to come.",
+      "name": "Mohammad Owliya",
+      "role": "President, MAPNA Group"
+    }
+  }
+}

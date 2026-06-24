@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import {
   animate,
   motion,
@@ -17,8 +18,9 @@ import { LocaleToggle } from "@/components/nav/LocaleToggle";
 import { MobileAccordionItem } from "@/components/nav/MobileAccordionItem";
 import { NavChevron } from "@/components/nav/NavChevron";
 import { useNewsSearch } from "@/components/search/NewsSearchProvider";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { DEFAULT_NAV_ITEMS, type NavItem } from "@/lib/navigation/config";
-import { useLocale } from "@/providers/LocaleProvider";
+import type { Locale } from "@mapna/config/i18n";
 
 const SCROLL_END = 220;
 const MEGA_MENU_SCROLL_LIMIT = SCROLL_END * 0.82;
@@ -71,8 +73,17 @@ interface NavIslandProps {
 }
 
 function NavIsland({ isDesktop, items }: NavIslandProps) {
-  const { locale, setLocale } = useLocale();
+  const locale = useLocale() as Locale;
+  const t = useTranslations("nav.chrome");
+  const router = useRouter();
+  const pathname = usePathname();
   const { openSearch } = useNewsSearch();
+  const onLocaleChange = useCallback(
+    (next: Locale) => {
+      router.replace(pathname, { locale: next });
+    },
+    [router, pathname],
+  );
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
@@ -362,26 +373,25 @@ function NavIsland({ isDesktop, items }: NavIslandProps) {
                 maxWidth: innerMaxWidth,
               }}
             >
-              <motion.a
+              <Link
                 href="/"
                 className="flex min-w-0 shrink-0 items-center"
-                aria-label="MAPNA Group home"
-                style={{ width: logoSlotWidth as MotionStyle["width"] }}
+                aria-label={t("homeAria")}
               >
                 <motion.div
                   className="flex max-w-full items-center justify-center overflow-hidden"
-                  style={{ height: logoHeight }}
+                  style={{ height: logoHeight, width: logoSlotWidth }}
                 >
                   <MapnaLogo
                     priority
                     className="!h-full !max-h-full w-auto max-w-full object-contain object-center"
                   />
                 </motion.div>
-              </motion.a>
+              </Link>
 
               <motion.nav
                 className="hidden min-w-0 justify-center lg:flex"
-                aria-label="Main navigation"
+                aria-label={t("mainNav")}
                 style={{
                   opacity: showChrome,
                   pointerEvents: chromePointerEvents,
@@ -397,9 +407,9 @@ function NavIsland({ isDesktop, items }: NavIslandProps) {
                     if (item.type === "link") {
                       return (
                         <li key={item.id}>
-                          <a href={item.href} className="site-nav-link whitespace-nowrap">
+                          <Link href={item.href} className="site-nav-link whitespace-nowrap">
                             {item.label}
-                          </a>
+                          </Link>
                         </li>
                       );
                     }
@@ -442,12 +452,12 @@ function NavIsland({ isDesktop, items }: NavIslandProps) {
                   overflow: "hidden",
                 }}
               >
-                <LocaleToggle locale={locale} onLocaleChange={setLocale} />
+                <LocaleToggle locale={locale} onLocaleChange={onLocaleChange} />
 
                 <button
                   type="button"
                   className="site-nav-search hidden sm:flex"
-                  aria-label="Search news and articles"
+                  aria-label={t("searchAria")}
                   onClick={openSearch}
                 >
                   <svg
@@ -469,7 +479,7 @@ function NavIsland({ isDesktop, items }: NavIslandProps) {
                 <button
                   type="button"
                   className="site-nav-menu-toggle relative z-10 ms-auto flex shrink-0 lg:hidden"
-                  aria-label={menuOpen ? "Close menu" : "Open menu"}
+                  aria-label={menuOpen ? t("menuClose") : t("menuOpen")}
                   aria-expanded={menuOpen}
                   aria-controls="mobile-nav-drawer"
                   onClick={() => setMenuOpen((open) => !open)}
@@ -505,7 +515,7 @@ function NavIsland({ isDesktop, items }: NavIslandProps) {
             <button
               type="button"
               className="absolute end-6 top-6 p-2 text-white"
-              aria-label="Close menu"
+              aria-label={t("menuClose")}
               onClick={() => setMenuOpen(false)}
             >
               <svg
@@ -521,7 +531,7 @@ function NavIsland({ isDesktop, items }: NavIslandProps) {
               </svg>
             </button>
 
-            <nav className="mobile-nav-content" aria-label="Main navigation">
+            <nav className="mobile-nav-content" aria-label={t("mainNav")}>
               {items.map((item) => (
                 <MobileAccordionItem
                   key={item.id}
@@ -561,9 +571,9 @@ function NavIsland({ isDesktop, items }: NavIslandProps) {
                   <circle cx="11" cy="11" r="8" />
                   <path d="m21 21-4.35-4.35" />
                 </svg>
-                Search news &amp; articles
+                {t("searchLabel")}
               </button>
-              <LocaleToggle locale={locale} onLocaleChange={setLocale} size="md" />
+              <LocaleToggle locale={locale} onLocaleChange={onLocaleChange} size="md" />
             </div>
           </div>
         )}

@@ -20,6 +20,8 @@ export type HeroSectionProps = {
   ctaLabel?: string;
   ctaHref?: string;
   imageUrl?: string;
+  imageAlt?: string;
+  mapLabel?: string;
 };
 
 export function HeroSection({
@@ -29,13 +31,15 @@ export function HeroSection({
   ctaLabel = DEFAULTS.ctaLabel,
   ctaHref = DEFAULTS.ctaHref,
   imageUrl = DEFAULTS.imageUrl,
+  imageAlt = "Industrial power plant facility at dusk",
+  mapLabel = "Power generation footprint",
 }: HeroSectionProps = {}) {
   return (
     <section className="hero-section relative h-screen min-h-[600px] w-full overflow-hidden">
       <div className="hero-cover-media" aria-hidden="true">
         <Image
           src={imageUrl}
-          alt="Industrial power plant facility at dusk"
+          alt={imageAlt}
           fill
           priority
           className="hero-cover-image object-cover"
@@ -60,7 +64,7 @@ export function HeroSection({
         </div>
 
         <div className="hero-map-panel">
-          <HeroMapPanel autoCycle />
+          <HeroMapPanel autoCycle label={mapLabel} />
         </div>
       </div>
 

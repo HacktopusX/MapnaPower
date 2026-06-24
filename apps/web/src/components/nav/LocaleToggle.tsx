@@ -1,4 +1,4 @@
-import type { Locale } from "@/providers/LocaleProvider";
+import type { Locale } from "@mapna/config/i18n";
 
 type LocaleToggleProps = {
   locale: Locale;

@@ -4,6 +4,7 @@ export const navLinkFields = [
   {
     name: "label",
     type: "text",
+    localized: true,
     admin: {
       description: "Optional — defaults to the selected page title",
     },

@@ -1,14 +1,15 @@
 import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from "payload";
 
+import { cmsTagsForAllLocales, CMS_TAGS } from "@mapna/config/cms-cache-tags";
+
 import {
-  CMS_TAGS,
   queueRevalidateWebTags,
   shouldRevalidatePublishedDoc,
 } from "../lib/revalidateWebCache";
 
 function pageTags(slug: string | null | undefined): string[] {
   if (!slug) return [];
-  return [CMS_TAGS.page(slug)];
+  return cmsTagsForAllLocales(CMS_TAGS.page(slug));
 }
 
 export const revalidateWebCacheOnPageChange: CollectionAfterChangeHook = async ({
@@ -39,14 +40,16 @@ export const revalidateWebCacheOnNewsChange: CollectionAfterChangeHook = async (
   }
 
   const slug = typeof doc.slug === "string" ? doc.slug : null;
-  const tags: string[] = [CMS_TAGS.news, CMS_TAGS.newsList];
+  const tags: string[] = cmsTagsForAllLocales(CMS_TAGS.news()).concat(
+    cmsTagsForAllLocales(CMS_TAGS.newsList()),
+  );
 
   if (slug) {
-    tags.push(CMS_TAGS.newsSlug(slug));
+    tags.push(...cmsTagsForAllLocales(CMS_TAGS.newsSlug(slug)));
   }
 
   if (doc.breakingNewsOnToast) {
-    tags.push(CMS_TAGS.newsBreaking);
+    tags.push(...cmsTagsForAllLocales(CMS_TAGS.newsBreaking()));
   }
 
   queueRevalidateWebTags(tags);
@@ -55,10 +58,12 @@ export const revalidateWebCacheOnNewsChange: CollectionAfterChangeHook = async (
 
 export const revalidateWebCacheOnNewsDelete: CollectionAfterDeleteHook = async ({ doc }) => {
   const slug = typeof doc.slug === "string" ? doc.slug : null;
-  const tags: string[] = [CMS_TAGS.news, CMS_TAGS.newsList, CMS_TAGS.newsBreaking];
+  const tags: string[] = cmsTagsForAllLocales(CMS_TAGS.news())
+    .concat(cmsTagsForAllLocales(CMS_TAGS.newsList()))
+    .concat(cmsTagsForAllLocales(CMS_TAGS.newsBreaking()));
 
   if (slug) {
-    tags.push(CMS_TAGS.newsSlug(slug));
+    tags.push(...cmsTagsForAllLocales(CMS_TAGS.newsSlug(slug)));
   }
 
   queueRevalidateWebTags(tags);
@@ -74,10 +79,12 @@ export const revalidateWebCacheOnPublicationChange: CollectionAfterChangeHook = 
   }
 
   const slug = typeof doc.slug === "string" ? doc.slug : null;
-  const tags: string[] = [CMS_TAGS.publications, CMS_TAGS.publicationsList];
+  const tags: string[] = cmsTagsForAllLocales(CMS_TAGS.publications()).concat(
+    cmsTagsForAllLocales(CMS_TAGS.publicationsList()),
+  );
 
   if (slug) {
-    tags.push(CMS_TAGS.publicationSlug(slug));
+    tags.push(...cmsTagsForAllLocales(CMS_TAGS.publicationSlug(slug)));
   }
 
   queueRevalidateWebTags(tags);
@@ -86,10 +93,12 @@ export const revalidateWebCacheOnPublicationChange: CollectionAfterChangeHook = 
 
 export const revalidateWebCacheOnPublicationDelete: CollectionAfterDeleteHook = async ({ doc }) => {
   const slug = typeof doc.slug === "string" ? doc.slug : null;
-  const tags: string[] = [CMS_TAGS.publications, CMS_TAGS.publicationsList];
+  const tags: string[] = cmsTagsForAllLocales(CMS_TAGS.publications()).concat(
+    cmsTagsForAllLocales(CMS_TAGS.publicationsList()),
+  );
 
   if (slug) {
-    tags.push(CMS_TAGS.publicationSlug(slug));
+    tags.push(...cmsTagsForAllLocales(CMS_TAGS.publicationSlug(slug)));
   }
 
   queueRevalidateWebTags(tags);

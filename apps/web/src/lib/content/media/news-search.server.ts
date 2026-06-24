@@ -14,6 +14,8 @@ import type {
   NewsSearchResponse,
   NewsSearchResult,
 } from "@/lib/content/media/news-search";
+import { DEFAULT_LOCALE, type Locale } from "@mapna/config/i18n";
+
 import { getPublishedNewsArticles } from "@/lib/cms/payload";
 
 type SearchableItem = {
@@ -208,8 +210,11 @@ function searchNewsItems(
   };
 }
 
-export async function searchNews(filters: NewsSearchFilters): Promise<NewsSearchResponse> {
-  const cmsNews = await getPublishedNewsArticles();
+export async function searchNews(
+  filters: NewsSearchFilters,
+  locale: Locale = DEFAULT_LOCALE,
+): Promise<NewsSearchResponse> {
+  const cmsNews = await getPublishedNewsArticles(locale);
   const items = buildSearchableItems(cmsNews);
   const { results, total } = searchNewsItems(items, filters);
 

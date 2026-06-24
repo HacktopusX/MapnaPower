@@ -98,14 +98,14 @@ export interface Config {
   db: {
     defaultIDType: string;
   };
-  fallbackLocale: null;
+  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'fa') | ('en' | 'fa')[];
   globals: {
     navigation: Navigation;
   };
   globalsSelect: {
     navigation: NavigationSelect<false> | NavigationSelect<true>;
   };
-  locale: null;
+  locale: 'en' | 'fa';
   widgets: {
     'analytics-snapshot': AnalyticsSnapshotWidget;
     'content-stats': ContentStatsWidget;

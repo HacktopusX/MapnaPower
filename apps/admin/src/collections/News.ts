@@ -37,6 +37,7 @@ export const News: CollectionConfig = {
       name: "title",
       type: "text",
       required: true,
+      localized: true,
     },
     {
       name: "slug",
@@ -48,6 +49,7 @@ export const News: CollectionConfig = {
       name: "category",
       type: "text",
       required: true,
+      localized: true,
     },
     {
       name: "publishedAt",
@@ -66,10 +68,12 @@ export const News: CollectionConfig = {
     {
       name: "excerpt",
       type: "textarea",
+      localized: true,
     },
     {
       name: "body",
       type: "richText",
+      localized: true,
     },
     {
       name: "status",
@@ -102,6 +106,7 @@ export const News: CollectionConfig = {
       name: "toastTag",
       type: "text",
       defaultValue: "Breaking News",
+      localized: true,
       admin: {
         description: "Label on the homepage dock badge (e.g. Breaking News, Alert).",
         condition: (_, siblingData) => Boolean(siblingData?.breakingNewsOnToast),
@@ -110,6 +115,7 @@ export const News: CollectionConfig = {
     {
       name: "metaTitle",
       type: "text",
+      localized: true,
       admin: {
         description: "SEO hook — deferred in MVP",
       },
@@ -117,6 +123,7 @@ export const News: CollectionConfig = {
     {
       name: "metaDescription",
       type: "textarea",
+      localized: true,
       admin: {
         description: "SEO hook — deferred in MVP",
       },

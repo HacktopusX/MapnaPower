@@ -8,23 +8,27 @@ export const HeroBlock: Block = {
     {
       name: "eyebrow",
       type: "text",
+      localized: true,
       defaultValue: "ENGINEERING PROGRESS",
     },
     {
       name: "headline",
       type: "text",
       required: true,
+      localized: true,
       defaultValue: "Empowering Tomorrow",
     },
     {
       name: "body",
       type: "textarea",
+      localized: true,
       defaultValue:
         "As an innovative and solution-oriented company, we are dedicated to enhancing the quality of life and fostering a better world through cutting-edge technologies and advanced engineering solutions.",
     },
     {
       name: "ctaLabel",
       type: "text",
+      localized: true,
       defaultValue: "Explore Our Work",
     },
     {

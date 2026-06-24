@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useLocale } from "next-intl";
+import { Link, useRouter } from "@/i18n/navigation";
 import {
   useCallback,
   useEffect,
@@ -51,6 +51,7 @@ function useDebouncedValue<T>(value: T, delayMs: number): T {
 
 export function NewsSearchPanel({ isOpen, onClose }: NewsSearchPanelProps) {
   const router = useRouter();
+  const locale = useLocale();
   const dialogId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -129,7 +130,7 @@ export function NewsSearchPanel({ isOpen, onClose }: NewsSearchPanelProps) {
 
     async function loadFacets() {
       try {
-        const res = await fetch("/api/search/news?limit=1", { signal: controller.signal });
+        const res = await fetch(`/api/search/news?locale=${locale}&limit=1`, { signal: controller.signal });
         if (!res.ok) return;
         const json = (await res.json()) as { facets: NewsSearchFacets };
         setFacets(json.facets);
@@ -143,7 +144,7 @@ export function NewsSearchPanel({ isOpen, onClose }: NewsSearchPanelProps) {
     void loadFacets();
 
     return () => controller.abort();
-  }, [isOpen]);
+  }, [isOpen, locale]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -169,6 +170,7 @@ export function NewsSearchPanel({ isOpen, onClose }: NewsSearchPanelProps) {
       if (dateTo) params.set("dateTo", dateTo);
       if (sort) params.set("sort", sort);
       params.set("limit", "8");
+      params.set("locale", locale);
 
       try {
         const res = await fetch(`/api/search/news?${params.toString()}`, {
@@ -201,7 +203,7 @@ export function NewsSearchPanel({ isOpen, onClose }: NewsSearchPanelProps) {
     void runSearch();
 
     return () => controller.abort();
-  }, [category, dateFrom, dateTo, debouncedQuery, isOpen, sector, shouldSearch, sort]);
+  }, [category, dateFrom, dateTo, debouncedQuery, isOpen, locale, sector, shouldSearch, sort]);
 
   useEffect(() => {
     if (!isOpen) return;

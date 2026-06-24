@@ -12,8 +12,8 @@ export const StatsBlock: Block = {
       maxRows: 6,
       fields: [
         { name: "value", type: "number", required: true },
-        { name: "suffix", type: "text", defaultValue: "" },
-        { name: "label", type: "text", required: true },
+        { name: "suffix", type: "text", defaultValue: "", localized: true },
+        { name: "label", type: "text", required: true, localized: true },
       ],
     },
   ],

@@ -2,11 +2,14 @@ import { cache } from "react";
 import { cacheLife, cacheTag } from "next/cache";
 
 import { CMS_TAGS } from "@mapna/config/cms-cache-tags";
+import type { Locale } from "@mapna/config/i18n";
 
 import type { CmsMedia, CmsNavItem, CmsNavLink, CmsNavigation, CmsNavPageRef } from "../cms/types";
 import { cmsFetchOrNull } from "../cms/fetch";
+import { cmsLocaleParams } from "../cms/locale-params";
 import { resolveMediaUrl } from "../cms/media";
 import { DEFAULT_NAV_ITEMS, type FeaturedItem, type MegaMenuColumn, type NavItem, type NavLink } from "./config";
+import { getLocalizedNavItems } from "./localized";
 import { resolvePagePath } from "./page-path";
 
 const PAYLOAD_URL = process.env.PAYLOAD_URL ?? "http://localhost:3001";
@@ -135,15 +138,15 @@ export function transformNavigation(navigation: CmsNavigation | null | undefined
     .map((item, index) => transformNavItem(item, index))
     .filter((item): item is NavItem => item !== null);
 
-  return transformed.length > 0 ? transformed : DEFAULT_NAV_ITEMS;
+  return transformed.length > 0 ? transformed : getLocalizedNavItems("en");
 }
 
-async function fetchNavigationFromCms(): Promise<CmsNavigation | null> {
+async function fetchNavigationFromCms(locale: Locale): Promise<CmsNavigation | null> {
   "use cache";
   cacheLife("hours");
-  cacheTag(CMS_TAGS.navigation);
+  cacheTag(CMS_TAGS.navigation(), CMS_TAGS.navigation(locale));
 
-  const params = new URLSearchParams({ depth: "2" });
+  const params = cmsLocaleParams(locale, { depth: "2" });
 
   const res = await cmsFetchOrNull(`${PAYLOAD_URL}/api/globals/navigation?${params}`);
 
@@ -157,13 +160,17 @@ async function fetchNavigationFromCms(): Promise<CmsNavigation | null> {
   return (await res.json()) as CmsNavigation;
 }
 
-async function resolveNavigationItems(): Promise<NavItem[]> {
+async function resolveNavigationItems(locale: Locale): Promise<NavItem[]> {
+  if (locale === "fa") {
+    return getLocalizedNavItems("fa");
+  }
+
   try {
-    const navigation = await fetchNavigationFromCms();
+    const navigation = await fetchNavigationFromCms(locale);
     return transformNavigation(navigation);
   } catch (error) {
     console.warn("[cms] Navigation fetch error:", error);
-    return DEFAULT_NAV_ITEMS;
+    return getLocalizedNavItems(locale);
   }
 }
 
