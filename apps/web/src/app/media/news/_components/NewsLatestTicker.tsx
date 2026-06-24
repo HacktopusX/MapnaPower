@@ -9,7 +9,7 @@ import {
   isRecentArticle,
   newsImageUrl,
   NEWS_ARTICLES,
-} from "@/lib/newsContent";
+} from "@/lib/content/media/news";
 
 export async function NewsLatestTicker() {
   await connection();

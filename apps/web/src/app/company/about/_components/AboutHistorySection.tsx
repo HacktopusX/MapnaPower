@@ -1,4 +1,4 @@
-import { ABOUT_HISTORY } from "@/lib/aboutContent";
+import { ABOUT_HISTORY } from "@/lib/content/company/about";
 
 export function AboutHistorySection() {
   return (

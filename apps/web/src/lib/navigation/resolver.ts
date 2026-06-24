@@ -3,11 +3,11 @@ import { cacheLife, cacheTag } from "next/cache";
 
 import { CMS_TAGS } from "@mapna/config/cms-cache-tags";
 
-import type { CmsMedia, CmsNavItem, CmsNavLink, CmsNavigation, CmsNavPageRef } from "./cms-types";
-import { cmsFetchOrNull } from "./cms-fetch";
-import { resolveMediaUrl } from "./cms-media";
-import { DEFAULT_NAV_ITEMS, type FeaturedItem, type MegaMenuColumn, type NavItem, type NavLink } from "./navConfig";
-import { resolvePagePath } from "./pagePath";
+import type { CmsMedia, CmsNavItem, CmsNavLink, CmsNavigation, CmsNavPageRef } from "../cms/types";
+import { cmsFetchOrNull } from "../cms/fetch";
+import { resolveMediaUrl } from "../cms/media";
+import { DEFAULT_NAV_ITEMS, type FeaturedItem, type MegaMenuColumn, type NavItem, type NavLink } from "./config";
+import { resolvePagePath } from "./page-path";
 
 const PAYLOAD_URL = process.env.PAYLOAD_URL ?? "http://localhost:3001";
 

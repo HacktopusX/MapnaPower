@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-import { easeOutExpo } from "@/lib/easing";
+import { easeOutExpo } from "@/lib/utils/easing";
 
 type UseCountUpOptions = {
   duration?: number;

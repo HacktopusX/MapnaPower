@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { RD_HERO } from "@/lib/rdContent";
+import { RD_HERO } from "@/lib/content/company/rd";
 
 export function RdHero() {
   return (

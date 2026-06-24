@@ -1,7 +1,7 @@
 import Image from "next/image";
 
-import { STRUCTURE_DIAGRAM } from "@/lib/structureContent";
-import { picsumUrl } from "@/lib/images";
+import { STRUCTURE_DIAGRAM } from "@/lib/content/company/structure";
+import { picsumUrl } from "@/lib/assets/images";
 
 export function StructureDiagramSection() {
   return (

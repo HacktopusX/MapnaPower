@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 
 import HomePageContent from "./_components/HomePageContent";
-import { getHomePage } from "@/lib/payload";
+import { getHomePage } from "@/lib/cms/payload";
 import {
   buildPageMetadata,
   DEFAULT_DESCRIPTION,
   SITE_NAME,
   SITE_TAGLINE,
-} from "@/lib/seo";
+} from "@/lib/seo/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getHomePage();

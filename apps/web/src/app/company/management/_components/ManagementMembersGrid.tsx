@@ -2,7 +2,7 @@ import Image from "next/image";
 
 import { MapnaLogo } from "@mapna/ui";
 
-import { BOARD_MEMBERS, memberImageUrl } from "@/lib/managementContent";
+import { BOARD_MEMBERS, memberImageUrl } from "@/lib/content/company/management";
 
 export function ManagementMembersGrid() {
   return (

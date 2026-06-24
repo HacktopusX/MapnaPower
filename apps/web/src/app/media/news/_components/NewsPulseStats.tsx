@@ -4,8 +4,8 @@ import { useRef } from "react";
 
 import { useCountUp } from "@/hooks/useCountUp";
 import { useIntersectionOnce } from "@/hooks/useIntersectionOnce";
-import { easeOutCubic } from "@/lib/easing";
-import { formatNumber } from "@/lib/format";
+import { easeOutCubic } from "@/lib/utils/easing";
+import { formatNumber } from "@/lib/utils/format";
 
 type PulseStat = {
   value: number;

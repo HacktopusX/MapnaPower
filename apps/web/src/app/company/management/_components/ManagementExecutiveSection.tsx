@@ -1,4 +1,4 @@
-import { EXECUTIVE_BOARD, WORKING_GROUP } from "@/lib/managementContent";
+import { EXECUTIVE_BOARD, WORKING_GROUP } from "@/lib/content/company/management";
 
 function ExecutiveList({
   members,

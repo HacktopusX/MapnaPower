@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
 import { JsonLd } from "@/components/seo/JsonLd";
-import { resolveNewsFeaturedImageUrl } from "@/lib/cms-media";
-import { getArticleBySlug, newsImageUrl, NEWS_ARTICLES } from "@/lib/newsContent";
-import { getNewsArticleBySlug } from "@/lib/payload";
-import { buildArticleGraphSchema, buildPageMetadata, NEWS_AUTHOR } from "@/lib/seo";
+import { resolveNewsFeaturedImageUrl } from "@/lib/cms/media";
+import { getArticleBySlug, newsImageUrl, NEWS_ARTICLES } from "@/lib/content/media/news";
+import { getNewsArticleBySlug } from "@/lib/cms/payload";
+import { buildArticleGraphSchema, buildPageMetadata, NEWS_AUTHOR } from "@/lib/seo/metadata";
 import { NewsArticleDetail } from "./_components/NewsArticleDetail";
 
 type PageProps = {

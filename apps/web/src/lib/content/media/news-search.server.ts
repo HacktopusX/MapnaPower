@@ -1,20 +1,20 @@
 import "server-only";
 
-import { resolveNewsFeaturedImageUrl } from "./cms-media";
-import type { CmsNews } from "./cms-types";
+import { resolveNewsFeaturedImageUrl } from "@/lib/cms/media";
+import type { CmsNews } from "@/lib/cms/types";
 import {
   NEWS_ARTICLES,
   newsImageUrl,
   SECTOR_FILTERS,
   type NewsSector,
-} from "./newsContent";
+} from "@/lib/content/media/news";
 import type {
   NewsSearchFacets,
   NewsSearchFilters,
   NewsSearchResponse,
   NewsSearchResult,
-} from "./newsSearch";
-import { getPublishedNewsArticles } from "./payload";
+} from "@/lib/content/media/news-search";
+import { getPublishedNewsArticles } from "@/lib/cms/payload";
 
 type SearchableItem = {
   slug: string;

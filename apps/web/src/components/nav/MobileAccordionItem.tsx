@@ -1,4 +1,4 @@
-import type { NavItem } from "@/lib/navConfig";
+import type { NavItem } from "@/lib/navigation/config";
 
 import { NavChevron } from "./NavChevron";
 

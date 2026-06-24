@@ -5,7 +5,7 @@ import {
   RD_FACILITY_PLANTS,
   RD_GOTO_SLIDE_EVENT,
   RD_SLIDES,
-} from "@/lib/rdContent";
+} from "@/lib/content/company/rd";
 
 function gotoFacilitySlide(index: number) {
   window.dispatchEvent(

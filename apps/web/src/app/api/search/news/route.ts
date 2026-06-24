@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 
-import type { NewsSearchFilters, NewsSearchSort } from "@/lib/newsSearch";
-import { searchNews } from "@/lib/newsSearch.server";
-import type { NewsSector } from "@/lib/newsContent";
+import type { NewsSearchFilters, NewsSearchSort } from "@/lib/content/media/news-search";
+import { searchNews } from "@/lib/content/media/news-search.server";
+import type { NewsSector } from "@/lib/content/media/news";
 
 function parseSector(value: string | null): NewsSector | "all" | undefined {
   if (!value || value === "all") return value === "all" ? "all" : undefined;

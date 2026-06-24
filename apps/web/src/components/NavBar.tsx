@@ -1,4 +1,4 @@
-import { getNavigationItems } from "@/lib/nav";
+import { getNavigationItems } from "@/lib/navigation/resolver";
 
 import { StickyNav } from "./StickyNav";
 

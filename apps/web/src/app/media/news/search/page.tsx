@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 
 import { JsonLd } from "@/components/seo/JsonLd";
-import { buildPageGraphSchema, buildPageMetadata, MEDIA_BREADCRUMB } from "@/lib/seo";
+import { buildPageGraphSchema, buildPageMetadata, MEDIA_BREADCRUMB } from "@/lib/seo/metadata";
 
 import { NewsSearchResults } from "./_components/NewsSearchResults";
 

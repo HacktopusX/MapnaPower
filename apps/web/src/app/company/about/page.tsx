@@ -3,7 +3,7 @@ import {
   buildPageGraphSchema,
   buildPageMetadata,
   COMPANY_BREADCRUMB,
-} from "@/lib/seo";
+} from "@/lib/seo/metadata";
 import { AboutHero } from "./_components/AboutHero";
 import { AboutHistorySection } from "./_components/AboutHistorySection";
 import { AboutHonorsSection } from "./_components/AboutHonorsSection";

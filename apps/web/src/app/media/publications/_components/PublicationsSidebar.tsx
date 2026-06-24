@@ -5,7 +5,7 @@ import {
   formatPublicationDate,
   getTrendingPublications,
   type Publication,
-} from "@/lib/publicationsContent";
+} from "@/lib/content/media/publications";
 
 type PublicationsSidebarProps = {
   imageBySlug: Record<string, string>;

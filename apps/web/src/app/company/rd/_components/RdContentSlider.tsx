@@ -8,7 +8,7 @@ import {
   RD_GOTO_SLIDE_EVENT,
   RD_SLIDES,
   rdSlideState,
-} from "@/lib/rdContent";
+} from "@/lib/content/company/rd";
 
 const SLIDE_COUNT = RD_SLIDES.length;
 const TRANSITION_MS = 820;

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowLink, ScrollReveal, SectionHeading } from "@mapna/ui";
 
-import { picsumUrl } from "@/lib/images";
+import { picsumUrl } from "@/lib/assets/images";
 
 const ARTICLES = [
   {

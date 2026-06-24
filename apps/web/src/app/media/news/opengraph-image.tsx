@@ -1,4 +1,4 @@
-import { createOgImage, ogImageRouteConfig } from "@/lib/og-image";
+import { createOgImage, ogImageRouteConfig } from "@/lib/seo/og-image";
 
 export const alt = "MAPNA Group News";
 export const size = ogImageRouteConfig;

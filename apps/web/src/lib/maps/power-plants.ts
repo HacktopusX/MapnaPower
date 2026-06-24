@@ -1,4 +1,4 @@
-import { projectGeoToIranMap } from "@/lib/iranMap";
+import { projectGeoToIranMap } from "./iran";
 
 export type HeroPowerPlant = {
   id: string;

@@ -1,4 +1,4 @@
-import { picsumUrl } from "./images";
+import { picsumUrl } from "@/lib/assets/images";
 
 export type PublicationCategory =
   | "technology"

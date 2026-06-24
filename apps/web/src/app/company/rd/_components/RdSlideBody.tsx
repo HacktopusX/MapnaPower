@@ -1,4 +1,4 @@
-import type { RdSlide } from "@/lib/rdContent";
+import type { RdSlide } from "@/lib/content/company/rd";
 
 export function RdSlideBody({ slide }: { slide: RdSlide }) {
   return (

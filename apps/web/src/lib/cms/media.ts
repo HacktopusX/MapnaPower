@@ -1,5 +1,5 @@
-import type { CmsMedia, CmsNews, CmsPublication } from "./cms-types";
-import { picsumUrl } from "./images";
+import type { CmsMedia, CmsNews, CmsPublication } from "./types";
+import { picsumUrl } from "../assets/images";
 
 const PAYLOAD_URL = process.env.NEXT_PUBLIC_PAYLOAD_URL ?? "http://localhost:3001";
 
@@ -52,4 +52,4 @@ export function buildPublicationImageBySlug(
   );
 }
 
-export { picsumUrl } from "./images";
+export { picsumUrl } from "../assets/images";

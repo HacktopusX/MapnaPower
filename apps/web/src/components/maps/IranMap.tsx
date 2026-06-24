@@ -4,7 +4,7 @@ import {
   IRAN_MAP_VIEWBOX,
   type IranMapPoint,
   type IranMapVariant,
-} from "@/lib/iranMap";
+} from "@/lib/maps/iran";
 
 export type IranMapMarkerStyle = "news" | "hero";
 

@@ -4,7 +4,7 @@ import { useRef } from "react";
 
 import { useCountUp } from "@/hooks/useCountUp";
 import { useIntersectionOnce } from "@/hooks/useIntersectionOnce";
-import { formatNumber } from "@/lib/format";
+import { formatNumber } from "@/lib/utils/format";
 
 const DEFAULT_STATS = [
   { value: 60000, suffix: " MW", label: "Electricity Generated" },

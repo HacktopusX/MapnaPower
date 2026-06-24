@@ -6,7 +6,7 @@ import {
   NEWS_LOCATIONS,
   formatNewsDate,
   getTopQuarterStories,
-} from "@/lib/newsContent";
+} from "@/lib/content/media/news";
 
 function NewsMap() {
   return (

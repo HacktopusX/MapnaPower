@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
 import { JsonLd } from "@/components/seo/JsonLd";
-import { resolvePublicationFeaturedImageUrl } from "@/lib/cms-media";
+import { resolvePublicationFeaturedImageUrl } from "@/lib/cms/media";
 import {
   getPublicationBySlug,
   PUBLICATIONS,
   publicationImageUrl,
-} from "@/lib/publicationsContent";
-import { getPublicationBySlug as getCmsPublicationBySlug } from "@/lib/payload";
-import { buildPageMetadata } from "@/lib/seo";
+} from "@/lib/content/media/publications";
+import { getPublicationBySlug as getCmsPublicationBySlug } from "@/lib/cms/payload";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import { PublicationDetail } from "./_components/PublicationDetail";
 
 type PageProps = {

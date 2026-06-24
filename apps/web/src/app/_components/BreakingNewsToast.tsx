@@ -5,9 +5,9 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
-import { resolveNewsFeaturedImageUrl } from "@/lib/cms-media";
-import type { CmsNews } from "@/lib/cms-types";
-import { formatNewsDate } from "@/lib/newsContent";
+import { resolveNewsFeaturedImageUrl } from "@/lib/cms/media";
+import type { CmsNews } from "@/lib/cms/types";
+import { formatNewsDate } from "@/lib/content/media/news";
 
 const DOCK_COLLAPSED_KEY = "mapna-breaking-news-dock-collapsed";
 

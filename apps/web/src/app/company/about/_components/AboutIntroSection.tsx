@@ -1,4 +1,4 @@
-import { ABOUT_INTRO } from "@/lib/aboutContent";
+import { ABOUT_INTRO } from "@/lib/content/company/about";
 
 export function AboutIntroSection() {
   return (

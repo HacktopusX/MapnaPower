@@ -16,7 +16,7 @@ import {
   publicationImageUrl,
   type Publication,
   type PublicationCategory,
-} from "@/lib/publicationsContent";
+} from "@/lib/content/media/publications";
 
 type FilterId = "all" | PublicationCategory;
 

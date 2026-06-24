@@ -15,7 +15,7 @@ import {
   getSectorCounts,
   newsImageUrl,
   type NewsSector,
-} from "@/lib/newsContent";
+} from "@/lib/content/media/news";
 
 type FilterId = "all" | NewsSector;
 

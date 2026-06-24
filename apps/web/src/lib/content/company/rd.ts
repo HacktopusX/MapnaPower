@@ -2,9 +2,9 @@ import {
   HERO_POWERPLANT_IMAGE,
   POWERPLANT_IMAGE_ALT,
   RD_FACILITY_IMAGES,
-} from "@/lib/images";
-import type { HeroPowerPlant } from "@/lib/heroPowerPlants";
-import { HERO_POWER_PLANTS } from "@/lib/heroPowerPlants";
+} from "@/lib/assets/images";
+import type { HeroPowerPlant } from "@/lib/maps/power-plants";
+import { HERO_POWER_PLANTS } from "@/lib/maps/power-plants";
 
 export const RD_GOTO_SLIDE_EVENT = "rd-goto-slide";
 

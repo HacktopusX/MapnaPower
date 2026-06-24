@@ -4,15 +4,15 @@ import { draftMode } from "next/headers";
 
 import { CMS_TAGS } from "@mapna/config/cms-cache-tags";
 
-import type { CmsNews, CmsPage, CmsPublication } from "./cms-types";
-import { cmsFetch, cmsFetchOrNull } from "./cms-fetch";
+import type { CmsNews, CmsPage, CmsPublication } from "./types";
+import { cmsFetch, cmsFetchOrNull } from "./fetch";
 
 const PAYLOAD_URL = process.env.PAYLOAD_URL ?? "http://localhost:3001";
 const PAYLOAD_SECRET = process.env.PAYLOAD_SECRET;
 
-export type { CmsMedia, CmsNews, CmsPage, CmsPublication } from "./cms-types";
-export { picsumUrl } from "./images";
-export { resolveMediaUrl } from "./cms-media";
+export type { CmsMedia, CmsNews, CmsPage, CmsPublication } from "./types";
+export { picsumUrl } from "../assets/images";
+export { resolveMediaUrl } from "./media";
 
 async function fetchPublishedHomePage(): Promise<CmsPage | null> {
   "use cache";

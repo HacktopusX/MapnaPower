@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 import { NewsPulseStats } from "./NewsPulseStats";
-import { NEWS_HERO, PORTFOLIO_PULSE } from "@/lib/newsContent";
+import { NEWS_HERO, PORTFOLIO_PULSE } from "@/lib/content/media/news";
 
 type NewsHeroSectionProps = {
   heroImageUrl: string;

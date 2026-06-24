@@ -1,4 +1,4 @@
-import { STRUCTURE_INTRO } from "@/lib/structureContent";
+import { STRUCTURE_INTRO } from "@/lib/content/company/structure";
 import { ContentBulletList } from "@/components/shared/ContentBulletList";
 
 export function StructureIntroSection() {

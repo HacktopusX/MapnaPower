@@ -3,7 +3,7 @@
 import { ready } from "@payloadcms/live-preview";
 import { useCallback, useEffect, useRef } from "react";
 
-import { isPayloadAdminMessage, payloadAdminOrigin } from "@/lib/livePreview";
+import { isPayloadAdminMessage, payloadAdminOrigin } from "@/lib/cms/live-preview";
 
 /**
  * SSR-only live preview refresh for routes that do not use LivePreviewBlocks.

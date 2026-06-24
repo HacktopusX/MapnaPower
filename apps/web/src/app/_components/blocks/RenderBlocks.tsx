@@ -1,11 +1,11 @@
-import type { PageLayoutBlock } from "@/lib/cms-types";
+import type { PageLayoutBlock } from "@/lib/cms/types";
 import { ExploreGrid } from "../ExploreGrid";
 import { FieldsOfActivity } from "../FieldsOfActivity";
 import { HeroSection } from "../HeroSection";
 import { LeadershipQuote } from "../LeadershipQuote";
 import { StatsBar } from "../StatsBar";
-import { picsumUrl, resolveMediaUrl } from "@/lib/cms-media";
-import { HERO_POWERPLANT_IMAGE } from "@/lib/images";
+import { picsumUrl, resolveMediaUrl } from "@/lib/cms/media";
+import { HERO_POWERPLANT_IMAGE } from "@/lib/assets/images";
 
 type RenderBlocksProps = {
   blocks: PageLayoutBlock[];

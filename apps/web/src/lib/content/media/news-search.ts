@@ -1,4 +1,4 @@
-import type { NewsSector } from "./newsContent";
+import type { NewsSector } from "./news";
 
 export type NewsSearchSort = "relevance" | "newest" | "oldest";
 

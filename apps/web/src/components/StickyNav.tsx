@@ -17,7 +17,7 @@ import { LocaleToggle } from "@/components/nav/LocaleToggle";
 import { MobileAccordionItem } from "@/components/nav/MobileAccordionItem";
 import { NavChevron } from "@/components/nav/NavChevron";
 import { useNewsSearch } from "@/components/search/NewsSearchProvider";
-import { DEFAULT_NAV_ITEMS, type NavItem } from "@/lib/navConfig";
+import { DEFAULT_NAV_ITEMS, type NavItem } from "@/lib/navigation/config";
 import { useLocale } from "@/providers/LocaleProvider";
 
 const SCROLL_END = 220;

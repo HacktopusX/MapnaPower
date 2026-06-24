@@ -4,8 +4,8 @@ import {
   buildPageGraphSchema,
   buildPageMetadata,
   COMPANY_BREADCRUMB,
-} from "@/lib/seo";
-import { RD_PORTFOLIO_STATS } from "@/lib/rdContent";
+} from "@/lib/seo/metadata";
+import { RD_PORTFOLIO_STATS } from "@/lib/content/company/rd";
 import { RdContentSlider } from "./_components/RdContentSlider";
 import { RdHero } from "./_components/RdHero";
 import { RdMapSection } from "./_components/RdMapSection";

@@ -10,8 +10,8 @@ import {
   getArticleBySlug,
   getRelatedArticles,
   newsImageUrl,
-} from "@/lib/newsContent";
-import { NEWS_AUTHOR } from "@/lib/seo";
+} from "@/lib/content/media/news";
+import { NEWS_AUTHOR } from "@/lib/seo/metadata";
 
 type NewsArticleDetailProps = {
   slug: string;

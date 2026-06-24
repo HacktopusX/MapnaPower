@@ -1,5 +1,5 @@
 import { MenuColumn } from "@/components/mega-menu/MenuColumn";
-import type { MegaMenuColumn } from "@/lib/navConfig";
+import type { MegaMenuColumn } from "@/lib/navigation/config";
 
 interface MegaMenuPanelProps {
   columns: MegaMenuColumn[];

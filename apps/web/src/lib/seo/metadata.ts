@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-import type { NewsArticle } from "@/lib/newsContent";
-import { newsImageUrl } from "@/lib/newsContent";
+import type { NewsArticle } from "@/lib/content/media/news";
+import { newsImageUrl } from "@/lib/content/media/news";
 
 export const SITE_NAME = "MAPNA Group";
 export const SITE_TAGLINE = "Engineering Progress";

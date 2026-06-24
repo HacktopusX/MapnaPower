@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-import { SITE_NAME, SITE_TAGLINE } from "@/lib/seo";
+import { SITE_NAME, SITE_TAGLINE } from "@/lib/seo/metadata";
 
 export const OG_IMAGE_SIZE = {
   width: 1200,

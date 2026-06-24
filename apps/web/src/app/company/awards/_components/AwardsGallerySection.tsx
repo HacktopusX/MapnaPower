@@ -1,7 +1,7 @@
 import Image from "next/image";
 
-import { AWARD_GALLERY } from "@/lib/awardsContent";
-import { picsumUrl } from "@/lib/images";
+import { AWARD_GALLERY } from "@/lib/content/company/awards";
+import { picsumUrl } from "@/lib/assets/images";
 
 export function AwardsGallerySection() {
   return (

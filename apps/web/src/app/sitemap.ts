@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
-import { NEWS_ARTICLES } from "@/lib/newsContent";
-import { getSiteUrl, SITEMAP_STATIC_PATHS } from "@/lib/seo";
+import { NEWS_ARTICLES } from "@/lib/content/media/news";
+import { getSiteUrl, SITEMAP_STATIC_PATHS } from "@/lib/seo/metadata";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = getSiteUrl();

@@ -1,5 +1,5 @@
-import { createOgImage, ogImageRouteConfig } from "@/lib/og-image";
-import { SITE_NAME, SITE_TAGLINE } from "@/lib/seo";
+import { createOgImage, ogImageRouteConfig } from "@/lib/seo/og-image";
+import { SITE_NAME, SITE_TAGLINE } from "@/lib/seo/metadata";
 
 export const alt = `${SITE_NAME} — ${SITE_TAGLINE}`;
 export const size = ogImageRouteConfig;

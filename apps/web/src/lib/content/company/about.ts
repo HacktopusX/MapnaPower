@@ -1,4 +1,4 @@
-import { ABOUT_HERO_POWERPLANT_IMAGE } from "@/lib/images";
+import { ABOUT_HERO_POWERPLANT_IMAGE } from "@/lib/assets/images";
 
 export const ABOUT_HERO = {
   eyebrow: "About MAPNA Group",

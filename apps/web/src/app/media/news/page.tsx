@@ -1,14 +1,14 @@
 import { Suspense } from "react";
 
 import { JsonLd } from "@/components/seo/JsonLd";
-import { buildNewsImageBySlug, resolveNewsFeaturedImageUrl } from "@/lib/cms-media";
-import { getFeaturedArticle, newsImageUrl } from "@/lib/newsContent";
-import { getPublishedNewsArticles } from "@/lib/payload";
+import { buildNewsImageBySlug, resolveNewsFeaturedImageUrl } from "@/lib/cms/media";
+import { getFeaturedArticle, newsImageUrl } from "@/lib/content/media/news";
+import { getPublishedNewsArticles } from "@/lib/cms/payload";
 import {
   buildPageGraphSchema,
   buildPageMetadata,
   MEDIA_BREADCRUMB,
-} from "@/lib/seo";
+} from "@/lib/seo/metadata";
 import { NewsFeaturedSpotlight } from "./_components/NewsFeaturedSpotlight";
 import { NewsFeedSection } from "./_components/NewsFeedSection";
 import { NewsHeroSection } from "./_components/NewsHeroSection";

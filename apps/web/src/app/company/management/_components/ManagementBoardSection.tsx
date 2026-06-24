@@ -1,4 +1,4 @@
-import { MANAGEMENT_INTRO } from "@/lib/managementContent";
+import { MANAGEMENT_INTRO } from "@/lib/content/company/management";
 import { ContentBulletList } from "@/components/shared/ContentBulletList";
 
 export function ManagementBoardSection() {

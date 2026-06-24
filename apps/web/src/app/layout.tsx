@@ -9,7 +9,7 @@ import {
   getSiteUrl,
   SITE_NAME,
   SITE_TAGLINE,
-} from "@/lib/seo";
+} from "@/lib/seo/metadata";
 import { fontVariables } from "./fonts";
 import "@mapna/ui/globals.css";
 import "@mapna/ui/scrollbar.css";

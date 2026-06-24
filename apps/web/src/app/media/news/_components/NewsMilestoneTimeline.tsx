@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { formatNewsDate, getMilestoneArticles } from "@/lib/newsContent";
+import { formatNewsDate, getMilestoneArticles } from "@/lib/content/media/news";
 
 export function NewsMilestoneTimeline() {
   const milestones = getMilestoneArticles();

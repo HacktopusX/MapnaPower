@@ -1,4 +1,4 @@
-import type { MegaMenuColumn, NavSection } from "@/lib/navConfig";
+import type { MegaMenuColumn, NavSection } from "@/lib/navigation/config";
 
 export function MenuSection({ section }: { section: NavSection }) {
   if (section.links.length === 0) return null;

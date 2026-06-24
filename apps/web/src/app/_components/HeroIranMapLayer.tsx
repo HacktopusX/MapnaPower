@@ -3,8 +3,8 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { MutableRefObject } from "react";
 
-import { toIranMapPercent } from "@/lib/iranMap";
-import type { HeroPowerPlant } from "@/lib/heroPowerPlants";
+import { toIranMapPercent } from "@/lib/maps/iran";
+import type { HeroPowerPlant } from "@/lib/maps/power-plants";
 
 function PlantTooltip({ plant }: { plant: HeroPowerPlant }) {
   return (

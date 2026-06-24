@@ -1,4 +1,4 @@
-import { ABOUT_PIONEER } from "@/lib/aboutContent";
+import { ABOUT_PIONEER } from "@/lib/content/company/about";
 import { AboutSubsectionTitle } from "@/components/shared/AboutSubsectionTitle";
 
 export function AboutPioneerSection() {

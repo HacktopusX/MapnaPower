@@ -1,4 +1,4 @@
-import { ABOUT_HONORS } from "@/lib/aboutContent";
+import { ABOUT_HONORS } from "@/lib/content/company/about";
 import { ContentBulletList } from "@/components/shared/ContentBulletList";
 
 export function AboutHonorsSection() {

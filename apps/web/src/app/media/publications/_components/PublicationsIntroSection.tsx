@@ -6,7 +6,7 @@ import {
   getFeaturedPublication,
   PUBLICATIONS_HERO,
   type Publication,
-} from "@/lib/publicationsContent";
+} from "@/lib/content/media/publications";
 
 type PublicationsIntroSectionProps = {
   imageUrl: string;

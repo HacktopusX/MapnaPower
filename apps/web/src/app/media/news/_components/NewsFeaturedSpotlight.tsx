@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { ArrowLink } from "@mapna/ui";
 
-import { formatNewsDate, getFeaturedArticle } from "@/lib/newsContent";
+import { formatNewsDate, getFeaturedArticle } from "@/lib/content/media/news";
 
 type NewsFeaturedSpotlightProps = {
   imageUrl: string;

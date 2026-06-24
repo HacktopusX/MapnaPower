@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { IranMap } from "@/components/maps/IranMap";
-import { HERO_POWER_PLANTS, type HeroPowerPlant } from "@/lib/heroPowerPlants";
+import { HERO_POWER_PLANTS, type HeroPowerPlant } from "@/lib/maps/power-plants";
 
 import { HeroIranMapLayer } from "./HeroIranMapLayer";
 

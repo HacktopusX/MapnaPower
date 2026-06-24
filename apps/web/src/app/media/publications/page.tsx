@@ -2,15 +2,15 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import {
   buildPublicationImageBySlug,
   resolvePublicationFeaturedImageUrl,
-} from "@/lib/cms-media";
+} from "@/lib/cms/media";
 import {
   getFeaturedPublication,
   getPublicationsByCategory,
   publicationImageUrl,
   type Publication,
-} from "@/lib/publicationsContent";
-import { getPublishedPublications } from "@/lib/payload";
-import { buildPageGraphSchema, buildPageMetadata } from "@/lib/seo";
+} from "@/lib/content/media/publications";
+import { getPublishedPublications } from "@/lib/cms/payload";
+import { buildPageGraphSchema, buildPageMetadata } from "@/lib/seo/metadata";
 import { PublicationsIntroSection } from "./_components/PublicationsIntroSection";
 import { PublicationsFeedSection } from "./_components/PublicationsFeedSection";
 

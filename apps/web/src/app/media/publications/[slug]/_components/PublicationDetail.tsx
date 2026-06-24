@@ -9,7 +9,7 @@ import {
   getPublicationBySlug,
   getRelatedPublications,
   publicationImageUrl,
-} from "@/lib/publicationsContent";
+} from "@/lib/content/media/publications";
 
 type PublicationDetailProps = {
   slug: string;

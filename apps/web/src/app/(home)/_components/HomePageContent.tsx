@@ -4,7 +4,7 @@ import { draftMode } from "next/headers";
 import { RenderBlocks } from "@/app/_components/blocks/RenderBlocks";
 import { StaticHomeFallback } from "@/app/_components/blocks/StaticHomeFallback";
 import { LivePreviewBlocks } from "@/app/_components/LivePreviewBlocks";
-import { getHomePage } from "@/lib/payload";
+import { getHomePage } from "@/lib/cms/payload";
 
 async function HomeContent({ preview }: { preview: boolean }) {
   const page = await getHomePage();

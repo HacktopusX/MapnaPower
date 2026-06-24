@@ -7,14 +7,14 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react
 
 import { ArrowLink, ScrollReveal } from "@mapna/ui";
 
-import { formatNewsDate } from "@/lib/newsContent";
+import { formatNewsDate } from "@/lib/content/media/news";
 import {
   buildNewsSearchUrl,
   type NewsSearchFacets,
   type NewsSearchFilters,
   type NewsSearchResult,
   type NewsSearchSort,
-} from "@/lib/newsSearch";
+} from "@/lib/content/media/news-search";
 
 const EMPTY_FACETS: NewsSearchFacets = {
   categories: [],

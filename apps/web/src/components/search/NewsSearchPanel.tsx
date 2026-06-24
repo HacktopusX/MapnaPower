@@ -13,14 +13,14 @@ import {
 } from "react";
 import { AnimatePresence, motion } from "motion/react";
 
-import { formatNewsDate } from "@/lib/newsContent";
+import { formatNewsDate } from "@/lib/content/media/news";
 import {
   buildNewsSearchUrl,
   type NewsSearchFacets,
   type NewsSearchFilters,
   type NewsSearchResult,
   type NewsSearchSort,
-} from "@/lib/newsSearch";
+} from "@/lib/content/media/news-search";
 
 type NewsSearchPanelProps = {
   isOpen: boolean;

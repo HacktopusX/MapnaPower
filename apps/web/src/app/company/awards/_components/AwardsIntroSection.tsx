@@ -1,4 +1,4 @@
-import { AWARDS_INTRO } from "@/lib/awardsContent";
+import { AWARDS_INTRO } from "@/lib/content/company/awards";
 import { ContentBulletList } from "@/components/shared/ContentBulletList";
 
 export function AwardsIntroSection() {

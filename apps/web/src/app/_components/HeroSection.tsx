@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Eyebrow } from "@mapna/ui";
 
 import { HeroMapPanel } from "./HeroMapPanel";
-import { HERO_POWERPLANT_IMAGE } from "@/lib/images";
+import { HERO_POWERPLANT_IMAGE } from "@/lib/assets/images";
 
 const DEFAULTS = {
   eyebrow: "ENGINEERING PROGRESS",

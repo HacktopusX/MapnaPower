@@ -3,7 +3,7 @@ import {
   buildPageGraphSchema,
   buildPageMetadata,
   COMPANY_BREADCRUMB,
-} from "@/lib/seo";
+} from "@/lib/seo/metadata";
 import { ManagementBoardSection } from "./_components/ManagementBoardSection";
 import { ManagementExecutiveSection } from "./_components/ManagementExecutiveSection";
 import { ManagementMembersGrid } from "./_components/ManagementMembersGrid";

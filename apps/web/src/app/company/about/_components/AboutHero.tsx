@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ABOUT_HERO } from "@/lib/aboutContent";
+import { ABOUT_HERO } from "@/lib/content/company/about";
 
 export function AboutHero() {
   return (

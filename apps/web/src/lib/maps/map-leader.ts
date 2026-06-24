@@ -1,5 +1,5 @@
-import { IRAN_MAP_HEIGHT } from "@/lib/iranMap";
-import type { HeroPowerPlant } from "@/lib/heroPowerPlants";
+import { IRAN_MAP_HEIGHT } from "./iran";
+import type { HeroPowerPlant } from "./power-plants";
 
 export type LeaderLayout = {
   pathD: string;
