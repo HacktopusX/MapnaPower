@@ -1,23 +1,33 @@
 import { IranMap } from "@/components/maps/IranMap";
-import { HERO_POWER_PLANTS } from "@/lib/heroPowerPlants";
+import { HERO_POWER_PLANTS, type HeroPowerPlant } from "@/lib/heroPowerPlants";
 
 import { HeroIranMapLayer } from "./HeroIranMapLayer";
 
-export function HeroMapPanel() {
+type HeroMapPanelProps = {
+  points?: HeroPowerPlant[];
+  label?: string;
+  fillId?: string;
+};
+
+export function HeroMapPanel({
+  points = HERO_POWER_PLANTS,
+  label = "Power generation footprint",
+  fillId = "hero-iran-map-fill",
+}: HeroMapPanelProps) {
   return (
     <>
-      <p className="hero-map-label">Power generation footprint</p>
+      <p className="hero-map-label">{label}</p>
       <div
         className="iran-map-interactive hero-iran-map"
         aria-label="MAPNA power plant locations across Iran"
       >
         <IranMap
-          points={HERO_POWER_PLANTS}
+          points={points}
           variant="dark"
           markerStyle="hero"
-          fillId="hero-iran-map-fill"
+          fillId={fillId}
         />
-        <HeroIranMapLayer points={HERO_POWER_PLANTS} />
+        <HeroIranMapLayer points={points} />
       </div>
     </>
   );

@@ -1,132 +1,217 @@
-import { picsumUrl } from "./images";
+import {
+  HERO_POWERPLANT_IMAGE,
+  POWERPLANT_IMAGE_ALT,
+  RD_FACILITY_IMAGES,
+} from "@/lib/images";
+import type { HeroPowerPlant } from "@/lib/heroPowerPlants";
+import { HERO_POWER_PLANTS } from "@/lib/heroPowerPlants";
 
-export const RD_INTRO = {
-  eyebrow: "Get to Know MAPNA",
-  title: "Research & Development",
+export const RD_GOTO_SLIDE_EVENT = "rd-goto-slide";
+
+export const RD_HERO = {
+  eyebrow: "Research & Development",
+  title: ["Indigenous", "Power", "Facilities"],
   intro:
-    "From indigenous gas turbine design to group-wide knowledge management, MAPNA's R&D ecosystem drives product innovation, technology localization, and long-term competitiveness across power, rail, and complex system integration.",
-  heroImageSeed: "mapna-rd-hero",
+    "MAPNA's R&D ecosystem drives indigenous gas turbine design, EPC delivery, and synchronization of combined-cycle and thermal plants — turning engineering capability into operational power generation assets across Iran.",
+  backgroundImage: HERO_POWERPLANT_IMAGE,
+  chips: ["Combined cycle", "Gas turbine", "EPC & integration", "Indigenous R&D"] as const,
 } as const;
 
-export type RdCompetitiveRow = {
-  position: string;
-  impact: string;
+export const RD_PORTFOLIO_STATS = [
+  { value: 60000, suffix: " MW", label: "Portfolio capacity" },
+  { value: 60, suffix: "%", label: "National synchronized share" },
+  { value: 1200, suffix: " MW", label: "Largest CCPP unit" },
+  { value: 10, suffix: "", label: "Top global GT manufacturers" },
+] as const;
+
+export type RdSpec = {
+  label: string;
+  value: string;
 };
 
-export type RdSlide =
-  | {
-      id: string;
-      title: string;
-      subtitle?: string;
-      paragraphs: readonly string[];
-      imageSeed: string;
-      type?: "text";
-    }
-  | {
-      id: string;
-      title: string;
-      subtitle?: string;
-      paragraphs: readonly string[];
-      imageSeed: string;
-      type: "table";
-      tableCaption: string;
-      tableRows: readonly RdCompetitiveRow[];
-    };
+export type RdSlide = {
+  id: string;
+  shortCode: string;
+  title: string;
+  subtitle?: string;
+  location?: string;
+  bullets?: readonly string[];
+  paragraphs: readonly string[];
+  image: string;
+  specs: readonly RdSpec[];
+  mapPlantId?: string;
+};
 
 export const RD_SLIDES: readonly RdSlide[] = [
   {
-    id: "rd-origins",
-    title: "R & D in MAPNA",
+    id: "shahid-rajaee",
+    shortCode: "SRJ",
+    mapPlantId: "shahid-rajaee",
+    title: "Shahid Rajaee CCPP",
+    subtitle: "Flagship combined-cycle complex",
+    location: "Qazvin Province",
+    bullets: [
+      "1,200 MW combined-cycle capacity — among MAPNA's largest synchronized complexes.",
+      "Turnkey EPC scope covering gas turbines, heat recovery, and balance of plant.",
+      "Benchmark plant for efficiency optimization and long-term O&M performance.",
+    ],
+    paragraphs: [
+      "Commissioned in 2012, Shahid Rajaee represents MAPNA's mature combined-cycle integration capability — from equipment supply through construction management and synchronization.",
+    ],
+    image: RD_FACILITY_IMAGES[0],
+    specs: [
+      { label: "Capacity", value: "1,200 MW" },
+      { label: "Technology", value: "Combined cycle" },
+      { label: "Commissioned", value: "2012" },
+      { label: "MAPNA role", value: "EPC & equipment integration" },
+    ],
+  },
+  {
+    id: "bandar-abbas",
+    shortCode: "BDA",
+    mapPlantId: "bandar-abbas",
+    title: "Bandar Abbas CCPP",
+    subtitle: "Southern corridor base-load generation",
+    location: "Hormozgan Province",
+    bullets: [
+      "1,000 MW combined-cycle plant serving Iran's southern industrial and port load centers.",
+      "Designed for high ambient temperature operation and grid stability requirements.",
+      "Demonstrates MAPNA's coastal EPC execution and logistics coordination.",
+    ],
+    paragraphs: [
+      "Synchronized in 2017, Bandar Abbas anchors power supply for one of Iran's most strategically significant economic zones.",
+    ],
+    image: RD_FACILITY_IMAGES[1],
+    specs: [
+      { label: "Capacity", value: "1,000 MW" },
+      { label: "Technology", value: "Combined cycle" },
+      { label: "Commissioned", value: "2017" },
+      { label: "MAPNA role", value: "EPC delivery" },
+    ],
+  },
+  {
+    id: "ahvaz",
+    shortCode: "AHV",
+    mapPlantId: "ahvaz",
+    title: "Ahvaz Power Station",
+    subtitle: "Khuzestan grid reinforcement",
+    location: "Khuzestan Province",
+    bullets: [
+      "1,100 MW combined-cycle capacity supporting southwestern industrial demand.",
+      "Integrated within a region with complex fuel logistics and peak-load profiles.",
+      "Executed under MAPNA's large complex system integration (LCSI) framework.",
+    ],
+    paragraphs: [
+      "Ahvaz Power Station, commissioned in 2014, underscores MAPNA's ability to deliver high-capacity generation in demanding operational environments.",
+    ],
+    image: RD_FACILITY_IMAGES[2],
+    specs: [
+      { label: "Capacity", value: "1,100 MW" },
+      { label: "Technology", value: "Combined cycle" },
+      { label: "Commissioned", value: "2014" },
+      { label: "MAPNA role", value: "EPC & LCSI" },
+    ],
+  },
+  {
+    id: "shiraz",
+    shortCode: "SHZ",
+    mapPlantId: "shiraz",
+    title: "Shiraz Combined Cycle",
+    subtitle: "Southern high-efficiency generation",
+    location: "Fars Province",
+    bullets: [
+      "960 MW combined-cycle configuration optimized for base-load operation.",
+      "Supports regional growth in manufacturing and municipal infrastructure.",
+      "Reflects MAPNA's standardized CCPP delivery model across multiple provinces.",
+    ],
+    paragraphs: [
+      "Synchronized in 2015, Shiraz Combined Cycle is a reference project for MAPNA's repeatable combined-cycle engineering packages.",
+    ],
+    image: RD_FACILITY_IMAGES[0],
+    specs: [
+      { label: "Capacity", value: "960 MW" },
+      { label: "Technology", value: "Combined cycle" },
+      { label: "Commissioned", value: "2015" },
+      { label: "MAPNA role", value: "EPC delivery" },
+    ],
+  },
+  {
+    id: "isfahan",
+    shortCode: "ISF",
+    mapPlantId: "isfahan",
+    title: "Isfahan Power Plant",
+    subtitle: "Gas turbine fleet operations",
+    location: "Isfahan Province",
+    bullets: [
+      "840 MW gas turbine plant with established track record since 2008.",
+      "Site of nationally recognized overhaul execution — 36-day complete gas unit overhaul.",
+      "Demonstrates MAPNA O&M depth alongside indigenous equipment capability.",
+    ],
+    paragraphs: [
+      "Isfahan Power Plant combines long-running operational experience with MAPNA's service and rehabilitation expertise.",
+    ],
+    image: RD_FACILITY_IMAGES[1],
+    specs: [
+      { label: "Capacity", value: "840 MW" },
+      { label: "Technology", value: "Gas turbine" },
+      { label: "Commissioned", value: "2008" },
+      { label: "MAPNA role", value: "EPC, O&M & overhaul" },
+    ],
+  },
+  {
+    id: "khorramabad",
+    shortCode: "KRB",
+    mapPlantId: "khorramabad-ccpp",
+    title: "Khorramabad CCPP",
+    subtitle: "Western network expansion",
+    location: "Lorestan Province",
+    bullets: [
+      "484 MW combined-cycle plant extending reliable generation to western provinces.",
+      "Commissioned in 2019 — among MAPNA's newer synchronized facilities.",
+      "Compact CCPP footprint suited to regional transmission constraints.",
+    ],
+    paragraphs: [
+      "Khorramabad CCPP illustrates MAPNA's continued investment in provincial grid reinforcement through indigenous EPC capability.",
+    ],
+    image: RD_FACILITY_IMAGES[2],
+    specs: [
+      { label: "Capacity", value: "484 MW" },
+      { label: "Technology", value: "Combined cycle" },
+      { label: "Commissioned", value: "2019" },
+      { label: "MAPNA role", value: "EPC delivery" },
+    ],
+  },
+  {
+    id: "indigenous-rd",
+    shortCode: "MGT",
+    title: "Indigenous R&D",
     subtitle: "From OEM to technology owner",
-    imageSeed: "mapna-rd-turbine",
-    paragraphs: [
-      "Iran's power plant industry witnessed a period of rapid development from 2002 to 2006. Technological advances in power plant manufacture sector ensured self-sufficiency in the electric power, a key achievement in a strategic industry.",
-      "Drawing on this accomplishment, MAPNA set a new vision, i.e. to move beyond its status as an original equipment manufacturer and become a designer of power plant products. The R&D Unit was the brainchild of this decision. The unit was assigned with a task to develop scientific and technological capabilities to push ahead with new products and improve the existing ones.",
-      "For MAPNA, it was important to not only be able to offer its own brand products to the market, but also construct power plants and by gaining access to power plant equipment integration capability, position itself among the operators of Large Complex System Integration (LCSI) projects. The first edition of MAPNA Product Roadmap which was drafted in early 2010 aimed to realize the very same strategic goal.",
-    ],
-  },
-  {
-    id: "rd-roadmap-2010",
-    title: "Product roadmap & customer focus",
-    subtitle: "Efficiency, emissions, and new products",
-    imageSeed: "mapna-rd-roadmap",
-    paragraphs: [
-      "By 2010, MAPNA had developed a potential to process, sum up and solve problems based on customer feedback analysis. Reduction of operation, maintenance, and manufacturing costs and reduction of emissions were on the top of agenda for the R&D unit. With an eye on market demands, MAPNA and its R&D unit carried out projects to increase efficiency and production capacity, design and manufacture water and electricity cogeneration systems, and develop new products.",
-      "The second edition of MAPNA Product Roadmap became effective in 2011 with diversification of products as its centerpiece. Rail industry projects received special attention in the new roadmap document.",
-    ],
-  },
-  {
-    id: "rd-technology",
-    title: "Technology depth & infrastructure",
-    subtitle: "Labs, casting, and indigenous capability",
-    imageSeed: "mapna-rd-laboratory",
-    paragraphs: [
-      "Portfolio diversification could not take place before certain designing and manufacturing knowhow however. Increasing the efficiency of gas turbines, for example, depended on increasing turbine inlet temperature, which in turn required improvements in cooling, casting, and coatings technologies as well as the technical knowledge on three-dimensional design of blades and the combustion chamber.",
-      "Acquisition of necessary technological equipment revealed itself as a critical requirement at this point. Thus, major technological development plans were put on the agenda including: directional solidification, single crystal growth through freezing, as well as manufacturing aging laboratories, fuel and combustion laboratories, and CFD laboratories. MAPNA entered the technological improvement and monitoring phase with implementation of product development and technology improvement projects. Through indigenous R&D and interaction with other enterprises, the group aimed to increase productivity and competitiveness.",
-    ],
-  },
-  {
-    id: "rd-2014-shift",
-    title: "Long-term coordination",
-    subtitle: "Next-generation technology focus",
-    imageSeed: "mapna-rd-innovation",
-    paragraphs: [
-      "From 2014, MAPNA shifted focus towards direction and coordination of long-term projects, consigning short- and middle-term projects to its business units. New missions were defined for the R&D unit to: focus on next-generation technology and products, acquire emerging technological innovations, venture into new scientific and technological discoveries and forecast future possibilities.",
-    ],
-  },
-  {
-    id: "tech-management",
-    title: "Technology management system",
-    subtitle: "Strategic alignment with business goals",
-    imageSeed: "mapna-rd-strategy",
-    type: "table",
-    tableCaption: "Competitive position vs. competitive impact",
-    tableRows: [
-      { position: "Clear Leader", impact: "Base Technology" },
-      { position: "Strong", impact: "Key Technology" },
-      { position: "Favorable", impact: "Pacing Technology" },
-      { position: "Tenable", impact: "Emerging Technology" },
-      { position: "Weak", impact: "" },
+    location: "MAPNA R&D centers",
+    bullets: [
+      "MGT-70 (3) gas turbine — in-house design comparable to international models.",
+      "R&D units across subsidiaries: casting, combustion, CFD, and materials labs.",
+      "Product roadmap alignment from licensed producer to indigenous technology owner.",
     ],
     paragraphs: [
-      "The existing processes in MAPNA Group's Technology Management System enable the enterprise to manage research and development projects in consistency with its business strategies and with the objective of optimizing added value. The starting point in development of technology strategy processes is identification of technological needs in order to improve the status quo in line with business strategies.",
-      "Technological capability assessment requires a complete mapping of technological innovations related to the MAPNA Group's business activities to identify the impact of technology on competitiveness and to identify MAPNA Group's level of competitiveness.",
-      "Strategic technological objectives are defined after extracting the results of the analyses described above. The goal is to determine what technology leads to what level of capability and during what time. Decisions concerning MAPNA's investment in certain technological fields, the desired level of accomplishment and the timing trigger another important strategic decision, i.e., how to achieve a desired level of capability in a certain technological field.",
+      "MAPNA's R&D department, established in the late 2000s, underpins every facility in this portfolio — translating scientific capability into synchronized megawatts and long-term competitiveness in power and rail.",
     ],
-  },
-  {
-    id: "km-foundations",
-    title: "Knowledge management",
-    subtitle: "Building the R&D network",
-    imageSeed: "mapna-rd-knowledge",
-    paragraphs: [
-      "Fundamental restructuring of the group in 2007 coincided with establishment of the Research and Development Deputy and setting up R&D units in subsidiary companies. Through the newly-established unit, processes and regulations were developed and finalized for definition and implementation of research projects.",
-      "MAPNA launched its knowledge-based activities afterwards; holding seminars, supporting publication of books and presenting scientific papers at international conferences. In 2009, the senior managers approved formation of a knowledge management team and supported implementation and creation of a knowledge management cycle based on up-to-date knowledge. The primary goal was to collect and share knowledge and experience derived from two main procedures: completed projects and foreign partners.",
-      "Supporting research activities, such as MSc and PhD theses, was part of the Group's agenda to motivate the development of a knowledge network both at the Group level and in cooperation with universities. In cooperation with various universities, MAPNA organizes the annual \"Conference on the Thermal Power Industry\", aimed to collect, review and improve research projects in the power generation industry.",
-    ],
-  },
-  {
-    id: "km-strategy",
-    title: "Strategy-based knowledge management",
-    subtitle: "From technology-based to group-wide synergy",
-    imageSeed: "mapna-rd-conference",
-    paragraphs: [
-      "A new approach was introduced in 2010. Following suggestions by the MAPNA Group's knowledge management team, introduction of novel knowledge management methodologies, analysis of the status of the MAPNA Group's knowledge management system and consultation with international experts, the technology-based approach gave its position to a strategy-based approach. This basic turn came along with a focus on research and innovation as MAPNA's new strategic plan, and a renewed emphasis on synergic knowledge-sharing at the group level. The Group developed its \"Knowledge Management Strategy Document\" in September 2012.",
-      "Following ratification of this document and implementation of the knowledge assets mapping methodology, MAPNA Group oriented towards becoming a knowledge-based company. Market and industry, production, and employee knowledge were determined as the three key areas of the Group's concern. The \"Knowledge Management Strategy Document\" was drafted based on a detailed study of MAPNA Group's status quo. Based on this sound perception, the various stages outlined in the document are to be implemented at the group level for the sake of optimal monitoring of the progress and development of knowledge management.",
-    ],
-  },
-  {
-    id: "km-implementation",
-    title: "Protecting & sharing knowledge assets",
-    subtitle: "Pilot subsidiaries and employee expertise",
-    imageSeed: "mapna-rd-team",
-    paragraphs: [
-      "Considering the ultimate goal group-level knowledge-sharing, three subsidiaries of the Group were selected, in addition to the Parent Company itself, as cases for a pilot study aimed to ultimately extend knowledge management to all subsidiaries. In order to share and protect key knowledge assets, a \"Knowledge Sharing and Protection Policy\" is also being compiled. Meanwhile, special committees have been established to protect intellectual property rights and provide access to knowledge for external users and employees.",
-      "In the first phase of the deployment of the \"Knowledge Management Strategy Document\", the MAPNA Group has given priority to implementation of four of the twelve strategic requirements according to the five-year plan. To this end, data on the knowledge of employees, partners, customers and other stakeholders have been collected, developed and shared to be used for fostering innovative ideas.",
-      "Since 2008, MAPNA has been able to collect data on employee knowledge by providing the required infrastructure – including adoption of policies aimed to support authoring and translating specialized books relevant to MAPNA activities by employees; publishing articles at top tier academic journals; presenting in-group research in high-status conferences; developing software applications for receiving feedback, experience and knowledge from personnel, as well as hosting expert meetings with clients, revision sessions, and communities of practice.",
+    image: POWERPLANT_IMAGE_ALT,
+    specs: [
+      { label: "Focus", value: "Gas turbine & CCPP technology" },
+      { label: "Capability", value: "Design, manufacture, integration" },
+      { label: "Labs", value: "CFD, combustion, casting, coatings" },
+      { label: "Strategic goal", value: "Indigenous product roadmap" },
     ],
   },
 ] as const;
+
+export const RD_FACILITY_PLANTS: HeroPowerPlant[] = HERO_POWER_PLANTS.filter((plant) =>
+  RD_SLIDES.some((slide) => slide.mapPlantId === plant.id),
+);
+
+export function getRdSlideIndexByPlantId(plantId: string): number {
+  return RD_SLIDES.findIndex((slide) => slide.mapPlantId === plantId);
+}
 
 export function rdSlideState(
   index: number,
@@ -135,8 +220,4 @@ export function rdSlideState(
   if (index === activeIndex) return "active";
   if (index < activeIndex) return "before";
   return "after";
-}
-
-export function rdImageUrl(seed: string, width = 1920, height = 1080) {
-  return picsumUrl(seed, width, height);
 }

@@ -1,16 +1,19 @@
+import { StatsBar } from "@/app/_components/StatsBar";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   buildPageGraphSchema,
   buildPageMetadata,
   COMPANY_BREADCRUMB,
 } from "@/lib/seo";
+import { RD_PORTFOLIO_STATS } from "@/lib/rdContent";
 import { RdContentSlider } from "./_components/RdContentSlider";
-import { RdIntroSection } from "./_components/RdIntroSection";
+import { RdHero } from "./_components/RdHero";
+import { RdMapSection } from "./_components/RdMapSection";
 
 const PATH = "/company/rd";
 const TITLE = "Research & Development";
 const DESCRIPTION =
-  "MAPNA Group research and development — product roadmaps, technology management, knowledge sharing, and indigenous innovation across power and rail industries.";
+  "MAPNA Group R&D and indigenous power generation — flagship combined-cycle and gas turbine facilities, EPC delivery, and technology localization across Iran.";
 
 export const metadata = buildPageMetadata({
   title: TITLE,
@@ -28,7 +31,9 @@ export default function ResearchDevelopmentPage() {
   return (
     <>
       <JsonLd data={pageSchema} />
-      <RdIntroSection />
+      <RdHero />
+      <StatsBar stats={[...RD_PORTFOLIO_STATS]} size="compact" />
+      <RdMapSection />
       <RdContentSlider />
     </>
   );
