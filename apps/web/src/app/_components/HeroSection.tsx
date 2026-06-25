@@ -37,16 +37,7 @@ export function HeroSection({
   return (
     <section className="hero-section relative h-screen min-h-[600px] w-full overflow-hidden">
       <div className="hero-cover-media" aria-hidden="true">
-        <Image
-          src={imageUrl}
-          alt={imageAlt}
-          fill
-          priority
-          className="hero-cover-image object-cover"
-          sizes="100vw"
-        />
-      </div>
-      <div className="hero-overlay" aria-hidden="true" />
+      <div className="w-full h-full absolute bg-black/50 backdrop-blur-md"></div>
 
       <div className="hero-layout">
         <div className="hero-copy">
@@ -63,7 +54,7 @@ export function HeroSection({
           </a>
         </div>
 
-        <div className="hero-map-panel">
+        <div className="hero-map-panel z-10">
           <HeroMapPanel autoCycle label={mapLabel} />
         </div>
       </div>
@@ -83,6 +74,7 @@ export function HeroSection({
         >
           <path d="M12 5v14M5 12l7 7 7-7" />
         </svg>
+      </div>
       </div>
     </section>
   );
