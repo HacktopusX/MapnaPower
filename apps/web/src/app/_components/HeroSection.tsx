@@ -31,18 +31,20 @@ export function HeroSection({
   imageUrl = DEFAULTS.imageUrl,
 }: HeroSectionProps = {}) {
   return (
-    <section className="hero-section relative h-screen min-h-[600px] w-full overflow-hidden">
+    <section className="hero-section hero-scroll-section relative w-full">
       <div className="hero-cover-media" aria-hidden="true">
-        <Image
-          src={imageUrl}
-          alt="Industrial power plant facility at dusk"
-          fill
-          priority
-          className="hero-cover-image object-cover"
-          sizes="100vw"
-        />
+        <div className="hero-cover-image-frame">
+          <Image
+            src={imageUrl}
+            alt="Industrial power plant facility at dusk"
+            fill
+            priority
+            className="hero-cover-image object-cover"
+            sizes="100vw"
+          />
+        </div>
+        <div className="hero-overlay" aria-hidden="true" />
       </div>
-      <div className="hero-overlay" aria-hidden="true" />
 
       <div className="hero-layout">
         <div className="hero-copy">
@@ -62,12 +64,11 @@ export function HeroSection({
         <div className="hero-map-panel">
           <HeroMapPanel autoCycle />
         </div>
-      </div>
 
-      <div
-        className="absolute bottom-6 start-1/2 -translate-x-1/2 text-white/60"
-        aria-hidden="true"
-      >
+        <div
+          className="hero-scroll-cue absolute bottom-6 start-1/2 -translate-x-1/2 text-white/60"
+          aria-hidden="true"
+        >
         <svg
           width="24"
           height="24"
@@ -79,6 +80,7 @@ export function HeroSection({
         >
           <path d="M12 5v14M5 12l7 7 7-7" />
         </svg>
+        </div>
       </div>
     </section>
   );

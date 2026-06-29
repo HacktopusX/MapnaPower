@@ -2,14 +2,11 @@
 
 .news-hero {
   position: relative;
-  min-height: clamp(480px, 72vh, 720px);
+  --hero-scroll-height: clamp(480px, 72vh, 720px);
   color: #fff;
-  overflow: hidden;
 }
 
 .news-hero-media {
-  position: absolute;
-  inset: 0;
   z-index: 0;
 }
 
@@ -423,7 +420,8 @@
 }
 
 .news-article-hero {
-  min-height: clamp(360px, 50vh, 520px);
+  position: relative;
+  --hero-scroll-height: clamp(360px, 50vh, 520px);
 }
 
 .news-article-hero-overlay {

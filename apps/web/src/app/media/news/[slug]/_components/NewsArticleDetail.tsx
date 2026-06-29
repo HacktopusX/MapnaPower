@@ -29,16 +29,20 @@ export function NewsArticleDetail({ slug, heroImageUrl }: NewsArticleDetailProps
     <>
       <NewsArticleAnalytics slug={article.slug} category={article.category} />
       <article className="news-article">
-        <header className="news-article-hero relative">
-          <Image
-            src={headerImageUrl}
-            alt={article.title}
-            fill
-            priority
-            className="object-cover"
-            sizes="100vw"
-          />
-          <div className="news-article-hero-overlay" />
+        <header className="news-article-hero hero-scroll-section">
+          <div className="hero-cover-media" aria-hidden="true">
+            <div className="hero-cover-image-frame">
+              <Image
+                src={headerImageUrl}
+                alt={article.title}
+                fill
+                priority
+                className="object-cover"
+                sizes="100vw"
+              />
+            </div>
+            <div className="news-article-hero-overlay" />
+          </div>
           <div className="container-content news-article-hero-copy">
             <span className="news-article-category">{article.category}</span>
             <time className="mt-4 block text-sm text-white/80" dateTime={article.publishedAt}>

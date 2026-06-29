@@ -51,6 +51,14 @@
   padding: 0;
 }
 
+.site-nav-mega-trigger {
+  align-items: center;
+}
+
+.site-nav-trigger--chevron {
+  padding-inline: 4px;
+}
+
 .site-nav-search {
   display: flex;
   align-items: center;

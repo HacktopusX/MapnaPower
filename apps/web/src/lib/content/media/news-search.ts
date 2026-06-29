@@ -52,31 +52,3 @@ export function buildNewsSearchUrl(filters: NewsSearchFilters): string {
   const query = params.toString();
   return query ? `/media/news/search?${query}` : "/media/news/search";
 }
-
-export function parseNewsSearchParams(
-  searchParams: Record<string, string | string[] | undefined>,
-): NewsSearchFilters {
-  const read = (key: string) => {
-    const value = searchParams[key];
-    return Array.isArray(value) ? value[0] : value;
-  };
-
-  const sort = read("sort");
-  const sector = read("sector");
-
-  return {
-    q: read("q") ?? "",
-    category: read("category") ?? undefined,
-    sector:
-      sector && sector !== "all" && isNewsSector(sector) ? sector : sector === "all" ? "all" : undefined,
-    dateFrom: read("dateFrom") ?? undefined,
-    dateTo: read("dateTo") ?? undefined,
-    sort: sort === "newest" || sort === "oldest" || sort === "relevance" ? sort : undefined,
-    page: Number(read("page")) || 1,
-    limit: Number(read("limit")) || 12,
-  };
-}
-
-function isNewsSector(value: string): value is NewsSector {
-  return ["power", "oil-gas", "rail", "rd", "corporate"].includes(value);
-}

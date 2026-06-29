@@ -6,6 +6,7 @@ import { CMS_TAGS } from "@mapna/config/cms-cache-tags";
 import type { CmsMedia, CmsNavItem, CmsNavLink, CmsNavigation, CmsNavPageRef } from "../cms/types";
 import { cmsFetchOrNull } from "../cms/fetch";
 import { resolveMediaUrl } from "../cms/media";
+import { resolveCmsString } from "../cms/resolve-string";
 import { DEFAULT_NAV_ITEMS, type FeaturedItem, type MegaMenuColumn, type NavItem, type NavLink } from "./config";
 import { resolvePagePath } from "./page-path";
 
@@ -27,16 +28,16 @@ function resolveNavLink(link: CmsNavLink): NavLink | null {
   if (link.linkType === "page" && isPopulatedPage(link.page)) {
     const page = link.page;
     const href = resolvePagePath(page);
-    const label = link.label?.trim() || page.title;
+    const label = resolveCmsString(link.label) || resolveCmsString(page.title);
     if (!label || !href) return null;
     return { label, href };
   }
 
-  const href = link.href?.trim();
+  const href = resolveCmsString(link.href);
   if (!href) return null;
 
   return {
-    label: link.label?.trim() || href,
+    label: resolveCmsString(link.label) || href,
     href,
   };
 }
@@ -45,7 +46,8 @@ function resolveFeaturedImage(
   image: CmsMedia | string | null | undefined,
   imageUrl: string | null | undefined,
 ): string | null {
-  if (imageUrl?.trim()) return imageUrl.trim();
+  const resolvedUrl = resolveCmsString(imageUrl);
+  if (resolvedUrl) return resolvedUrl;
   if (typeof image === "object" && image?.url) {
     return resolveMediaUrl(image) ?? null;
   }
@@ -55,7 +57,7 @@ function resolveFeaturedImage(
 function transformColumn(column: NonNullable<NonNullable<CmsNavItem & { type: "mega" }>["columns"]>[number]): MegaMenuColumn {
   const sections =
     column.sections?.map((section) => ({
-      title: section.title,
+      title: resolveCmsString(section.title),
       links: (section.links ?? [])
         .map((link) => resolveNavLink(link))
         .filter((link): link is NavLink => link !== null),
@@ -66,10 +68,10 @@ function transformColumn(column: NonNullable<NonNullable<CmsNavItem & { type: "m
       const image = resolveFeaturedImage(item.image, item.imageUrl);
       if (!image) return null;
       return {
-        title: item.title,
-        href: item.href,
+        title: resolveCmsString(item.title),
+        href: resolveCmsString(item.href),
         image,
-        imageAlt: item.imageAlt?.trim() || item.title,
+        imageAlt: resolveCmsString(item.imageAlt) || resolveCmsString(item.title),
       };
     })
     .filter((item): item is FeaturedItem => item !== null);
@@ -86,7 +88,7 @@ function transformColumn(column: NonNullable<NonNullable<CmsNavItem & { type: "m
     imageSrc && imageLinks.length > 0
       ? {
           src: imageSrc,
-          alt: column.image?.alt?.trim() || "Navigation",
+          alt: resolveCmsString(column.image?.alt) || "Navigation",
           links: imageLinks,
         }
       : undefined;
@@ -99,14 +101,15 @@ function transformColumn(column: NonNullable<NonNullable<CmsNavItem & { type: "m
 }
 
 function transformNavItem(item: CmsNavItem, index: number): NavItem | null {
-  const id = item.navKey?.trim() || slugifyNavKey(item.label) || `nav-item-${index}`;
+  const label = resolveCmsString(item.label);
+  const id = item.navKey?.trim() || slugifyNavKey(label) || `nav-item-${index}`;
 
   if (item.type === "link") {
     const resolved = resolveNavLink(item);
     if (!resolved) return null;
     return {
       id,
-      label: item.label,
+      label: label || resolved.label,
       type: "link",
       href: resolved.href,
     };
@@ -121,10 +124,16 @@ function transformNavItem(item: CmsNavItem, index: number): NavItem | null {
 
   if (columns.length === 0) return null;
 
+  const overviewLink =
+    item.linkType === "page" && isPopulatedPage(item.page)
+      ? resolvePagePath(item.page)
+      : resolveCmsString(item.href) || undefined;
+
   return {
     id,
-    label: item.label,
+    label: label || id,
     type: "mega",
+    href: overviewLink,
     columns,
   };
 }

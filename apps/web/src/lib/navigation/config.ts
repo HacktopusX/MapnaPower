@@ -29,6 +29,7 @@ export interface NavMegaItem {
   id: string;
   label: string;
   type: "mega";
+  href?: string;
   columns: MegaMenuColumn[];
 }
 
@@ -207,12 +208,14 @@ export const DEFAULT_NAV_ITEMS: NavItem[] = [
     id: "shareholders",
     label: "Shareholders",
     type: "mega",
+    href: "/shareholders",
     columns: [
       {
         sections: [
           {
             title: "Investor Relations",
             links: [
+              { label: "Shareholders Overview", href: "/shareholders" },
               { label: "Stock Information", href: "/shareholders/stock" },
               { label: "Financial Reports", href: "/shareholders/reports" },
               { label: "Corporate Governance", href: "/shareholders/governance" },
@@ -248,6 +251,3 @@ export const DEFAULT_NAV_ITEMS: NavItem[] = [
   },
   { id: "contact", label: "Contact", type: "link", href: "#contact" },
 ];
-
-/** @deprecated Use DEFAULT_NAV_ITEMS or getNavigationItems() */
-export const NAV_ITEMS = DEFAULT_NAV_ITEMS;

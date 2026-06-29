@@ -4,16 +4,18 @@ import { RD_HERO } from "@/lib/content/company/rd";
 
 export function RdHero() {
   return (
-    <section className="rd-hero" aria-labelledby="rd-hero-title">
+    <section className="rd-hero hero-scroll-section" aria-labelledby="rd-hero-title">
       <div className="rd-hero-media hero-cover-media" aria-hidden="true">
-        <Image
-          src={RD_HERO.backgroundImage}
-          alt=""
-          fill
-          priority
-          className="object-cover object-center"
-          sizes="100vw"
-        />
+        <div className="hero-cover-image-frame">
+          <Image
+            src={RD_HERO.backgroundImage}
+            alt=""
+            fill
+            priority
+            className="object-cover object-center"
+            sizes="100vw"
+          />
+        </div>
         <div className="rd-hero-overlay" />
       </div>
 

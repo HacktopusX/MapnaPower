@@ -48,7 +48,8 @@ export const topLevelLinkTargetFields = [
       { label: "Custom URL", value: "custom" },
     ],
     admin: {
-      condition: (_, siblingData) => siblingData?.type === "link",
+      condition: (_, siblingData) =>
+        siblingData?.type === "link" || siblingData?.type === "mega",
     },
   },
   {
@@ -57,7 +58,8 @@ export const topLevelLinkTargetFields = [
     relationTo: "pages",
     admin: {
       condition: (_, siblingData) =>
-        siblingData?.type === "link" && siblingData?.linkType === "page",
+        (siblingData?.type === "link" || siblingData?.type === "mega") &&
+        siblingData?.linkType === "page",
     },
     filterOptions: {
       status: { equals: "published" },
@@ -68,8 +70,9 @@ export const topLevelLinkTargetFields = [
     type: "text",
     admin: {
       condition: (_, siblingData) =>
-        siblingData?.type === "link" && siblingData?.linkType === "custom",
-      description: "e.g. /company/about or #contact",
+        (siblingData?.type === "link" || siblingData?.type === "mega") &&
+        siblingData?.linkType === "custom",
+      description: "Landing URL for simple links, or optional overview URL for mega menus.",
     },
   },
 ] as const satisfies Field[];

@@ -53,6 +53,7 @@ export const SECTOR_FILTERS: { id: "all" | NewsSector; label: string }[] = [
 export const IR_SIDEBAR = {
   title: "Investor Relations",
   links: [
+    { label: "Shareholders Overview", href: "/shareholders" },
     { label: "Financial Reports", href: "/shareholders/reports" },
     { label: "Annual Reports", href: "/shareholders/annual-reports" },
     { label: "Investor Calendar", href: "/shareholders/calendar" },

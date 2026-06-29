@@ -412,19 +412,40 @@ function NavIsland({ isDesktop, items }: NavIslandProps) {
                         className="relative"
                         onMouseEnter={() => setActiveMenu(item.id)}
                       >
-                        <button
-                          type="button"
-                          id={`nav-trigger-${item.id}`}
-                          className={`site-nav-link site-nav-trigger whitespace-nowrap ${
-                            expanded ? "site-nav-link--active" : ""
-                          }`}
-                          aria-expanded={expanded}
-                          aria-controls={`mega-menu-${item.id}`}
-                          onClick={() => toggleMegaMenu(item.id)}
-                        >
-                          {item.label}
-                          <NavChevron expanded={expanded} />
-                        </button>
+                        {item.href ? (
+                          <div className="site-nav-mega-trigger flex items-center gap-1">
+                            <a href={item.href} className="site-nav-link whitespace-nowrap">
+                              {item.label}
+                            </a>
+                            <button
+                              type="button"
+                              id={`nav-trigger-${item.id}`}
+                              className={`site-nav-link site-nav-trigger site-nav-trigger--chevron whitespace-nowrap ${
+                                expanded ? "site-nav-link--active" : ""
+                              }`}
+                              aria-expanded={expanded}
+                              aria-controls={`mega-menu-${item.id}`}
+                              aria-label={`${item.label} menu`}
+                              onClick={() => toggleMegaMenu(item.id)}
+                            >
+                              <NavChevron expanded={expanded} />
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            id={`nav-trigger-${item.id}`}
+                            className={`site-nav-link site-nav-trigger whitespace-nowrap ${
+                              expanded ? "site-nav-link--active" : ""
+                            }`}
+                            aria-expanded={expanded}
+                            aria-controls={`mega-menu-${item.id}`}
+                            onClick={() => toggleMegaMenu(item.id)}
+                          >
+                            {item.label}
+                            <NavChevron expanded={expanded} />
+                          </button>
+                        )}
                       </li>
                     );
                   })}

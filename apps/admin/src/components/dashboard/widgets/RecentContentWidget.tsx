@@ -1,6 +1,7 @@
 import type { WidgetServerProps } from "payload";
 
 import { MapnaWidgetCard } from "@/components/dashboard/MapnaWidgetCard";
+import { resolveLocalizedString } from "@/lib/resolveLocalizedString";
 
 type RecentItem = {
   collection: "pages" | "news" | "publications";
@@ -46,7 +47,7 @@ export default async function RecentContentWidget({ req }: WidgetServerProps) {
       href: `/admin/collections/pages/${doc.id}`,
       id: doc.id,
       status: formatStatus(doc.status),
-      title: doc.title,
+      title: resolveLocalizedString(doc.title),
       updatedAt: doc.updatedAt,
     })),
     ...news.docs.map((doc) => ({
@@ -54,7 +55,7 @@ export default async function RecentContentWidget({ req }: WidgetServerProps) {
       href: `/admin/collections/news/${doc.id}`,
       id: doc.id,
       status: formatStatus(doc.status),
-      title: doc.title,
+      title: resolveLocalizedString(doc.title),
       updatedAt: doc.updatedAt,
     })),
     ...publications.docs.map((doc) => ({
@@ -62,7 +63,7 @@ export default async function RecentContentWidget({ req }: WidgetServerProps) {
       href: `/admin/collections/publications/${doc.id}`,
       id: doc.id,
       status: formatStatus(doc.status),
-      title: doc.title,
+      title: resolveLocalizedString(doc.title),
       updatedAt: doc.updatedAt,
     })),
   ]

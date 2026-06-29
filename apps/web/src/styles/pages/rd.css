@@ -191,22 +191,15 @@
   background: rgba(248, 249, 250, 0.85);
 }
 
-.rd-intro-figure figcaption {
-  margin: 0;
-}
-
 /* R&D hero — full-bleed facility showcase opener */
 .rd-hero {
   position: relative;
-  overflow: hidden;
+  --hero-scroll-height: clamp(520px, 82vh, 860px);
   padding-bottom: 74px;
 }
 
 .rd-hero-media {
-  position: absolute;
-  inset: 0;
   z-index: 0;
-  overflow: hidden;
 }
 
 .rd-hero-media img {

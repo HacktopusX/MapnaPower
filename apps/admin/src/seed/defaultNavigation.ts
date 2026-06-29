@@ -171,12 +171,15 @@ export const DEFAULT_NAVIGATION_ITEMS = [
     label: "Shareholders",
     navKey: "shareholders",
     type: "mega" as const,
+    linkType: "custom" as const,
+    href: "/shareholders",
     columns: [
       {
         sections: [
           {
             title: "Investor Relations",
             links: [
+              { linkType: "custom" as const, label: "Shareholders Overview", href: "/shareholders" },
               { linkType: "custom" as const, label: "Stock Information", href: "/shareholders/stock" },
               { linkType: "custom" as const, label: "Financial Reports", href: "/shareholders/reports" },
               {

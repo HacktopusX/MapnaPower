@@ -4,16 +4,18 @@ import { ABOUT_HERO } from "@/lib/content/company/about";
 
 export function AboutHero() {
   return (
-    <section className="about-hero" aria-labelledby="about-hero-title">
+    <section className="about-hero hero-scroll-section" aria-labelledby="about-hero-title">
       <div className="about-hero-media hero-cover-media" aria-hidden="true">
-        <Image
-          src={ABOUT_HERO.backgroundImage}
-          alt=""
-          fill
-          priority
-          className="object-cover object-center"
-          sizes="100vw"
-        />
+        <div className="hero-cover-image-frame">
+          <Image
+            src={ABOUT_HERO.backgroundImage}
+            alt=""
+            fill
+            priority
+            className="object-cover object-center"
+            sizes="100vw"
+          />
+        </div>
         <div className="about-hero-overlay" />
       </div>
 

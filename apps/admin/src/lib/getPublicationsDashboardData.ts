@@ -1,6 +1,7 @@
 import type { Payload } from "payload";
 
 import { PUBLICATION_CATEGORIES } from "@/collections/Publications";
+import { resolveLocalizedString, type LocalizedValue } from "@/lib/resolveLocalizedString";
 
 export type PublicationRow = {
   id: string;
@@ -28,25 +29,25 @@ const CATEGORY_LABELS = Object.fromEntries(
 
 function mapPublication(doc: {
   id: string | number;
-  title: string;
-  slug: string;
+  title: LocalizedValue;
+  slug: LocalizedValue;
   category: string;
   status?: string | null;
   publishedAt?: string | null;
   featured?: boolean | null;
-  authorName?: string | null;
+  authorName?: LocalizedValue;
   readMinutes?: number | null;
 }): PublicationRow {
   return {
     id: String(doc.id),
-    title: doc.title,
-    slug: doc.slug,
+    title: resolveLocalizedString(doc.title),
+    slug: resolveLocalizedString(doc.slug),
     category: doc.category,
     categoryLabel: CATEGORY_LABELS[doc.category] ?? doc.category,
     status: doc.status ?? "draft",
     publishedAt: doc.publishedAt ?? null,
     featured: Boolean(doc.featured),
-    authorName: doc.authorName ?? null,
+    authorName: resolveLocalizedString(doc.authorName) || null,
     readMinutes: doc.readMinutes ?? null,
   };
 }

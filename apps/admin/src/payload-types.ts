@@ -78,6 +78,7 @@ export interface Config {
     pages: Page;
     news: News;
     publications: Publication;
+    'shareholder-reports': ShareholderReport;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -90,6 +91,7 @@ export interface Config {
     pages: PagesSelect<false> | PagesSelect<true>;
     news: NewsSelect<false> | NewsSelect<true>;
     publications: PublicationsSelect<false> | PublicationsSelect<true>;
+    'shareholder-reports': ShareholderReportsSelect<false> | ShareholderReportsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -415,6 +417,35 @@ export interface Publication {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "shareholder-reports".
+ */
+export interface ShareholderReport {
+  id: string;
+  title: string;
+  /**
+   * Stable id used for static fallback overrides (e.g. annual-2024).
+   */
+  slug: string;
+  category: 'annual' | 'quarterly' | 'financial' | 'presentations' | 'governance' | 'agm' | 'calendar';
+  description?: string | null;
+  /**
+   * Downloadable report file. Until uploaded, the public site uses the static fallback path.
+   */
+  file?: (string | null) | Media;
+  format: 'pdf' | 'xlsx' | 'pptx';
+  /**
+   * Display size, e.g. "4.2 MB".
+   */
+  fileSizeLabel?: string | null;
+  publishedAt?: string | null;
+  status?: ('draft' | 'published') | null;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -456,6 +487,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'publications';
         value: string | Publication;
+      } | null)
+    | ({
+        relationTo: 'shareholder-reports';
+        value: string | ShareholderReport;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -693,6 +728,25 @@ export interface PublicationsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "shareholder-reports_select".
+ */
+export interface ShareholderReportsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  category?: T;
+  description?: T;
+  file?: T;
+  format?: T;
+  fileSizeLabel?: T;
+  publishedAt?: T;
+  status?: T;
+  metaTitle?: T;
+  metaDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -753,7 +807,7 @@ export interface Navigation {
         linkType?: ('page' | 'custom') | null;
         page?: (string | null) | Page;
         /**
-         * e.g. /company/about or #contact
+         * Landing URL for simple links, or optional overview URL for mega menus.
          */
         href?: string | null;
         columns?:

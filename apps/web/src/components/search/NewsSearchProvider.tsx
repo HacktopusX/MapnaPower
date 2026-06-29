@@ -64,7 +64,3 @@ export function useNewsSearch(): NewsSearchContextValue {
   }
   return context;
 }
-
-export function useOptionalNewsSearch(): NewsSearchContextValue | null {
-  return useContext(NewsSearchContext);
-}

@@ -4,13 +4,14 @@ import { draftMode } from "next/headers";
 
 import { CMS_TAGS } from "@mapna/config/cms-cache-tags";
 
-import type { CmsNews, CmsPage, CmsPublication } from "./types";
+import { normalizeCmsNews } from "./normalize-news";
+import type { CmsNews, CmsPage, CmsPublication, CmsShareholderReport } from "./types";
 import { cmsFetch, cmsFetchOrNull } from "./fetch";
 
 const PAYLOAD_URL = process.env.PAYLOAD_URL ?? "http://localhost:3001";
 const PAYLOAD_SECRET = process.env.PAYLOAD_SECRET;
 
-export type { CmsMedia, CmsNews, CmsPage, CmsPublication } from "./types";
+export type { CmsMedia, CmsNews, CmsPage, CmsPublication, CmsShareholderReport } from "./types";
 export { picsumUrl } from "../assets/images";
 export { resolveMediaUrl } from "./media";
 
@@ -99,8 +100,8 @@ async function fetchBreakingNewsToasts(): Promise<CmsNews[]> {
     const res = await cmsFetchOrNull(`${PAYLOAD_URL}/api/news?${params}`);
 
     if (res?.ok) {
-      const json = (await res.json()) as { docs?: CmsNews[] };
-      return json.docs ?? [];
+      const json = (await res.json()) as { docs?: Parameters<typeof normalizeCmsNews>[0][] };
+      return (json.docs ?? []).map(normalizeCmsNews);
     }
 
     if (res) {
@@ -137,8 +138,9 @@ async function fetchNewsArticleBySlug(slug: string): Promise<CmsNews | null> {
       return null;
     }
 
-    const json = (await res.json()) as { docs?: CmsNews[] };
-    return json.docs?.[0] ?? null;
+    const json = (await res.json()) as { docs?: Parameters<typeof normalizeCmsNews>[0][] };
+    const doc = json.docs?.[0];
+    return doc ? normalizeCmsNews(doc) : null;
   } catch (error) {
     console.warn("[cms] News article fetch error:", error);
     return null;
@@ -169,8 +171,8 @@ async function fetchPublishedNewsArticles(): Promise<CmsNews[]> {
       return [];
     }
 
-    const json = (await res.json()) as { docs?: CmsNews[] };
-    return json.docs ?? [];
+    const json = (await res.json()) as { docs?: Parameters<typeof normalizeCmsNews>[0][] };
+    return (json.docs ?? []).map(normalizeCmsNews);
   } catch (error) {
     console.warn("[cms] News articles fetch error:", error);
     return [];
@@ -242,3 +244,37 @@ async function fetchPublicationBySlug(slug: string): Promise<CmsPublication | nu
 }
 
 export const getPublicationBySlug = cache(fetchPublicationBySlug);
+
+async function fetchPublishedShareholderReports(): Promise<CmsShareholderReport[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CMS_TAGS.shareholderReportsList, CMS_TAGS.shareholderReports);
+
+  const params = new URLSearchParams({
+    "where[status][equals]": "published",
+    sort: "-publishedAt",
+    depth: "1",
+    limit: "200",
+  });
+
+  try {
+    const res = await cmsFetchOrNull(`${PAYLOAD_URL}/api/shareholder-reports?${params}`);
+
+    if (!res?.ok) {
+      if (res) {
+        console.warn(
+          `[cms] Failed to load shareholder reports: ${res.status} ${res.statusText}`,
+        );
+      }
+      return [];
+    }
+
+    const json = (await res.json()) as { docs?: CmsShareholderReport[] };
+    return json.docs ?? [];
+  } catch (error) {
+    console.warn("[cms] Shareholder reports fetch error:", error);
+    return [];
+  }
+}
+
+export const getPublishedShareholderReports = cache(fetchPublishedShareholderReports);

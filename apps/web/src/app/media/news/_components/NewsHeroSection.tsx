@@ -9,16 +9,18 @@ type NewsHeroSectionProps = {
 
 export function NewsHeroSection({ heroImageUrl }: NewsHeroSectionProps) {
   return (
-    <section className="news-hero" aria-labelledby="news-hero-title">
-      <div className="news-hero-media" aria-hidden="true">
-        <Image
-          src={heroImageUrl}
-          alt=""
-          fill
-          priority
-          className="object-cover object-center"
-          sizes="100vw"
-        />
+    <section className="news-hero hero-scroll-section" aria-labelledby="news-hero-title">
+      <div className="news-hero-media hero-cover-media" aria-hidden="true">
+        <div className="hero-cover-image-frame">
+          <Image
+            src={heroImageUrl}
+            alt=""
+            fill
+            priority
+            className="object-cover object-center"
+            sizes="100vw"
+          />
+        </div>
         <div className="news-hero-overlay" />
       </div>
 

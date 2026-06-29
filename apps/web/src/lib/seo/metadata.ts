@@ -84,13 +84,6 @@ export type BreadcrumbItem = {
   path: string;
 };
 
-export function buildOrganizationSchema() {
-  return {
-    "@context": "https://schema.org",
-    ...buildOrganizationNode(),
-  };
-}
-
 function buildOrganizationNode() {
   return {
     "@type": "Organization",
@@ -219,4 +212,14 @@ export const SITEMAP_STATIC_PATHS = [
   "/company/rd",
   "/company/awards",
   "/media/news",
+  "/shareholders",
+  "/shareholders/stock",
+  "/shareholders/reports",
+  "/shareholders/governance",
+  "/shareholders/annual-reports",
+  "/shareholders/quarterly-reports",
+  "/shareholders/presentations",
+  "/shareholders/agm",
+  "/shareholders/calendar",
+  "/shareholders/contact",
 ] as const;

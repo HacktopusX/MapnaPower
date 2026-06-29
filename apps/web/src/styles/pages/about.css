@@ -1,15 +1,12 @@
 /* About page — hero (reference layout) */
 .about-hero {
   position: relative;
-  overflow: hidden;
+  --hero-scroll-height: clamp(520px, 82vh, 860px);
   padding-bottom: 74px;
 }
 
 .about-hero-media {
-  position: absolute;
-  inset: 0;
   z-index: 0;
-  overflow: hidden;
 }
 
 .about-hero-media img {

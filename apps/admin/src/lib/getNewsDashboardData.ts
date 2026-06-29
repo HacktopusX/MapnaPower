@@ -2,6 +2,7 @@ import type { Payload } from "payload";
 
 import { MAX_BREAKING_NEWS_ON_TOAST } from "./breakingNewsLimit";
 import { getNewsArticlesVisitsStats, type VisitsTrend } from "./newsAnalytics";
+import { resolveLocalizedString, type LocalizedValue } from "./resolveLocalizedString";
 
 export type NewsArticleRow = {
   id: string;
@@ -28,8 +29,8 @@ export type NewsDashboardData = {
 
 function mapArticle(doc: {
   id: string | number;
-  title: string;
-  slug: string;
+  title: LocalizedValue;
+  slug: LocalizedValue;
   category: string;
   status?: string | null;
   publishedAt?: string | null;
@@ -38,8 +39,8 @@ function mapArticle(doc: {
 }): Omit<NewsArticleRow, "visitsPast24Hours" | "visitsPrevious24Hours" | "visitsTrend"> {
   return {
     id: String(doc.id),
-    title: doc.title,
-    slug: doc.slug,
+    title: resolveLocalizedString(doc.title),
+    slug: resolveLocalizedString(doc.slug),
     category: doc.category,
     status: doc.status ?? "draft",
     publishedAt: doc.publishedAt ?? null,

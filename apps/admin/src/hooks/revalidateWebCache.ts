@@ -95,3 +95,50 @@ export const revalidateWebCacheOnPublicationDelete: CollectionAfterDeleteHook = 
   queueRevalidateWebTags(tags);
   return doc;
 };
+
+export const revalidateWebCacheOnShareholderReportChange: CollectionAfterChangeHook = async ({
+  doc,
+  previousDoc,
+}) => {
+  if (!shouldRevalidatePublishedDoc(doc, previousDoc)) {
+    return doc;
+  }
+
+  const slug = typeof doc.slug === "string" ? doc.slug : null;
+  const tags: string[] = [
+    CMS_TAGS.shareholderReports,
+    CMS_TAGS.shareholderReportsList,
+  ];
+
+  if (slug) {
+    tags.push(CMS_TAGS.shareholderReportSlug(slug));
+  }
+
+  if (typeof doc.category === "string") {
+    tags.push(CMS_TAGS.shareholderReportsCategory(doc.category));
+  }
+
+  queueRevalidateWebTags(tags);
+  return doc;
+};
+
+export const revalidateWebCacheOnShareholderReportDelete: CollectionAfterDeleteHook = async ({
+  doc,
+}) => {
+  const slug = typeof doc.slug === "string" ? doc.slug : null;
+  const tags: string[] = [
+    CMS_TAGS.shareholderReports,
+    CMS_TAGS.shareholderReportsList,
+  ];
+
+  if (slug) {
+    tags.push(CMS_TAGS.shareholderReportSlug(slug));
+  }
+
+  if (typeof doc.category === "string") {
+    tags.push(CMS_TAGS.shareholderReportsCategory(doc.category));
+  }
+
+  queueRevalidateWebTags(tags);
+  return doc;
+};

@@ -268,17 +268,3 @@ export function getRelatedPublications(publication: Publication, limit = 3): Pub
     (p) => p.slug !== publication.slug && p.category === publication.category,
   ).slice(0, limit);
 }
-
-export function searchPublications(query: string): Publication[] {
-  const normalized = query.trim().toLowerCase();
-  if (!normalized) return [...PUBLICATIONS];
-
-  return PUBLICATIONS.filter(
-    (p) =>
-      p.title.toLowerCase().includes(normalized) ||
-      p.excerpt.toLowerCase().includes(normalized) ||
-      p.authorName.toLowerCase().includes(normalized) ||
-      p.tags.some((tag) => tag.toLowerCase().includes(normalized)) ||
-      p.categoryLabel.toLowerCase().includes(normalized),
-  );
-}

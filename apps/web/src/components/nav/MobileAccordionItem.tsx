@@ -25,13 +25,18 @@ export function MobileAccordionItem({
 
   return (
     <div className="mobile-nav-accordion">
+      {item.href ? (
+        <a href={item.href} className="mobile-nav-link" onClick={onNavigate}>
+          {item.label}
+        </a>
+      ) : null}
       <button
         type="button"
         className="mobile-nav-trigger"
         aria-expanded={open}
         onClick={onToggle}
       >
-        {item.label}
+        {item.href ? "Browse sections" : item.label}
         <NavChevron expanded={open} />
       </button>
       {open && (

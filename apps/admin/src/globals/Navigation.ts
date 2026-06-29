@@ -1,6 +1,7 @@
 import type { GlobalConfig } from "payload";
 
 import { navLinkFields, topLevelLinkTargetFields } from "../fields/navLinkFields";
+import { flattenNavigationLocales } from "../hooks/flattenNavigationLocales";
 import { revalidateWebCacheOnNavigationChange } from "../hooks/revalidateWebCacheOnNavigationChange";
 import { DEFAULT_NAVIGATION_ITEMS } from "../seed/defaultNavigation";
 
@@ -49,6 +50,7 @@ export const Navigation: GlobalConfig = {
     update: ({ req }) => Boolean(req.user),
   },
   hooks: {
+    afterRead: [flattenNavigationLocales],
     afterChange: [revalidateWebCacheOnNavigationChange],
   },
   fields: [

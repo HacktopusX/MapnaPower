@@ -9,4 +9,9 @@ export const CMS_TAGS = {
   publicationsList: "cms:publications:list",
   publications: "cms:publications",
   publicationSlug: (slug: string) => `cms:publications:${slug}`,
+  shareholderReportsList: "cms:shareholder-reports:list",
+  shareholderReports: "cms:shareholder-reports",
+  shareholderReportSlug: (slug: string) => `cms:shareholder-reports:${slug}`,
+  shareholderReportsCategory: (category: string) =>
+    `cms:shareholder-reports:category:${category}`,
 } as const;

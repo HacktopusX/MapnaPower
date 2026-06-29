@@ -1,5 +1,6 @@
 export const HERO_POWERPLANT_IMAGE = "/powerplants/Powerplant.png";
 export const ABOUT_HERO_POWERPLANT_IMAGE = "/powerplants/Powerplant-about.png";
+export const SHAREHOLDERS_HERO_IMAGE = "/shareholders/Shareholders.png";
 export const POWERPLANT_IMAGE_ALT = "/powerplants/Powerplan4.png";
 
 /** Rotating facility photos for RD portfolio slides (local assets). */

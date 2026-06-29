@@ -3,9 +3,6 @@ import { Suspense } from "react";
 import { SiteFooter } from "@/components/SiteFooter";
 import { NavBar } from "@/components/NavBar";
 import { BreakingNewsSection } from "./_components/BreakingNewsSection";
-import "@/styles/components/hero.css";
-import "@/styles/components/explore-grid.css";
-import "@/styles/components/breaking-news.css";
 
 export default function HomeLayout({
   children,

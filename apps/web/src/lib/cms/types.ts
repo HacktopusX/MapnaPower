@@ -1,3 +1,5 @@
+import type { LocalizedValue } from "@/lib/cms/resolve-string";
+
 export type CmsMedia = {
   url?: string | null;
   alt?: string | null;
@@ -49,9 +51,9 @@ export type PageLayoutBlock =
 
 export type CmsPage = {
   id: string;
-  title: string;
-  slug: string;
-  path?: string | null;
+  title: LocalizedValue;
+  slug: LocalizedValue;
+  path?: LocalizedValue | null;
   status: string;
   metaTitle?: string | null;
   metaDescription?: string | null;
@@ -61,30 +63,30 @@ export type CmsPage = {
 export type CmsNavPageRef = Pick<CmsPage, "id" | "title" | "slug" | "path">;
 
 export type CmsNavLink = {
-  label?: string | null;
+  label?: LocalizedValue;
   linkType?: "page" | "custom" | null;
-  href?: string | null;
+  href?: LocalizedValue;
   page?: CmsNavPageRef | string | null;
 };
 
 export type CmsNavFeatured = {
-  title: string;
-  href: string;
+  title: LocalizedValue;
+  href: LocalizedValue;
   image?: CmsMedia | string | null;
-  imageUrl?: string | null;
-  imageAlt?: string | null;
+  imageUrl?: LocalizedValue;
+  imageAlt?: LocalizedValue;
 };
 
 export type CmsNavImageColumn = {
   media?: CmsMedia | string | null;
-  imageUrl?: string | null;
-  alt?: string | null;
+  imageUrl?: LocalizedValue;
+  alt?: LocalizedValue;
   links?: CmsNavLink[] | null;
 };
 
 export type CmsNavColumn = {
   sections?: {
-    title: string;
+    title: LocalizedValue;
     links?: CmsNavLink[] | null;
   }[] | null;
   featured?: CmsNavFeatured[] | null;
@@ -93,17 +95,20 @@ export type CmsNavColumn = {
 
 export type CmsNavItem =
   | {
-      label: string;
+      label: LocalizedValue;
       navKey?: string | null;
       type: "link";
       linkType?: "page" | "custom" | null;
-      href?: string | null;
+      href?: LocalizedValue;
       page?: CmsNavPageRef | string | null;
     }
   | {
-      label: string;
+      label: LocalizedValue;
       navKey?: string | null;
       type: "mega";
+      href?: LocalizedValue | null;
+      linkType?: "page" | "custom" | null;
+      page?: CmsNavPageRef | string | null;
       columns?: CmsNavColumn[] | null;
     };
 
@@ -136,5 +141,18 @@ export type CmsPublication = {
   featured?: boolean | null;
   featuredImage?: CmsMedia | string | null;
   tags?: { label?: string | null; id?: string | null }[] | null;
+  status?: string | null;
+};
+
+export type CmsShareholderReport = {
+  id: string;
+  title: LocalizedValue;
+  slug: LocalizedValue;
+  category: LocalizedValue;
+  description?: LocalizedValue;
+  file?: CmsMedia | string | null;
+  format?: "pdf" | "xlsx" | "pptx" | null;
+  fileSizeLabel?: LocalizedValue;
+  publishedAt?: string | null;
   status?: string | null;
 };

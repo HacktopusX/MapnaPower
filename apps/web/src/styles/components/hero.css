@@ -1,8 +1,31 @@
 /* Shared full-bleed hero background (prevents sub-pixel gaps around fill images) */
+.hero-scroll-section,
+.hero-section {
+  isolation: isolate;
+  --hero-scroll-height: max(600px, 100svh);
+}
+
+/* Sticky cover stays fixed while foreground scrolls away */
+.hero-scroll-section .hero-cover-media,
+.hero-section .hero-cover-media {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: var(--hero-scroll-height);
+  margin-bottom: calc(-1 * var(--hero-scroll-height));
+  overflow: hidden;
+}
+
 .hero-cover-media {
   position: absolute;
   inset: 0;
   overflow: hidden;
+}
+
+/* fill images require relative/absolute/fixed parent — sticky lives on .hero-cover-media */
+.hero-cover-image-frame {
+  position: absolute;
+  inset: 0;
 }
 
 .hero-cover-media img {
@@ -28,7 +51,7 @@
   position: relative;
   z-index: 1;
   display: grid;
-  height: 100%;
+  height: max(600px, 100svh);
   align-items: end;
   gap: clamp(1.5rem, 4vw, 3rem);
   padding: clamp(2.5rem, 6vw, 5rem);
@@ -123,6 +146,7 @@
 }
 
 @keyframes iran-map-dot-pulse {
+
   0%,
   100% {
     transform: scale(0.88);
@@ -134,6 +158,7 @@
 }
 
 @keyframes iran-map-ring-pulse {
+
   0%,
   100% {
     transform: scale(0.82);
@@ -196,6 +221,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .iran-map__dot,
   .iran-map__ring {
     animation: none !important;
@@ -249,4 +275,3 @@
   color: #fff;
   text-align: end;
 }
-

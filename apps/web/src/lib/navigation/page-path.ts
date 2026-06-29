@@ -1,3 +1,5 @@
+import { resolveCmsString } from "@/lib/cms/resolve-string";
+
 type PageLike = {
   slug?: string | null;
   path?: string | null;
@@ -5,12 +7,12 @@ type PageLike = {
 
 /** Public URL for a CMS page document. */
 export function resolvePagePath(page: PageLike): string {
-  const path = page.path?.trim();
+  const path = resolveCmsString(page.path);
   if (path) {
     return path.startsWith("/") ? path : `/${path}`;
   }
 
-  const slug = page.slug?.trim();
+  const slug = resolveCmsString(page.slug);
   if (!slug || slug === "home") {
     return "/";
   }
