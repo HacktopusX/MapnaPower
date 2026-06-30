@@ -39,7 +39,6 @@ const cspHeader = {
 };
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
   transpilePackages: ["@mapna/ui"],
   webpack: (config) => {
     config.resolve.extensionAlias = {

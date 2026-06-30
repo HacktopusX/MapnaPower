@@ -1,10 +1,11 @@
-import { getLocale } from "next-intl/server";
-
 import type { Locale } from "@mapna/config/i18n";
 
 import { NavBar } from "./NavBar";
 
-export async function NavBarLoader() {
-  const locale = (await getLocale()) as Locale;
+type NavBarLoaderProps = {
+  locale: Locale;
+};
+
+export async function NavBarLoader({ locale }: NavBarLoaderProps) {
   return <NavBar locale={locale} />;
 }

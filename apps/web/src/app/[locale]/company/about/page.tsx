@@ -1,31 +1,22 @@
+import type { Metadata } from "next";
+
 import { JsonLd } from "@/components/seo/JsonLd";
-import {
-  buildPageGraphSchema,
-  buildPageMetadata,
-  COMPANY_BREADCRUMB,
-} from "@/lib/seo/metadata";
+import { ensureRequestLocale } from "@/lib/i18n/request-locale";
 import { AboutHero } from "./_components/AboutHero";
 import { AboutHistorySection } from "./_components/AboutHistorySection";
 import { AboutHonorsSection } from "./_components/AboutHonorsSection";
 import { AboutIntroSection } from "./_components/AboutIntroSection";
 import { AboutPioneerSection } from "./_components/AboutPioneerSection";
+import { generateMetadata as resolveMetadata, pageSchema } from "./index";
 
-const PATH = "/company/about";
-const TITLE = "About MAPNA Group";
-const DESCRIPTION =
-  "Get to know MAPNA Group — a diversified industrial enterprise with 70+ subsidiaries across power, oil & gas, rail, and more.";
+type PageProps = {
+  params: Promise<{ locale: string }>;
+};
 
-export const metadata = buildPageMetadata({
-  title: TITLE,
-  description: DESCRIPTION,
-  path: PATH,
-});
-
-const pageSchema = buildPageGraphSchema(TITLE, DESCRIPTION, PATH, [
-  { name: "Home", path: "/" },
-  COMPANY_BREADCRUMB,
-  { name: TITLE, path: PATH },
-]);
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const locale = ensureRequestLocale((await params).locale);
+  return resolveMetadata(locale);
+}
 
 export default function AboutPage() {
   return (

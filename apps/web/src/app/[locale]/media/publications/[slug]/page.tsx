@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
 
-import { LOCALES, type Locale } from "@mapna/config/i18n";
+import { LOCALES } from "@mapna/config/i18n";
 
-import { JsonLd } from "@/components/seo/JsonLd";
+import { ensureRequestLocale } from "@/lib/i18n/request-locale";
+
 import { resolvePublicationFeaturedImageUrl } from "@/lib/cms/media";
-import {
-  getPublicationBySlug,
-  PUBLICATIONS,
-  publicationImageUrl,
-} from "@/lib/content/media/publications";
+import { PUBLICATIONS, getPublicationBySlug, publicationImageUrl } from "@/lib/content/media/publications";
 import { getPublicationBySlug as getCmsPublicationBySlug } from "@/lib/cms/payload";
-import { buildPageMetadata } from "@/lib/seo/metadata";
+import { generateMetadata as resolveMetadata } from "./index";
 import { PublicationDetail } from "./_components/PublicationDetail";
 
 type PageProps = {
@@ -24,37 +21,18 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { locale: rawLocale, slug } = await params;
-  const locale = rawLocale as Locale;
-  const publication = getPublicationBySlug(slug);
-
-  if (!publication) {
-    return buildPageMetadata({
-      title: "Publications",
-      description: "Publication — MAPNA Group",
-      path: "/media/publications",
-      locale,
-    });
-  }
-
-  return buildPageMetadata({
-    title: publication.title,
-    description: publication.excerpt,
-    path: `/media/publications/${publication.slug}`,
-    type: "article",
-    publishedTime: `${publication.publishedAt}T12:00:00.000Z`,
-    authors: [publication.authorName],
-    section: publication.categoryLabel,
-    tags: [...publication.tags],
-    locale,
-  });
+  const { slug, locale: rawLocale } = await params;
+  const locale = ensureRequestLocale(rawLocale);
+  return resolveMetadata(slug, locale);
 }
 
 export default async function PublicationArticlePage({ params }: PageProps) {
-  const { locale: rawLocale, slug } = await params;
-  const locale = rawLocale as Locale;
-  const publication = getPublicationBySlug(slug);
-  const cmsPublication = await getCmsPublicationBySlug(slug, locale);
+  const { slug, locale: rawLocale } = await params;
+  const locale = ensureRequestLocale(rawLocale);
+  const [cmsPublication, publication] = await Promise.all([
+    getCmsPublicationBySlug(slug, locale),
+    Promise.resolve(getPublicationBySlug(slug)),
+  ]);
   const heroImageUrl = cmsPublication
     ? resolvePublicationFeaturedImageUrl(cmsPublication, 1400, 560)
     : publication

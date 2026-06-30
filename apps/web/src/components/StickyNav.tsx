@@ -591,11 +591,5 @@ function NavIsland({ isDesktop, items }: NavIslandProps) {
 export function StickyNav({ items = DEFAULT_NAV_ITEMS }: { items?: NavItem[] }) {
   const isDesktop = useMediaQuery("(min-width: 1024px)");
 
-  return (
-    <NavIsland
-      key={isDesktop ? "desktop" : "mobile"}
-      isDesktop={isDesktop}
-      items={items}
-    />
-  );
+  return <NavIsland isDesktop={isDesktop} items={items} />;
 }

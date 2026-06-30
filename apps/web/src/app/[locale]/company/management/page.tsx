@@ -1,29 +1,20 @@
+import type { Metadata } from "next";
+
 import { JsonLd } from "@/components/seo/JsonLd";
-import {
-  buildPageGraphSchema,
-  buildPageMetadata,
-  COMPANY_BREADCRUMB,
-} from "@/lib/seo/metadata";
+import { ensureRequestLocale } from "@/lib/i18n/request-locale";
 import { ManagementBoardSection } from "./_components/ManagementBoardSection";
 import { ManagementExecutiveSection } from "./_components/ManagementExecutiveSection";
 import { ManagementMembersGrid } from "./_components/ManagementMembersGrid";
+import { generateMetadata as resolveMetadata, pageSchema } from "./index";
 
-const PATH = "/company/management";
-const TITLE = "Management Team";
-const DESCRIPTION =
-  "MAPNA Group management team — Board of Directors, executive board, and working groups guiding strategy and governance across the industrial group.";
+type PageProps = {
+  params: Promise<{ locale: string }>;
+};
 
-export const metadata = buildPageMetadata({
-  title: TITLE,
-  description: DESCRIPTION,
-  path: PATH,
-});
-
-const pageSchema = buildPageGraphSchema(TITLE, DESCRIPTION, PATH, [
-  { name: "Home", path: "/" },
-  COMPANY_BREADCRUMB,
-  { name: TITLE, path: PATH },
-]);
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const locale = ensureRequestLocale((await params).locale);
+  return resolveMetadata(locale);
+}
 
 export default function ManagementPage() {
   return (

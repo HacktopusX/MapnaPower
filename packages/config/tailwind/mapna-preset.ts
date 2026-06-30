@@ -15,9 +15,10 @@ const mapnaPreset = {
         divider: "rgba(255,255,255,0.12)",
       },
       fontFamily: {
-        display: ["var(--font-montserrat)", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-montserrat)", "sans-serif"],
         body: ["var(--font-inter)", "sans-serif"],
         fa: ["var(--font-vazirmatn)", "sans-serif"],
+        "fa-display": ["var(--font-estedad)", "var(--font-vazirmatn)", "sans-serif"],
       },
       maxWidth: {
         content: "1280px",

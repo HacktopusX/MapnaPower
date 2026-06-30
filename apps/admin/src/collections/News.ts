@@ -117,7 +117,8 @@ export const News: CollectionConfig = {
       type: "text",
       localized: true,
       admin: {
-        description: "SEO hook — deferred in MVP",
+        description:
+          "Overrides the article title in search results (50–60 chars). Leave blank to use the article title.",
       },
     },
     {
@@ -125,7 +126,8 @@ export const News: CollectionConfig = {
       type: "textarea",
       localized: true,
       admin: {
-        description: "SEO hook — deferred in MVP",
+        description:
+          "Overrides the article excerpt in search snippets (150–160 chars). Leave blank to use the excerpt.",
       },
     },
   ],

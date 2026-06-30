@@ -1,7 +1,5 @@
 import { cache } from "react";
-import { cacheLife, cacheTag } from "next/cache";
 
-import { CMS_TAGS } from "@mapna/config/cms-cache-tags";
 import type { Locale } from "@mapna/config/i18n";
 
 import type { CmsMedia, CmsNavItem, CmsNavLink, CmsNavigation, CmsNavPageRef } from "../cms/types";
@@ -142,10 +140,6 @@ export function transformNavigation(navigation: CmsNavigation | null | undefined
 }
 
 async function fetchNavigationFromCms(locale: Locale): Promise<CmsNavigation | null> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag(CMS_TAGS.navigation(), CMS_TAGS.navigation(locale));
-
   const params = cmsLocaleParams(locale, { depth: "2" });
 
   const res = await cmsFetchOrNull(`${PAYLOAD_URL}/api/globals/navigation?${params}`);

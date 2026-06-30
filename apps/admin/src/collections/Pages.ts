@@ -82,7 +82,8 @@ export const Pages: CollectionConfig = {
       type: "text",
       localized: true,
       admin: {
-        description: "SEO hook — deferred in MVP",
+        description:
+          "Overrides the page title in search results (50–60 chars). Leave blank to use the page title.",
       },
     },
     {
@@ -90,7 +91,8 @@ export const Pages: CollectionConfig = {
       type: "textarea",
       localized: true,
       admin: {
-        description: "SEO hook — deferred in MVP",
+        description:
+          "Overrides the default description in search snippets (150–160 chars).",
       },
     },
     {

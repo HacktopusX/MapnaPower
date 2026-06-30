@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import type { Locale } from "@mapna/config/i18n";
+import { ensureRequestLocale } from "@/lib/i18n/request-locale";
 
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
@@ -14,35 +14,18 @@ import {
   type Publication,
 } from "@/lib/content/media/publications";
 import { getPublishedPublications } from "@/lib/cms/payload";
-import { buildPageGraphSchema, buildPageMetadata } from "@/lib/seo/metadata";
+import { generateMetadata as resolveMetadata, pageSchema } from "./index";
 import { PublicationsIntroSection } from "./_components/PublicationsIntroSection";
 import { PublicationsFeedSection } from "./_components/PublicationsFeedSection";
-
-const PATH = "/media/publications";
-const TITLE = "Publications";
-const DESCRIPTION =
-  "Technical papers, engineering insights, and industry perspectives from MAPNA Group — power systems, sustainability, R&D, and corporate strategy.";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { locale: rawLocale } = await params;
-  const locale = rawLocale as Locale;
-  return buildPageMetadata({
-    title: TITLE,
-    description: DESCRIPTION,
-    path: PATH,
-    locale,
-  });
+  const locale = ensureRequestLocale((await params).locale);
+  return resolveMetadata(locale);
 }
-
-const pageSchema = buildPageGraphSchema(TITLE, DESCRIPTION, PATH, [
-  { name: "Home", path: "/" },
-  { name: "Media", path: "/media/news" },
-  { name: TITLE, path: PATH },
-]);
 
 const CATEGORY_LABELS: Record<string, string> = {
   technology: "Technology",
@@ -79,8 +62,7 @@ function mergePublications(cmsDocs: Awaited<ReturnType<typeof getPublishedPublic
 }
 
 export default async function PublicationsPage({ params }: PageProps) {
-  const { locale: rawLocale } = await params;
-  const locale = rawLocale as Locale;
+  const locale = ensureRequestLocale((await params).locale);
   const cmsPublications = await getPublishedPublications(locale);
   const publications = mergePublications(cmsPublications);
   const featuredCms = cmsPublications.find((p) => p.featured) ?? cmsPublications[0];

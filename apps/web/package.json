@@ -10,6 +10,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@fontsource/estedad": "^5.2.1",
+    "@fontsource/vazirmatn": "^5.2.8",
     "@mapna/config": "workspace:*",
     "@mapna/ui": "workspace:*",
     "@payloadcms/live-preview": "^3.85.0",

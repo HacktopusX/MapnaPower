@@ -1,8 +1,7 @@
 import { cache } from "react";
-import { cacheLife, cacheTag, unstable_noStore as noStore } from "next/cache";
+import { unstable_noStore as noStore } from "next/cache";
 import { draftMode } from "next/headers";
 
-import { CMS_TAGS } from "@mapna/config/cms-cache-tags";
 import type { Locale } from "@mapna/config/i18n";
 
 import { cmsLocaleParams } from "./locale-params";
@@ -17,10 +16,6 @@ export { picsumUrl } from "../assets/images";
 export { resolveMediaUrl } from "./media";
 
 async function fetchPublishedHomePage(locale: Locale): Promise<CmsPage | null> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag(CMS_TAGS.page("home"), CMS_TAGS.page("home", locale));
-
   const params = cmsLocaleParams(locale, {
     "where[slug][equals]": "home",
     depth: "2",
@@ -86,10 +81,6 @@ export const getHomePage = cache(resolveHomePage);
 export const MAX_BREAKING_NEWS_ON_TOAST = 3;
 
 async function fetchBreakingNewsToasts(locale: Locale): Promise<CmsNews[]> {
-  "use cache";
-  cacheLife({ stale: 30, revalidate: 60, expire: 300 });
-  cacheTag(CMS_TAGS.newsBreaking(), CMS_TAGS.newsBreaking(locale));
-
   const params = cmsLocaleParams(locale, {
     "where[breakingNewsOnToast][equals]": "true",
     "where[status][equals]": "published",
@@ -119,10 +110,6 @@ async function fetchBreakingNewsToasts(locale: Locale): Promise<CmsNews[]> {
 export const getBreakingNewsToasts = cache(fetchBreakingNewsToasts);
 
 async function fetchNewsArticleBySlug(slug: string, locale: Locale): Promise<CmsNews | null> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag(CMS_TAGS.news(), CMS_TAGS.news(locale), CMS_TAGS.newsSlug(slug), CMS_TAGS.newsSlug(slug, locale));
-
   const params = cmsLocaleParams(locale, {
     "where[slug][equals]": slug,
     "where[status][equals]": "published",
@@ -151,10 +138,6 @@ async function fetchNewsArticleBySlug(slug: string, locale: Locale): Promise<Cms
 export const getNewsArticleBySlug = cache(fetchNewsArticleBySlug);
 
 async function fetchPublishedNewsArticles(locale: Locale): Promise<CmsNews[]> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag(CMS_TAGS.newsList(), CMS_TAGS.newsList(locale), CMS_TAGS.news(), CMS_TAGS.news(locale));
-
   const params = cmsLocaleParams(locale, {
     "where[status][equals]": "published",
     sort: "-publishedAt",
@@ -183,15 +166,6 @@ async function fetchPublishedNewsArticles(locale: Locale): Promise<CmsNews[]> {
 export const getPublishedNewsArticles = cache(fetchPublishedNewsArticles);
 
 async function fetchPublishedPublications(locale: Locale): Promise<CmsPublication[]> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag(
-    CMS_TAGS.publicationsList(),
-    CMS_TAGS.publicationsList(locale),
-    CMS_TAGS.publications(),
-    CMS_TAGS.publications(locale),
-  );
-
   const params = cmsLocaleParams(locale, {
     "where[status][equals]": "published",
     sort: "-publishedAt",
@@ -220,15 +194,6 @@ async function fetchPublishedPublications(locale: Locale): Promise<CmsPublicatio
 export const getPublishedPublications = cache(fetchPublishedPublications);
 
 async function fetchPublicationBySlug(slug: string, locale: Locale): Promise<CmsPublication | null> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag(
-    CMS_TAGS.publications(),
-    CMS_TAGS.publications(locale),
-    CMS_TAGS.publicationSlug(slug),
-    CMS_TAGS.publicationSlug(slug, locale),
-  );
-
   const params = cmsLocaleParams(locale, {
     "where[slug][equals]": slug,
     "where[status][equals]": "published",

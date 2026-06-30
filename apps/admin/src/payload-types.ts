@@ -294,11 +294,11 @@ export interface Page {
   path?: string | null;
   status?: ('draft' | 'published' | 'scheduled') | null;
   /**
-   * SEO hook — deferred in MVP
+   * Overrides the page title in search results (50–60 chars). Leave blank to use the page title.
    */
   metaTitle?: string | null;
   /**
-   * SEO hook — deferred in MVP
+   * Overrides the default description in search snippets (150–160 chars).
    */
   metaDescription?: string | null;
   /**
@@ -346,11 +346,11 @@ export interface News {
    */
   toastTag?: string | null;
   /**
-   * SEO hook — deferred in MVP
+   * Overrides the article title in search results (50–60 chars). Leave blank to use the article title.
    */
   metaTitle?: string | null;
   /**
-   * SEO hook — deferred in MVP
+   * Overrides the article excerpt in search snippets (150–160 chars). Leave blank to use the excerpt.
    */
   metaDescription?: string | null;
   updatedAt: string;
@@ -403,11 +403,11 @@ export interface Publication {
   featured?: boolean | null;
   status?: ('draft' | 'published') | null;
   /**
-   * SEO hook — deferred in MVP
+   * Overrides the publication title in search results (50–60 chars). Leave blank to use the title.
    */
   metaTitle?: string | null;
   /**
-   * SEO hook — deferred in MVP
+   * Overrides the excerpt in search snippets (150–160 chars). Leave blank to use the excerpt.
    */
   metaDescription?: string | null;
   updatedAt: string;

@@ -1,28 +1,19 @@
+import type { Metadata } from "next";
+
 import { JsonLd } from "@/components/seo/JsonLd";
-import {
-  buildPageGraphSchema,
-  buildPageMetadata,
-  COMPANY_BREADCRUMB,
-} from "@/lib/seo/metadata";
+import { ensureRequestLocale } from "@/lib/i18n/request-locale";
 import { AwardsGallerySection } from "./_components/AwardsGallerySection";
 import { AwardsIntroSection } from "./_components/AwardsIntroSection";
+import { generateMetadata as resolveMetadata, pageSchema } from "./index";
 
-const PATH = "/company/awards";
-const TITLE = "Awards & Honors";
-const DESCRIPTION =
-  "MAPNA Group awards and honors — corporate recognition, industry awards, and excellence certifications earned over nearly three decades of operation.";
+type PageProps = {
+  params: Promise<{ locale: string }>;
+};
 
-export const metadata = buildPageMetadata({
-  title: TITLE,
-  description: DESCRIPTION,
-  path: PATH,
-});
-
-const pageSchema = buildPageGraphSchema(TITLE, DESCRIPTION, PATH, [
-  { name: "Home", path: "/" },
-  COMPANY_BREADCRUMB,
-  { name: TITLE, path: PATH },
-]);
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const locale = ensureRequestLocale((await params).locale);
+  return resolveMetadata(locale);
+}
 
 export default function AwardsPage() {
   return (

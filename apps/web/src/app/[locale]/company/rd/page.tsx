@@ -1,31 +1,22 @@
+import type { Metadata } from "next";
+
 import { StatsBar } from "@/app/_components/StatsBar";
 import { JsonLd } from "@/components/seo/JsonLd";
-import {
-  buildPageGraphSchema,
-  buildPageMetadata,
-  COMPANY_BREADCRUMB,
-} from "@/lib/seo/metadata";
+import { ensureRequestLocale } from "@/lib/i18n/request-locale";
 import { RD_PORTFOLIO_STATS } from "@/lib/content/company/rd";
 import { RdContentSlider } from "./_components/RdContentSlider";
 import { RdHero } from "./_components/RdHero";
 import { RdMapSection } from "./_components/RdMapSection";
+import { generateMetadata as resolveMetadata, pageSchema } from "./index";
 
-const PATH = "/company/rd";
-const TITLE = "Research & Development";
-const DESCRIPTION =
-  "MAPNA Group R&D and indigenous power generation — flagship combined-cycle and gas turbine facilities, EPC delivery, and technology localization across Iran.";
+type PageProps = {
+  params: Promise<{ locale: string }>;
+};
 
-export const metadata = buildPageMetadata({
-  title: TITLE,
-  description: DESCRIPTION,
-  path: PATH,
-});
-
-const pageSchema = buildPageGraphSchema(TITLE, DESCRIPTION, PATH, [
-  { name: "Home", path: "/" },
-  COMPANY_BREADCRUMB,
-  { name: TITLE, path: PATH },
-]);
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const locale = ensureRequestLocale((await params).locale);
+  return resolveMetadata(locale);
+}
 
 export default function ResearchDevelopmentPage() {
   return (

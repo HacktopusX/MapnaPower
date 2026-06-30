@@ -78,6 +78,12 @@ importers:
 
   apps/web:
     dependencies:
+      '@fontsource/estedad':
+        specifier: ^5.2.1
+        version: 5.2.1
+      '@fontsource/vazirmatn':
+        specifier: ^5.2.8
+        version: 5.2.8
       '@mapna/config':
         specifier: workspace:*
         version: link:../../packages/config
@@ -562,6 +568,12 @@ packages:
 
   '@floating-ui/utils@0.2.11':
     resolution: {integrity: sha512-RiB/yIh78pcIxl6lLMG0CgBXAZ2Y0eVHqMPYugu+9U0AeT6YBeiJpf7lbdJNIugFP5SIjwNRgo4DhR1Qxi26Gg==}
+
+  '@fontsource/estedad@5.2.1':
+    resolution: {integrity: sha512-Q835gg1vJpxYOh2FhYCyJN8b8I/AkJPifz/rF823eZpgBqDfoSivBoKr+/BgtuWwD3LmvEG4EfquTDRPiLKDxQ==}
+
+  '@fontsource/vazirmatn@5.2.8':
+    resolution: {integrity: sha512-WoDgv8R/y1gwgTS8Q2uL8d2ayeSGNv2IrYQ4wHmJkVwYPb8KVODrqbbvEjBqLOo5WP5kLJIrO06FRDMnSFuCaA==}
 
   '@formatjs/fast-memoize@3.1.6':
     resolution: {integrity: sha512-H5aexk1Le7T9TPmscacZ+1pR6CTa2n1wq+HDVGXhH8TzUlQQpeXzZs91dRtmFHrbeNbjPFPfQujUqm7MHgVoXQ==}
@@ -4267,6 +4279,10 @@ snapshots:
       tabbable: 6.4.0
 
   '@floating-ui/utils@0.2.11': {}
+
+  '@fontsource/estedad@5.2.1': {}
+
+  '@fontsource/vazirmatn@5.2.8': {}
 
   '@formatjs/fast-memoize@3.1.6': {}
 
