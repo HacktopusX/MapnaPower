@@ -2,13 +2,13 @@
 
 import Script from "next/script";
 import { useEffect } from "react";
-import { useLocale } from "@/providers/LocaleProvider";
+import { useLocale } from "next-intl";
 
 const websiteId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
 const scriptUrl = process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL;
 
 export function UmamiAnalytics() {
-  const { locale } = useLocale();
+  const locale = useLocale();
 
   useEffect(() => {
     if (!websiteId) return;

@@ -10,12 +10,15 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@fontsource/estedad": "^5.2.1",
+    "@fontsource/vazirmatn": "^5.2.8",
     "@mapna/config": "workspace:*",
     "@mapna/ui": "workspace:*",
     "@payloadcms/live-preview": "^3.85.0",
     "@payloadcms/live-preview-react": "^3.85.0",
     "motion": "^12.40.0",
     "next": "^16.2.7",
+    "next-intl": "^4.13.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },

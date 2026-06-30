@@ -60,7 +60,8 @@ Do not invent colors, fonts, or spacing outside this system.
 |------|------|-------|
 | Display | Montserrat 800 (`font-display`) | H1–H2, section titles — **uppercase**, tight tracking |
 | Body | Inter (`font-body`) | Paragraphs, UI chrome, nav |
-| Persian | Vazirmatn (`font-fa`) | `[dir="rtl"]` body text |
+| Persian body | Vazirmatn (`font-fa`) | `[dir="rtl"]` body text — bundled via `@fontsource/vazirmatn` |
+| Persian headings | Estedad (`--font-estedad`) | `[dir="rtl"]` display/headings — bundled via `@fontsource/estedad` |
 
 **Scale (use `clamp` for responsive headings):**
 
@@ -199,7 +200,7 @@ Reuse MAPNA tokens — do not introduce a separate palette.
 
 - Locales: EN (LTR) and FA (RTL)
 - Use logical properties: `start`/`end`, not `left`/`right`
-- RTL body switches to Vazirmatn
+- RTL body switches to Vazirmatn; RTL headings switch to Estedad via `--font-display`
 - Flip directional arrows and chevrons in RTL
 
 ---

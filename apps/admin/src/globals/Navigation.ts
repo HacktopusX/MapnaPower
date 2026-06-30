@@ -71,6 +71,7 @@ export const Navigation: GlobalConfig = {
           name: "label",
           type: "text",
           required: true,
+          localized: true,
         },
         {
           name: "navKey",
@@ -113,6 +114,7 @@ export const Navigation: GlobalConfig = {
                   name: "title",
                   type: "text",
                   required: true,
+                  localized: true,
                 },
                 {
                   name: "links",
@@ -136,7 +138,7 @@ export const Navigation: GlobalConfig = {
                 },
               },
               fields: [
-                { name: "title", type: "text", required: true },
+                { name: "title", type: "text", required: true, localized: true },
                 { name: "href", type: "text", required: true },
                 { name: "image", type: "upload", relationTo: "media" },
                 {
@@ -144,7 +146,7 @@ export const Navigation: GlobalConfig = {
                   type: "text",
                   admin: { description: "External image URL if no media upload" },
                 },
-                { name: "imageAlt", type: "text" },
+                { name: "imageAlt", type: "text", localized: true },
               ],
             },
             {
@@ -160,7 +162,7 @@ export const Navigation: GlobalConfig = {
                   type: "text",
                   admin: { description: "External image URL if no media upload" },
                 },
-                { name: "alt", type: "text" },
+                { name: "alt", type: "text", localized: true },
                 {
                   name: "links",
                   type: "array",

@@ -47,6 +47,7 @@ export const Pages: CollectionConfig = {
       name: "title",
       type: "text",
       required: true,
+      localized: true,
     },
     {
       name: "slug",
@@ -60,6 +61,7 @@ export const Pages: CollectionConfig = {
     {
       name: "path",
       type: "text",
+      localized: true,
       admin: {
         description:
           "Public URL path (e.g. /company/about). Leave empty to use /{slug}; home uses /.",
@@ -78,15 +80,19 @@ export const Pages: CollectionConfig = {
     {
       name: "metaTitle",
       type: "text",
+      localized: true,
       admin: {
-        description: "SEO hook — deferred in MVP",
+        description:
+          "Overrides the page title in search results (50–60 chars). Leave blank to use the page title.",
       },
     },
     {
       name: "metaDescription",
       type: "textarea",
+      localized: true,
       admin: {
-        description: "SEO hook — deferred in MVP",
+        description:
+          "Overrides the default description in search snippets (150–160 chars).",
       },
     },
     {

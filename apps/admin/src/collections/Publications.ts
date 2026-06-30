@@ -42,6 +42,7 @@ export const Publications: CollectionConfig = {
       name: "title",
       type: "text",
       required: true,
+      localized: true,
     },
     {
       name: "slug",
@@ -64,6 +65,7 @@ export const Publications: CollectionConfig = {
           name: "label",
           type: "text",
           required: true,
+          localized: true,
         },
       ],
     },
@@ -71,6 +73,7 @@ export const Publications: CollectionConfig = {
       name: "authorName",
       type: "text",
       defaultValue: "MAPNA Group",
+      localized: true,
       admin: {
         description: "Display name shown on the public site.",
       },
@@ -92,10 +95,12 @@ export const Publications: CollectionConfig = {
     {
       name: "excerpt",
       type: "textarea",
+      localized: true,
     },
     {
       name: "body",
       type: "richText",
+      localized: true,
     },
     {
       name: "readMinutes",
@@ -125,15 +130,19 @@ export const Publications: CollectionConfig = {
     {
       name: "metaTitle",
       type: "text",
+      localized: true,
       admin: {
-        description: "SEO hook — deferred in MVP",
+        description:
+          "Overrides the publication title in search results (50–60 chars). Leave blank to use the title.",
       },
     },
     {
       name: "metaDescription",
       type: "textarea",
+      localized: true,
       admin: {
-        description: "SEO hook — deferred in MVP",
+        description:
+          "Overrides the excerpt in search snippets (150–160 chars). Leave blank to use the excerpt.",
       },
     },
   ],

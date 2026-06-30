@@ -1,8 +1,8 @@
-import { resolveCmsString } from "@/lib/cms/resolve-string";
+import { resolveCmsString, type LocalizedValue } from "@/lib/cms/resolve-string";
 
 type PageLike = {
-  slug?: string | null;
-  path?: string | null;
+  slug?: LocalizedValue;
+  path?: LocalizedValue | null;
 };
 
 /** Public URL for a CMS page document. */
@@ -19,3 +19,4 @@ export function resolvePagePath(page: PageLike): string {
 
   return `/${slug}`;
 }
+

@@ -20,6 +20,8 @@ export type HeroSectionProps = {
   ctaLabel?: string;
   ctaHref?: string;
   imageUrl?: string;
+  imageAlt?: string;
+  mapLabel?: string;
 };
 
 export function HeroSection({
@@ -29,6 +31,8 @@ export function HeroSection({
   ctaLabel = DEFAULTS.ctaLabel,
   ctaHref = DEFAULTS.ctaHref,
   imageUrl = DEFAULTS.imageUrl,
+  imageAlt = "Industrial power plant facility at dusk",
+  mapLabel = "Power generation footprint",
 }: HeroSectionProps = {}) {
   return (
     <section className="hero-section hero-scroll-section relative w-full">
@@ -36,7 +40,7 @@ export function HeroSection({
         <div className="hero-cover-image-frame">
           <Image
             src={imageUrl}
-            alt="Industrial power plant facility at dusk"
+            alt={imageAlt}
             fill
             priority
             className="hero-cover-image object-cover"
@@ -45,7 +49,7 @@ export function HeroSection({
         </div>
         <div className="hero-overlay" aria-hidden="true" />
       </div>
-
+      <div className="w-full h-full absolute bg-black/50 backdrop-blur-md"></div>
       <div className="hero-layout">
         <div className="hero-copy">
           <Eyebrow className="mb-4 tracking-[0.2em]">{eyebrow}</Eyebrow>
@@ -61,25 +65,25 @@ export function HeroSection({
           </a>
         </div>
 
-        <div className="hero-map-panel">
-          <HeroMapPanel autoCycle />
+        <div className="hero-map-panel z-10">
+          <HeroMapPanel autoCycle label={mapLabel} />
         </div>
 
         <div
           className="hero-scroll-cue absolute bottom-6 start-1/2 -translate-x-1/2 text-white/60"
           aria-hidden="true"
         >
-        <svg
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          className="animate-bounce-chevron"
-        >
-          <path d="M12 5v14M5 12l7 7 7-7" />
-        </svg>
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            className="animate-bounce-chevron"
+          >
+            <path d="M12 5v14M5 12l7 7 7-7" />
+          </svg>
         </div>
       </div>
     </section>

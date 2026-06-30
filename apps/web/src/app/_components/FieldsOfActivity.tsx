@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ScrollReveal } from "@mapna/ui";
 
 const DEFAULT_FIELDS = [
@@ -21,11 +21,17 @@ const DEFAULT_INTRO =
   "MAPNA plays a leading role in various industrial fields by utilizing its unparalleled engineering potential.";
 
 export type FieldsOfActivityProps = {
+  title?: string;
+  engineering?: string;
+  progress?: string;
   intro?: string;
   cards?: { label: string; href: string; imageUrl: string }[];
 };
 
 export function FieldsOfActivity({
+  title = "Fields of Activity",
+  engineering = "Engineering",
+  progress = "Progress",
   intro = DEFAULT_INTRO,
   cards = DEFAULT_FIELDS,
 }: FieldsOfActivityProps = {}) {
@@ -36,17 +42,17 @@ export function FieldsOfActivity({
         <ScrollReveal>
           <header className="mb-10 flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
             <div className="max-w-xl">
-              <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-text-on-light md:text-4xl lg:text-5xl">
-                Fields of Activity
+              <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-text-on-light [dir=rtl]:normal-case [dir=rtl]:tracking-normal md:text-4xl lg:text-5xl">
+                {title}
               </h2>
               <p className="mt-4 text-base leading-relaxed text-text-on-light md:text-lg">
                 {intro}
               </p>
               <div className="mt-5 h-1 w-16 bg-accent" aria-hidden="true" />
             </div>
-            <p className="font-display text-end text-xl font-extrabold uppercase tracking-wide md:text-2xl">
-              <span className="text-text-muted">Engineering </span>
-              <span className="text-accent">Progress</span>
+            <p className="font-display text-end text-xl font-extrabold uppercase tracking-wide [dir=rtl]:normal-case [dir=rtl]:tracking-normal md:text-2xl">
+              <span className="text-text-muted">{engineering} </span>
+              <span className="text-accent">{progress}</span>
             </p>
           </header>
         </ScrollReveal>
@@ -70,7 +76,7 @@ export function FieldsOfActivity({
                   className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"
                   aria-hidden="true"
                 />
-                <span className="absolute bottom-0 start-0 end-0 px-4 pb-6 text-center text-sm font-extrabold uppercase tracking-wide text-white md:text-base">
+                <span className="absolute bottom-0 start-0 end-0 px-4 pb-6 text-center text-sm font-extrabold uppercase tracking-wide [dir=rtl]:normal-case [dir=rtl]:tracking-normal text-white md:text-base">
                   {field.label}
                 </span>
               </Link>

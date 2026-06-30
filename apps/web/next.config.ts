@@ -1,4 +1,7 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const isDev = process.env.NODE_ENV === "development";
 
@@ -36,7 +39,6 @@ const cspHeader = {
 };
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
   transpilePackages: ["@mapna/ui"],
   webpack: (config) => {
     config.resolve.extensionAlias = {
@@ -109,4 +111,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);

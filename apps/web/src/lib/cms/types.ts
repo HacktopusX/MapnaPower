@@ -123,6 +123,8 @@ export type CmsNews = {
   category: string;
   publishedAt?: string | null;
   excerpt?: string | null;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
   breakingNewsOnToast?: boolean | null;
   toastTag?: string | null;
   featuredImage?: CmsMedia | string | null;
@@ -136,6 +138,8 @@ export type CmsPublication = {
   category: string;
   publishedAt?: string | null;
   excerpt?: string | null;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
   authorName?: string | null;
   readMinutes?: number | null;
   featured?: boolean | null;

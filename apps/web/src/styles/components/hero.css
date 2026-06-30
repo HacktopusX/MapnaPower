@@ -17,9 +17,15 @@
 }
 
 .hero-cover-media {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
+  background-image: url("/powerplants/Powerplant.png");
+  width: 100%;
+  height: 100%;
+  background-position: center;
+  background-size: cover;
+  background-attachment:fixed;
+  position: relative;
+  background-repeat: no-repeat;
+  
 }
 
 /* fill images require relative/absolute/fixed parent — sticky lives on .hero-cover-media */
@@ -45,6 +51,7 @@
   background:
     linear-gradient(115deg, rgba(10, 22, 40, 0.92) 0%, rgba(10, 22, 40, 0.72) 42%, rgba(10, 22, 40, 0.35) 100%),
     linear-gradient(to top, rgba(10, 22, 40, 0.55), transparent 40%);
+    z-index: 1000;
 }
 
 .hero-layout {

@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import type { NewsSearchFilters, NewsSearchSort } from "@/lib/content/media/news-search";
 import { searchNews } from "@/lib/content/media/news-search.server";
 import type { NewsSector } from "@/lib/content/media/news";
+import { DEFAULT_LOCALE, isLocale } from "@mapna/config/i18n";
 
 function parseSector(value: string | null): NewsSector | "all" | undefined {
   if (!value || value === "all") return value === "all" ? "all" : undefined;
@@ -22,6 +23,9 @@ function parseSort(value: string | null): NewsSearchSort | undefined {
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
 
+  const rawLocale = searchParams.get("locale") ?? DEFAULT_LOCALE;
+  const locale = isLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+
   const filters: NewsSearchFilters = {
     q: searchParams.get("q") ?? undefined,
     category: searchParams.get("category") ?? undefined,
@@ -34,7 +38,7 @@ export async function GET(request: Request) {
   };
 
   try {
-    const data = await searchNews(filters);
+    const data = await searchNews(filters, locale);
     return NextResponse.json(data);
   } catch (error) {
     console.error("[search] News search failed:", error);

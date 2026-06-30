@@ -24,6 +24,14 @@ const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 
 export default buildConfig({
+  localization: {
+    locales: [
+      { label: "English", code: "en" },
+      { label: "فارسی", code: "fa", rtl: true },
+    ],
+    defaultLocale: "en",
+    fallback: true,
+  },
   admin: {
     user: Users.slug,
     meta: {
